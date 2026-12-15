@@ -1,17 +1,16 @@
-# 오윤식 | 광고 디자이너 · 웹 퍼블리셔
+# 오윤식 | 웹 퍼블리셔 · 광고 디자이너
 
-**광고 디자인 6년 · 웹 퍼블리싱 4년**
+**총 경력 10년** · 광고 디자인 6년 · 웹 퍼블리싱 4년
 
-광고 배너와 이커머스 상세페이지를 디자인하고, 반응형 랜딩페이지를 직접 구현하는 오윤식입니다. 제품을 처음 보는 고객이 어디에 시선을 두고, 어떤 정보를 읽은 뒤 상담을 신청할지 생각하며 화면을 만듭니다.
+광고를 보고 들어온 고객이 제품을 살펴보고 이벤트에 참여하거나 상담을 신청하는 과정을 만듭니다. 광고 디자인으로 시작해 반응형 웹 퍼블리싱, JavaScript 인터랙션, PHP 기반 상담 DB 연동까지 업무 범위를 넓혀 왔습니다.
 
 [**포트폴리오 바로 보기 ↗**](https://oyoonsik.github.io/portfolio/)　·　[광고 디자인](https://oyoonsik.github.io/portfolio/#design)　·　[웹 프로젝트](https://oyoonsik.github.io/portfolio/#work)　·　[이메일](mailto:oyoonsik@gmail.com)
 
-## 대표 상세페이지
+## 주요 실무 경험
 
-| [발효해조전복 프라임](assets/images/design/detail/landing_260223.webp) | [아포지 플러스 제모](assets/images/design/detail/cont_00.jpg) | [진잠원](assets/images/design/detail/landing_260330.webp) |
-| --- | --- | --- |
-| ![수중 배경에 전복과 제품을 합성한 메인 비주얼](assets/preview/landing_260223.webp) | ![검정 바탕에 형광 연두색 제모 문구를 강조한 광고](assets/preview/cont_00.webp) | ![짙은 녹색 배경과 찻상 위에 배치한 진잠원 패키지](assets/preview/landing_260330.webp) |
-| **제품 합성** · 전복과 패키지를 한 장면에 담아 원료가 먼저 눈에 들어오도록 했습니다. | **타이포그래피** · 검정과 형광 연두의 대비로 시술명을 강조하고 사선을 따라 전후 사진으로 시선을 이끌었습니다. | **제품 연출** · 패키지의 녹색과 금색을 배경과 붓글씨에 이어 쓰고 찻상 위에 원료를 함께 배치했습니다. |
+- **이벤트 페이지** — JavaScript와 jQuery를 활용해 룰렛을 돌리고 결과를 보여주는 참여형 이벤트 페이지를 여러 차례 제작했습니다.
+- **PHP · DB 연동** — 상담 신청 폼에서 전달받은 값을 검증하고 접수 정보를 데이터베이스에 저장하는 기능을 구현했습니다.
+- **광고 디자인 · 퍼블리싱** — 배너와 상세페이지를 디자인하고 HTML, CSS로 PC와 모바일에 맞는 반응형 화면을 구현했습니다.
 
 ## 웹 프로젝트와 담당 범위
 
@@ -21,6 +20,13 @@
 | [지니앤솔루션 ↗](https://geniensol.co.kr/) | Claude와 Higgsfield를 활용해 기업 홈페이지를 제작했습니다. 스크롤을 따라 쇼릴에서 브랜드 소개로 이어지는 화면을 PC와 모바일에 맞춰 구성했습니다. |
 | [쏙타임 ↗](https://www.ssogtime1.com/gns69f07d9f47ddc) | 제품 후기를 중심으로 반응형 랜딩페이지를 구성하고, GPT의 도움을 받아 jQuery로 인터랙션을 구현했습니다. |
 | [랜딩페이지 템플릿 ↗](https://oyoonsik.github.io/landing-templates/) | 여러 광고 캠페인에서 재사용할 수 있도록 상담 신청형 랜딩페이지를 템플릿으로 만들었습니다. |
+
+## 대표 상세페이지
+
+| [발효해조전복 프라임](assets/images/design/detail/landing_260223.webp) | [아포지 플러스 제모](assets/images/design/detail/cont_00.jpg) | [진잠원](assets/images/design/detail/landing_260330.webp) |
+| --- | --- | --- |
+| ![수중 배경에 전복과 제품을 합성한 메인 비주얼](assets/preview/landing_260223.webp) | ![검정 바탕에 형광 연두색 제모 문구를 강조한 광고](assets/preview/cont_00.webp) | ![짙은 녹색 배경과 찻상 위에 배치한 진잠원 패키지](assets/preview/landing_260330.webp) |
+| **제품 합성** · 전복과 패키지를 한 장면에 담아 원료가 먼저 눈에 들어오도록 했습니다. | **타이포그래피** · 검정과 형광 연두의 대비로 시술명을 강조하고 사선을 따라 전후 사진으로 시선을 이끌었습니다. | **제품 연출** · 패키지의 녹색과 금색을 배경과 붓글씨에 이어 쓰고 찻상 위에 원료를 함께 배치했습니다. |
 
 ## 이 포트폴리오에서 구현한 기능
 
@@ -32,5 +38,6 @@ HTML, CSS, JavaScript로 제작하고 GitHub Pages에 배포했습니다.
 
 ## 채용 및 인터뷰 문의
 
-광고 디자인과 웹 퍼블리싱 경험을 함께 살릴 수 있는 포지션에 관심이 있습니다.
+웹 퍼블리싱을 중심으로 인터랙션 구현과 데이터 연동 경험을 살릴 수 있는 포지션에 관심이 있습니다.
+
 [oyoonsik@gmail.com](mailto:oyoonsik@gmail.com)
