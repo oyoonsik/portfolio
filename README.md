@@ -1,10 +1,20 @@
 # 오윤식 | 웹 퍼블리셔 · 광고 디자이너
 
-**총 경력 10년** · 광고 디자인 6년 · 웹 퍼블리싱 4년
+**총 경력 10년** · Web Publishing · Front-End · Ad Design
 
 광고를 보고 들어온 고객이 제품을 살펴보고 이벤트에 참여하거나 상담을 신청하는 과정을 만듭니다. 광고 디자인으로 시작해 반응형 웹 퍼블리싱, JavaScript 인터랙션, PHP 기반 상담 DB 연동까지 업무 범위를 넓혀 왔습니다.
 
 [**포트폴리오 바로 보기 ↗**](https://oyoonsik.github.io/portfolio/)　·　[광고 디자인](https://oyoonsik.github.io/portfolio/#design)　·　[웹 프로젝트](https://oyoonsik.github.io/portfolio/#work)　·　[이메일](mailto:oyoonsik@gmail.com)
+
+## 전문 분야와 실무 역량
+
+| 분야 | 기술 및 작업 범위 |
+| --- | --- |
+| Design | Photoshop · 광고 디자인 · 상세페이지 |
+| Front-End | HTML · CSS · JavaScript · jQuery |
+| Interaction | 룰렛 이벤트 · 스크롤 애니메이션 |
+| Back-End | PHP · 상담 신청 폼 · DB 연동 |
+| AI Tools | ChatGPT · Claude · Codex · Higgsfield |
 
 ## 주요 실무 경험
 
