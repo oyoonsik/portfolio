@@ -45,8 +45,9 @@
     <span class="tag rv">정거장 01 · 광고 디자인</span>
     <h2 class="rv">6년간 만든<br>광고 디자인</h2>
     <div class="tabs rv" id="tabs"></div>
-    <p class="hint">이미지를 누르면 크게 볼 수 있어요. (ESC로 닫기)</p>
+    <p class="hint">이미지를 누르면 크게 볼 수 있어요.</p>
     <div class="gal" id="gal"></div>
+    <button type="button" class="more" id="more" hidden>더보기</button>
   </section>
 
   <!-- 정거장 02: 웹 작업물 -->
@@ -107,8 +108,9 @@
 <div id="lb" hidden><img alt="확대 보기"></div>
 
 <!-- 안내 캐릭터 '윤이' (SVG). 동작은 js/guide.js, 스타일은 css/guide.css -->
-<div id="pilot" class="l" aria-live="polite">
-  <div id="bubble"></div>
+<!-- 말풍선은 #pilot 밖에 둠: #pilot 이 transform 을 쓰기 때문에 안에 두면 position:fixed 가 깨짐 -->
+<div id="bubble" class="l" aria-live="polite"></div>
+<div id="pilot" class="l">
   <div id="bob">
     <svg id="mascot" viewBox="0 0 120 120" aria-label="안내 캐릭터 윤이" role="img">
       <path d="M60 14c3-9 12-10 16-4-6 0-10 2-12 6z" fill="#7be0b8" stroke="#17171a" stroke-width="3" stroke-linejoin="round"/>

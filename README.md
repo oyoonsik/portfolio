@@ -9,7 +9,7 @@
 
 - **빌드 없음** — 프레임워크·번들러 없이 HTML/CSS/JS만 사용. `index.html`을 열면 바로 동작합니다.
 - **스크롤 연동 캐릭터** — 스크롤 진행도에 따라 경로를 따라 이동하고, 섹션마다 대사가 바뀌며, 눈동자가 마우스를 따라갑니다.
-- **광고 디자인 갤러리** — 탭 전환, 메이슨리 레이아웃, 라이트박스, `loading="lazy"`.
+- **광고 디자인 갤러리** — 탭 전환(탭당 6개), 상세페이지 '더보기', 메이슨리 레이아웃, 라이트박스, `loading="lazy"`.
 - **접근성** — `prefers-reduced-motion` 을 존중하고(애니메이션 끔), 이미지에 `alt`, 외부 링크에 `rel="noopener"`.
 - **반응형** — 820px 이하에서 카드가 1열로, 말풍선은 하단 고정으로 바뀝니다.
 
@@ -48,7 +48,7 @@ portfolio/
 | 하고 싶은 것 | 고칠 곳 |
 |---|---|
 | 캐릭터 대사 | `index.html` 의 `data-say` 속성 |
-| 갤러리 이미지 추가/삭제 | `data/gallery.js` 의 `tabs` + `assets/images/design/` 에 파일 추가 |
+| 갤러리 이미지 추가/삭제 | `data/gallery.js` 의 `tabs`(처음 보이는 것) / `more`(더보기) + `assets/images/design/` 에 파일 추가 |
 | 색상 | `css/base.css` 의 `:root` 변수 |
 | 경로가 굽이치는 횟수·폭 | `js/guide.js` 의 `X(p)` |
 

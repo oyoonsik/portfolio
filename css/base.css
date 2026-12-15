@@ -13,11 +13,12 @@ body{
   background:linear-gradient(180deg,#d8eaff 0%,#eaf2ff 25%,#f6f1e7 55%,#ffeede 78%,#e6defc 100%);
 }
 a{color:inherit;text-decoration:none}
-section{padding:15vh 0}
+section{padding-block:clamp(80px,12vh,140px)}
 h2{font-size:clamp(2.2rem,5.6vw,5.2rem);line-height:1.06;font-weight:900;letter-spacing:-.04em;margin:14px 0 6vh}
 mark{background:linear-gradient(transparent 58%,var(--sun) 58%);color:inherit;padding:0 .06em}
 
-.wrap{padding:0 6vw;position:relative;z-index:2}
+/* 가로 여백만 지정: padding 단축 속성을 쓰면 section 의 위아래 여백을 덮어써서 간격이 사라짐 */
+.wrap{padding-inline:6vw;position:relative;z-index:2}
 .tag{
   display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.04em;
   border-radius:99px;padding:5px 16px;background:rgba(255,255,255,.7);

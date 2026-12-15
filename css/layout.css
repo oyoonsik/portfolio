@@ -14,7 +14,7 @@ nav li a:hover{background:var(--ink);color:#fff}
 
 /* hero */
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
-.hero h1{font-size:clamp(2.8rem,8.6vw,8.6rem);line-height:1.08;font-weight:900;letter-spacing:-.04em;max-width:9em}
+.hero h1{font-size:clamp(2.8rem,7.6vw,7.8rem);line-height:1.08;font-weight:900;letter-spacing:-.04em;max-width:9em}
 .hero p{margin-top:4vh;max-width:28em;font-size:clamp(1rem,1.4vw,1.2rem);color:var(--mute)}
 .hero .tag{align-self:flex-start;margin-bottom:3vh}
 .hero .scroll{margin-top:5vh;font-weight:700}

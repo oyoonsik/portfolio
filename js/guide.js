@@ -41,7 +41,7 @@
   let pts = [], docH = 0, vh = 0, vw = 0;
 
   const isMobile = () => vw <= 820;
-  const X = p => 0.5 + (isMobile() ? 0.22 : 0.3) * Math.cos(p * Math.PI * 5); // p=0 → 오른쪽 끝에서 출발
+  const X = p => 0.5 + (isMobile() ? 0.22 : 0.32) * Math.cos(p * Math.PI * 5); // p=0 → 오른쪽 끝에서 출발
 
   function build() {
     vw = innerWidth; vh = innerHeight; docH = document.documentElement.scrollHeight;
@@ -64,7 +64,17 @@
 
     pilot.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
     mascot.style.transform = `rotate(${tilt}deg)`;
-    pilot.className = x > vw / 2 ? "l" : "r"; // 말풍선은 항상 화면 안쪽으로
+    const dir = x > vw / 2 ? "l" : "r"; // 말풍선은 항상 화면 안쪽으로 뻗음
+    pilot.className = bubble.className = dir;
+    if (isMobile()) {
+      bubble.style.cssText = ""; // 모바일은 CSS 의 하단 고정을 사용
+    } else {
+      const w = pilot.offsetWidth, h = pilot.offsetHeight;
+      bubble.style.top = "auto";
+      bubble.style.bottom = (vh - (y - h / 2 - 12)) + "px"; // 아래 기준: 글자가 늘어나도 캐릭터를 가리지 않고 위로 자람
+      if (dir === "l") { bubble.style.right = (vw - (x + w / 2 + 14)) + "px"; bubble.style.left = "auto"; }
+      else             { bubble.style.left = (x - w / 2 - 14) + "px"; bubble.style.right = "auto"; }
+    }
 
     const k = Math.round(p * SAMPLES);
     done.setAttribute("d", "M" + pts.slice(0, k + 1).map(q => q.join(" ")).join("L"));

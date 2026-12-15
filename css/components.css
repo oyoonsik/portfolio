@@ -48,6 +48,15 @@
 .gal.tall{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .gal.tall img{aspect-ratio:3/4;height:auto;object-fit:cover;object-position:top;margin:0}
 
+/* 더보기 버튼 */
+.more{
+  display:block;margin:5vh auto 0;font:inherit;font-weight:800;cursor:pointer;
+  border:0;border-radius:99px;padding:14px 38px;background:var(--ink);color:#fff;
+  transition:background .3s,transform .3s;
+}
+.more:hover{background:var(--coral);transform:translateY(-3px)}
+.more[hidden]{display:none}
+
 /* 라이트박스 */
 #lb{
   position:fixed;inset:0;z-index:100;background:rgba(10,10,14,.9);
