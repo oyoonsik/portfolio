@@ -1,14 +1,36 @@
-# 오윤식 포트폴리오
+# 오윤식 | 광고 디자이너 · 웹 퍼블리셔
 
-압축을 풀고 index.html을 열면 됩니다. 별도 빌드 없이 GitHub Pages에서 사용할 수 있습니다.
-배포할 때는 index.html과 assets, css, data, js 폴더를 같은 경로에 둡니다.
+**광고 디자인 6년 · 웹 퍼블리싱 4년**
 
-- index.html에서 소개글, 메일 주소와 웹 프로젝트 링크를 관리합니다.
-- data/gallery.js에 작품명, 분류, 설명, 원본과 썸네일 경로, 원본 크기가 들어 있습니다. 첫 네 작품이 메인과 대표작에 노출됩니다.
-- assets/preview에 웹 프로젝트 PC·모바일 캡처와 광고 썸네일이 있습니다. 원본은 assets/images/design에 유지했습니다.
-- js/guide.js에서 모바일 메뉴, 윤이 표시 설정, 이메일 복사를 처리합니다.
-- js/gallery.js에서 탭과 상세보기, 확대 및 키보드·터치 탐색을 처리합니다.
-- assets/share.jpg는 기존 GitHub Pages 주소 기준으로 연결했습니다. 사이트 주소가 바뀌면 og:image도 갱신하세요.
+광고 배너와 이커머스 상세페이지를 디자인하고, 반응형 랜딩페이지를 직접 구현하는 오윤식입니다. 제품을 처음 보는 고객이 어디에 시선을 두고, 어떤 정보를 읽은 뒤 상담을 신청할지 생각하며 화면을 만듭니다.
 
-작품별 설명은 이미지에 보이는 구성을 토대로 작성한 초안입니다. 게시 전 실제 작업 의도와 대조해 주세요.
-인터랙션은 css/motion.css 및 js/motion.js에서 조정합니다. 첫 화면 카드는 클릭으로 확대하고 좌우 드래그로 넘깁니다.
+[**포트폴리오 바로 보기 ↗**](https://oyoonsik.github.io/portfolio/)　·　[광고 디자인](https://oyoonsik.github.io/portfolio/#design)　·　[웹 프로젝트](https://oyoonsik.github.io/portfolio/#work)　·　[이메일](mailto:oyoonsik@gmail.com)
+
+## 대표 상세페이지
+
+| [발효해조전복 프라임](assets/images/design/detail/landing_260223.webp) | [아포지 플러스 제모](assets/images/design/detail/cont_00.jpg) | [진잠원](assets/images/design/detail/landing_260330.webp) |
+| --- | --- | --- |
+| ![수중 배경에 전복과 제품을 합성한 메인 비주얼](assets/preview/landing_260223.webp) | ![검정 바탕에 형광 연두색 제모 문구를 강조한 광고](assets/preview/cont_00.webp) | ![짙은 녹색 배경과 찻상 위에 배치한 진잠원 패키지](assets/preview/landing_260330.webp) |
+| **제품 합성** · 전복과 패키지를 한 장면에 담아 원료가 먼저 눈에 들어오도록 했습니다. | **타이포그래피** · 검정과 형광 연두의 대비로 시술명을 강조하고 사선을 따라 전후 사진으로 시선을 이끌었습니다. | **제품 연출** · 패키지의 녹색과 금색을 배경과 붓글씨에 이어 쓰고 찻상 위에 원료를 함께 배치했습니다. |
+
+## 웹 프로젝트와 담당 범위
+
+| 프로젝트 | 직접 작업한 내용 |
+| --- | --- |
+| [AdFlow Landing ↗](https://oyoonsik.github.io/adflow-landing-test/) | 랜딩페이지의 상담 신청 폼을 AdFlow 상담 DB에 연동했습니다. 신청 내역을 관리자 센터에서 기간과 상세페이지별로 조회할 수 있습니다. |
+| [지니앤솔루션 ↗](https://geniensol.co.kr/) | Claude와 Higgsfield를 활용해 기업 홈페이지를 제작했습니다. 스크롤을 따라 쇼릴에서 브랜드 소개로 이어지는 화면을 PC와 모바일에 맞춰 구성했습니다. |
+| [쏙타임 ↗](https://www.ssogtime1.com/gns69f07d9f47ddc) | 제품 후기를 중심으로 반응형 랜딩페이지를 구성하고, GPT의 도움을 받아 jQuery로 인터랙션을 구현했습니다. |
+| [랜딩페이지 템플릿 ↗](https://oyoonsik.github.io/landing-templates/) | 여러 광고 캠페인에서 재사용할 수 있도록 상담 신청형 랜딩페이지를 템플릿으로 만들었습니다. |
+
+## 이 포트폴리오에서 구현한 기능
+
+HTML, CSS, JavaScript로 제작하고 GitHub Pages에 배포했습니다.
+
+- **대표작 탐색** — PC에서는 마우스 드래그로, 모바일에서는 손가락으로 밀어 작품을 넘길 수 있습니다.
+- **긴 상세페이지 감상** — 목록에서는 WebP 썸네일을 먼저 불러오고, 작품을 열면 전체 이미지를 확대하거나 방향키로 다음 작품을 볼 수 있습니다.
+- **첫 방문 애니메이션** — 첫 화면의 이미지와 글꼴이 준비되면 캐릭터 ‘윤이’가 메인 화면으로 이동합니다. 같은 세션에서 다시 방문하거나 기기에서 동작 줄이기를 설정하면 연출을 건너뜁니다.
+
+## 채용 및 인터뷰 문의
+
+광고 디자인과 웹 퍼블리싱 경험을 함께 살릴 수 있는 포지션에 관심이 있습니다.
+[oyoonsik@gmail.com](mailto:oyoonsik@gmail.com)
