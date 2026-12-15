@@ -1,0 +1,63 @@
+/* ==========================================================================
+   layout.css — 네비, 히어로, 마키, 작업 방식, 연락, 푸터
+   ========================================================================== */
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw}
+nav b{font-size:1.15rem}
+nav ul{
+  display:flex;gap:4px;list-style:none;padding:4px;border-radius:99px;
+  background:rgba(255,255,255,.6);backdrop-filter:blur(12px);border:1.5px solid #fff;
+}
+nav li a{display:block;padding:7px 16px;border-radius:99px;font-weight:600;font-size:.9rem;transition:background .2s,color .2s}
+nav li a:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
+.hero h1{font-size:clamp(2.8rem,8.6vw,8.6rem);line-height:1.08;font-weight:900;letter-spacing:-.04em;max-width:9em}
+.hero p{margin-top:4vh;max-width:28em;font-size:clamp(1rem,1.4vw,1.2rem);color:var(--mute)}
+.hero .tag{align-self:flex-start;margin-bottom:3vh}
+.hero .scroll{margin-top:5vh;font-weight:700}
+.hero .scroll span{display:inline-block;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* marquee: 같은 내용을 두 번 이어 붙이고 -50% 이동 → 끊김 없는 반복 */
+.marq{
+  position:relative;z-index:2;overflow:hidden;white-space:nowrap;padding:18px 0;
+  border-block:1.5px solid rgba(23,23,26,.1);background:rgba(255,255,255,.35);backdrop-filter:blur(6px);
+}
+.marq div{display:inline-block;animation:marquee 30s linear infinite}
+.marq span{display:inline-block;margin:0 1.4rem;font-weight:800;font-size:1.3rem}
+.marq i{font-style:normal;color:var(--coral)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* process */
+.right{text-align:right}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:2.4vw;max-width:62%;margin-left:auto}
+.step{
+  position:relative;border-radius:26px;padding:34px 26px 26px;
+  background:rgba(255,255,255,.55);backdrop-filter:blur(16px);border:1.5px solid #fff;
+  box-shadow:0 16px 40px rgba(70,95,160,.13);
+}
+.step .n{position:absolute;top:-16px;left:22px;background:var(--coral);color:#fff;font-weight:900;border-radius:99px;padding:2px 16px}
+.step h3{margin:6px 0;font-size:1.45rem;letter-spacing:-.02em}
+.step p{color:var(--mute);font-size:.93rem}
+
+/* contact */
+.contact{text-align:center}
+.contact a.big{
+  display:inline-block;background:var(--ink);color:#fff;font-weight:900;
+  font-size:clamp(2rem,6vw,5rem);letter-spacing:-.03em;padding:.35em .9em;border-radius:99px;
+  transition:background .3s,transform .3s;
+}
+.contact a.big:hover{background:var(--coral);transform:rotate(-2deg) scale(1.04)}
+
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;padding:4vh 6vw 16vh;font-weight:600;color:var(--mute)}
+
+@media (max-width:820px){
+  nav ul li:not(:last-child){display:none}
+  .steps{grid-template-columns:1fr;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .scroll span,.marq div{animation:none}
+}

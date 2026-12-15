@@ -1,0 +1,37 @@
+/* ==========================================================================
+   guide.css — 안내 캐릭터 '윤이', 말풍선, 비행 경로
+   ========================================================================== */
+
+/* 비행 경로: 문서 전체 높이의 SVG (경로 좌표는 js/guide.js 가 계산) */
+#trail{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1}
+#trail path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+#trailFull{stroke:rgba(23,23,26,.18);stroke-width:2;stroke-dasharray:2 12}
+#trailDone{stroke:var(--coral);stroke-width:3}
+
+/* 캐릭터: 화면에 고정, 위치는 스크롤 진행도에 따라 JS 가 transform 으로 이동 */
+#pilot{position:fixed;left:0;top:0;z-index:60;pointer-events:none;will-change:transform}
+#bob{animation:hop 2.4s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+#mascot{display:block;width:clamp(78px,9vw,128px);transform-origin:50% 60%}
+#mascot .mouth-o{display:none}
+#mascot.wow .mouth-s{display:none}
+#mascot.wow .mouth-o{display:inline}
+#mascot .lid{transform-origin:50% 0;transform:scaleY(0)}
+#mascot.blink .lid{transform:scaleY(1)}
+
+/* 말풍선: #pilot 의 클래스(l/r)로 좌우 위치와 꼬리 방향 결정 */
+#bubble{
+  position:absolute;top:50%;transform:translateY(-50%);width:max-content;max-width:min(270px,36vw);min-height:46px;
+  background:#fff;border:3px solid var(--ink);border-radius:20px;padding:11px 16px;
+  font-weight:600;font-size:.92rem;box-shadow:5px 5px 0 var(--ink);
+}
+#pilot.l #bubble{right:100%;margin-right:14px;border-radius:20px 20px 4px 20px}
+#pilot.r #bubble{left:100%;margin-left:14px;border-radius:20px 20px 20px 4px}
+
+@media (max-width:820px){
+  /* 모바일: 말풍선은 화면 하단 고정 */
+  #bubble{position:fixed;top:auto;bottom:14px;left:5vw;right:5vw;transform:none;margin:0!important;max-width:none;width:auto;border-radius:18px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  #bob{animation:none}
+}
