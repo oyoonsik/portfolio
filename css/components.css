@@ -90,3 +90,22 @@ dialog{width:100%;border-radius:0}
 .feature:first-child:hover img{object-position:bottom}
 .feature:nth-child(4):hover img{object-position:top}
 }
+#wedding{scroll-margin-top:96px}
+#wedding .tools-used{flex-wrap:wrap;margin-top:14px;gap:6px}
+#wedding .tools-used span{background:#e7d7ed;padding:5px 10px;font-size:13px}
+#show-demo,#try-upload{background:var(--ink);color:white;font-weight:700;border-radius:30px;padding:12px 20px;margin-top:16px}
+#wedding-demo{width:min(460px,92vw);padding:clamp(18px,5vw,32px);max-height:90dvh;overflow:auto;background:#fffbf8}
+#wedding-demo form{float:right}
+#wedding-demo form button{width:44px;height:44px;margin:-10px -10px 0 0;font-size:20px}
+#wedding-demo small{font-weight:bold;color:#674278}
+#wedding-demo h3{margin:12px 0}
+#wedding-demo p{font-size:15px;color:#474451}
+.sample-photo{display:flex;gap:14px;align-items:center;background:#f1e8f5;padding:14px;border-radius:14px;margin-top:18px}
+.sample-photo img{width:54px;height:64px;object-fit:cover;border-radius:6px}
+#try-upload{width:100%}
+.sheet-example{margin:24px 0 14px}
+.sheet-example table{width:100%;margin-top:8px;border-collapse:collapse;text-align:left;font-size:14px}
+.sheet-example :is(td,th){padding:10px 7px;border:1px solid #ccdcd4}
+.sheet-example th{background:#e1f2ea}
+#wedding-demo .demo-note{font-size:13px}
+#sample-status.done{color:#166044;font-weight:bold}

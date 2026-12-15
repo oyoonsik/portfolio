@@ -98,7 +98,14 @@ try {
 <p>제품 후기를 중심으로 구성한 반응형 랜딩페이지입니다. GPT의 도움을 받아 jQuery로 화면 동작을 구현했습니다.</p>
 <div class="tools-used"><span>jQuery</span><span>GPT 활용</span></div></div>
 </a>
-<a class="site rv" href="https://oyoonsik.github.io/landing-templates/" target="_blank" rel="noopener"><div class="mock"><img loading="lazy" src="assets/preview/web3-1280.webp" alt="Landing Templates PC 화면"><img loading="lazy" src="assets/preview/web3-390.webp" alt="모바일 화면"></div><h3>Landing Templates ↗</h3><p>여러 캠페인에 활용할 수 있는 상담형 랜딩 템플릿</p></a><a class="site rv" href="https://oyoonsik.github.io/wedding/" target="_blank" rel="noopener"><div class="mock"><img loading="lazy" src="assets/preview/web2-1280.webp" alt="Wedding Invitation PC 화면"><img loading="lazy" src="assets/preview/web2-390.webp" alt="모바일 화면"></div><h3>Wedding Invitation ↗</h3><p>사진과 예식 정보를 담은 모바일 청첩장</p></a></div>
+<a class="site rv" href="https://oyoonsik.github.io/landing-templates/" target="_blank" rel="noopener"><div class="mock"><img loading="lazy" src="assets/preview/web3-1280.webp" alt="Landing Templates PC 화면"><img loading="lazy" src="assets/preview/web3-390.webp" alt="모바일 화면"></div><h3>Landing Templates ↗</h3><p>여러 캠페인에 활용할 수 있는 상담형 랜딩 템플릿</p></a>
+<article class="site rv" id="wedding">
+  <div class="mock"><img loading="lazy" src="assets/preview/web2-1280.webp" alt="모바일 청첩장 첫 화면의 PC 미리보기"><img loading="lazy" src="assets/preview/web2-390.webp" alt="모바일 청첩장 첫 화면"></div>
+  <h3>Wedding Invitation</h3>
+  <p>제 결혼식에 사용할 모바일 청첩장을 직접 디자인하고 개발했습니다. 하객이 휴대폰으로 찍은 사진을 올릴 수 있도록 업로드 기능을 만들고, Google Sheets를 연동했습니다.</p>
+  <div class="tools-used"><span>개인 프로젝트</span><span>사진 업로드</span><span>Google Sheets</span></div>
+  <button type="button" id="show-demo" aria-haspopup="dialog">기능 데모 보기 →</button>
+</article></div>
 <a class="archive" href="https://oyoonsik.github.io/yunflix/" target="_blank" rel="noopener">Archive　이전 포트폴리오 YUNFLIX ↗</a></section>
 <section id="about" aria-labelledby="about-title">
   <div>
@@ -120,11 +127,25 @@ try {
 <div class="email"><span id="address">oyoonsik@gmail.com</span><button id="copy" aria-live="polite">주소 복사</button></div></section>
 </main>
 <footer class="wrap"><span>© 2026 오윤식</span><button id="toggle" aria-pressed="true">윤이 ON</button><a href="https://github.com/oyoonsik" target="_blank" rel="noopener">GitHub ↗</a><a href="#top">맨 위로 ↑</a></footer>
+<dialog id="wedding-demo" aria-labelledby="wedding-title">
+  <form method="dialog"><button aria-label="데모 닫기" autofocus>✕</button></form>
+  <small>Wedding Invitation · 공개용 데모</small>
+  <h3 id="wedding-title">하객 사진 공유</h3>
+  <p>하객이 사진을 올리고 관리자가 접수 내역을 확인하는 과정을 예시로 구성했습니다.</p>
+  <div class="sample-photo"><img src="assets/preview/web2-390.webp" alt=""><div><strong>예시 사진 1장</strong><p>wedding-sample.jpg</p></div></div>
+  <button type="button" id="try-upload">예시 사진 등록해 보기</button>
+  <div class="sheet-example">
+    <strong>Google Sheets · 접수 예시</strong>
+    <table><thead><tr><th>파일명</th><th>접수 상태</th></tr></thead>
+    <tbody><tr><td id="sample-file">—</td><td id="sample-status" aria-live="polite">대기 중</td></tr></tbody></table>
+  </div>
+  <p class="demo-note">이 데모는 사진을 전송하거나 실제 시트에 기록하지 않습니다.</p>
+</dialog>
 <dialog id="lb" aria-label="작품 상세보기"><div class="tools">
 <button id="prevArt" aria-label="이전 작품">←</button><b id="count"></b><button id="nextArt" aria-label="다음 작품">→</button>
 <button id="minus" aria-label="축소">−</button><button id="plus" aria-label="확대">＋</button><button id="close" aria-label="닫기" autofocus>✕</button></div>
 <div id="viewer" tabindex="0"><div class="info"><small id="kind"></small><h3 id="title"></h3><p id="desc"></p></div><img id="full" alt=""></div></dialog>
 <script src="js/depart.js"></script><script src="data/gallery.js"></script><script src="js/util.js"></script><script src="js/guide.js"></script><script src="js/gallery.js"></script><script src="js/reveal.js"></script><script src="js/marquee.js"></script>
-<script src="js/motion.js"></script></body></html>
+<script src="js/wedding.js"></script><script src="js/motion.js"></script></body></html>
 
 
