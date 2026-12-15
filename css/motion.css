@@ -1,0 +1,36 @@
+nav::after{content:"";position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:#ff6946;transform:scaleX(var(--read,0));transform-origin:left}
+#cover{touch-action:pan-y pinch-zoom;user-select:none;position:relative}
+#art{pointer-events:none}
+#cover:active{cursor:grabbing}
+@media(prefers-reduced-motion:no-preference){
+ .intro{animation:none}
+ .intro>*{animation:rise .65s cubic-bezier(.18,.78,.22,1) backwards}
+ .intro h1{animation-delay:.08s}
+ .intro p{animation-delay:.18s}
+ .intro .actions{animation-delay:.26s}
+ mark{background-repeat:no-repeat;animation:draw .65s .46s cubic-bezier(.17,.8,.3,1) backwards}
+ .deck{transform:perspective(950px) translateX(var(--shift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(calc(5deg + var(--roll,0deg) + var(--pull,0deg)));transition:transform .32s ease-out;animation:deal .85s cubic-bezier(.2,.9,.24,1.14) backwards}
+ .deck.dragging{transition:none}
+ .stage:before{transform:rotate(calc(-8deg - var(--roll,0deg)))}
+ .trail path{animation:route 16s linear infinite}
+ .feature .frame,.tile{transition:translate .28s,box-shadow .28s}
+ .feature img,.tile img{transition:object-position .5s ease,transform .45s}
+ .black:hover,.outline:hover{transform:translateY(-3px);box-shadow:0 4px 0 #17171a}
+ .black:active,.outline:active{transform:none;box-shadow:none}
+ .tag.entered,h2.entered{animation:rise .65s cubic-bezier(.2,.78,.25,1) backwards}
+ h2.entered{animation-delay:.09s}
+ #process li b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;transition:background .35s,rotate .35s}
+ #process .current b{background:var(--sun);rotate:-9deg}
+ dialog[open]{animation:appear .22s ease-out}
+ @media(hover:hover) and (pointer:fine){
+  .feature:hover .frame,.tile:hover{translate:0 -5px;box-shadow:0 14px 26px #17171a23}
+  .feature:hover img,.tile:hover img{object-position:50% 100%;transition:object-position 2s .18s ease-in-out,transform .5s}
+  .logo:hover img{animation:wave .6s}
+ }
+}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes draw{from{background-size:0% 100%}to{background-size:100% 100%}}
+@keyframes deal{from{opacity:0;transform:translateY(36px) rotate(-9deg) scale(.9)}}
+@keyframes route{to{stroke-dashoffset:-140}}
+@keyframes wave{30%{transform:rotate(-20deg)}70%{transform:rotate(20deg)}}
+@keyframes appear{from{opacity:0;transform:translateY(14px) scale(.98)}}

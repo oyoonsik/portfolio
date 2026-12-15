@@ -1,63 +1,79 @@
-/* ==========================================================================
-   layout.css — 네비, 히어로, 마키, 작업 방식, 연락, 푸터
-   ========================================================================== */
-
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw}
-nav b{font-size:1.15rem}
-nav ul{
-  display:flex;gap:4px;list-style:none;padding:4px;border-radius:99px;
-  background:rgba(255,255,255,.6);backdrop-filter:blur(12px);border:1.5px solid #fff;
+body{background:linear-gradient(#daecff 0,#eaf3ff 24%,#fff6eb 60%,#fff0e2 78%,#e8e1fc);word-break:keep-all;letter-spacing:-.035em}
+.wrap{width:min(88%,1180px);margin:auto;padding-inline:0}
+button{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #3658ed;outline-offset:4px}
+[hidden]{display:none!important}
+nav{position:fixed;inset:0 0 auto;z-index:10;background:#e5f1ffed;backdrop-filter:blur(16px);border-bottom:1px solid #17171a14}
+.bar,.logo,#menu,.actions,footer,.caption,.tools,.email,#tabs{display:flex;align-items:center}
+.bar,footer{height:78px;justify-content:space-between}
+.logo{gap:9px;font-size:21px;font-weight:900}
+#menu{gap:clamp(20px,3vw,46px);font-size:15px;font-weight:700}
+#menu a:hover,#menu a.active{box-shadow:inset 0 -8px var(--sun)}
+.black,.outline,#tabs button{display:inline-flex;align-items:center;justify-content:center;border-radius:50px;padding:0 24px;min-height:52px;font-size:16px;font-weight:750;border:1.5px solid;transition:.2s}
+.black,#tabs [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.black:hover,.outline:hover{background:var(--sun);color:var(--ink)}
+.bar .black,#tabs button{min-height:43px;padding:0 19px;font-size:14px}
+#hamburger{display:none}
+.hero{min-height:clamp(680px,94svh,940px);padding:130px 0 65px;display:grid;grid-template-columns:56% 44%;align-items:center}
+.kicker{font-size:15px;letter-spacing:.01em;font-weight:750;display:flex;align-items:center;gap:9px}
+.kicker:before{content:'';border-radius:50%;width:11px;height:11px;background:#ff633b}
+h1{font-size:min(6.15vw,82px);font-weight:900;letter-spacing:-.078em;line-height:1.15;margin:24px 0}
+.intro p{font-size:clamp(17px,1.55vw,23px)}
+.actions{gap:10px;margin-top:32px}
+.stage{position:relative;isolation:isolate}
+.deck{width:73%;margin:auto;background:white;border:2px solid;border-radius:22px;padding:10px 10px 0;transform:rotate(5deg);box-shadow:5px 7px 0 #17171a;position:relative}
+.stage:before{content:'';position:absolute;inset:4% 15% 2% 10%;transform:rotate(-8deg);background:var(--sun);border:2px solid;border-radius:22px}
+#cover{display:block;width:100%;aspect-ratio:1/1.08;overflow:hidden;border-radius:13px;cursor:zoom-in}
+#cover img,.tile img,.feature img{display:block;object-fit:cover;object-position:top;width:100%;height:100%;transition:transform .5s}
+.caption{height:55px;padding-left:10px;font-size:16px;font-weight:850;letter-spacing:.06em}
+.caption span{margin-right:auto}
+.caption button,.tools button{font-size:23px;min-width:44px;height:44px;border-radius:50%}
+.caption button:hover{background:var(--sun)}
+.marq{overflow:hidden;border-block:1px solid;background:#fff9;transform:rotate(-1.2deg);width:100%}
+.marq div{display:flex;width:max-content;align-items:center;font-weight:850;font-size:clamp(18px,2vw,28px);animation:roll 35s linear infinite;padding:13px 0}
+.marq i{font-style:normal;color:var(--coral);margin:0 3vw}
+@keyframes roll{to{transform:translateX(-50%)}}
+section{padding:90px 0;scroll-margin-top:40px}
+section+section,footer,li{border-top:1px solid #17171a33}
+h2{font-size:clamp(32px,4.3vw,60px);margin:16px 0 36px;line-height:1.18;letter-spacing:-.065em}
+h3{font-size:clamp(21px,2vw,30px);letter-spacing:-.05em;line-height:1.3}
+p{line-height:1.65}
+.grid,#gal,#about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 26px}
+#about p{font-size:19px}
+dl{display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:800;font-size:20px;margin:20px 0}
+dd{font-size:34px}
+li{display:grid;grid-template-columns:8% 26% 1fr;align-items:center;padding:26px 0}
+li b{font-size:18px}
+#contact{text-align:center}
+#contact h2{margin-bottom:20px}
+#contact .black{font-size:clamp(20px,3vw,38px);padding:14px 36px;margin:28px auto 18px}
+.email{justify-content:center;gap:12px}
+#copy,.archive{text-decoration:underline;text-underline-offset:4px;font-weight:700;padding-block:12px}
+footer{font-size:14px;font-weight:650}
+@media(max-width:850px){
+.bar{height:64px;gap:14px}.bar .black{margin-left:auto;min-height:38px;padding:0 15px}
+#hamburger{display:block;font-size:14px;font-weight:750;min-height:44px}
+#menu{display:none;position:absolute;top:100%;inset-inline:-7%;padding:12px 6% 22px;background:#e5f1ff;box-shadow:0 14px 15px #0001}
+#menu.open{display:grid;gap:0}#menu a{padding:12px}
+.actions a{padding:0 14px;font-size:14px;min-height:46px}
+.hero{min-height:590px;padding-top:110px}
+section{padding:65px 0;scroll-margin-top:24px}
+#about{grid-template-columns:1fr;gap:0}#about p{font-size:17px}
 }
-nav li a{display:block;padding:7px 16px;border-radius:99px;font-weight:600;font-size:.9rem;transition:background .2s,color .2s}
-nav li a:hover{background:var(--ink);color:#fff}
-
-/* hero */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
-.hero h1{font-size:clamp(2.8rem,7.6vw,7.8rem);line-height:1.08;font-weight:900;letter-spacing:-.04em;max-width:9em}
-.hero p{margin-top:4vh;max-width:28em;font-size:clamp(1rem,1.4vw,1.2rem);color:var(--mute)}
-.hero .tag{align-self:flex-start;margin-bottom:3vh}
-.hero .scroll{margin-top:5vh;font-weight:700}
-.hero .scroll span{display:inline-block;animation:bob 1.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(6px)}}
-
-/* marquee: 같은 내용을 두 번 이어 붙이고 -50% 이동 → 끊김 없는 반복 */
-.marq{
-  position:relative;z-index:2;overflow:hidden;white-space:nowrap;padding:18px 0;
-  border-block:1.5px solid rgba(23,23,26,.1);background:rgba(255,255,255,.35);backdrop-filter:blur(6px);
+@media(max-width:700px){
+.logo{font-size:18px;gap:5px}.logo img{width:30px;height:30px}
+.hero{display:block;padding:105px 0 48px}
+h1{font-size:clamp(35px,11.1vw,59px);margin:16px 0}
+.kicker{font-size:13px}.actions{margin-top:20px;gap:8px}
+.stage{width:min(86%,345px);margin:42px auto 0}
+.deck{padding:6px 6px 0;border-radius:16px;box-shadow:3px 4px}
+.caption{height:44px;font-size:13px}
+.grid{grid-template-columns:1fr;gap:30px}
+h2{margin:12px 0 26px}
+li{grid-template-columns:40px 1fr;row-gap:7px;padding:20px 0}li p{grid-column:2}
+footer{font-size:12px}.email{font-size:15px}
 }
-.marq div{display:inline-block;animation:marquee 30s linear infinite}
-.marq span{display:inline-block;margin:0 1.4rem;font-weight:800;font-size:1.3rem}
-.marq i{font-style:normal;color:var(--coral)}
-@keyframes marquee{to{transform:translateX(-50%)}}
-
-/* process */
-.right{text-align:right}
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:2.4vw;max-width:62%;margin-left:auto}
-.step{
-  position:relative;border-radius:26px;padding:34px 26px 26px;
-  background:rgba(255,255,255,.55);backdrop-filter:blur(16px);border:1.5px solid #fff;
-  box-shadow:0 16px 40px rgba(70,95,160,.13);
-}
-.step .n{position:absolute;top:-16px;left:22px;background:var(--coral);color:#fff;font-weight:900;border-radius:99px;padding:2px 16px}
-.step h3{margin:6px 0;font-size:1.45rem;letter-spacing:-.02em}
-.step p{color:var(--mute);font-size:.93rem}
-
-/* contact */
-.contact{text-align:center}
-.contact a.big{
-  display:inline-block;background:var(--ink);color:#fff;font-weight:900;
-  font-size:clamp(2rem,6vw,5rem);letter-spacing:-.03em;padding:.35em .9em;border-radius:99px;
-  transition:background .3s,transform .3s;
-}
-.contact a.big:hover{background:var(--coral);transform:rotate(-2deg) scale(1.04)}
-
-footer{position:relative;z-index:2;display:flex;justify-content:space-between;padding:4vh 6vw 16vh;font-weight:600;color:var(--mute)}
-
-@media (max-width:820px){
-  nav ul li:not(:last-child){display:none}
-  .steps{grid-template-columns:1fr;max-width:none}
-}
-@media (prefers-reduced-motion:reduce){
-  .hero .scroll span,.marq div{animation:none}
-}
+@media(max-width:380px){.actions a{font-size:13px;padding:0 11px}.intro p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.marq{width:calc(100% - 4px);margin-inline:auto}

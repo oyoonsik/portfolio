@@ -1,40 +1,11 @@
-/* ==========================================================================
-   guide.css — 안내 캐릭터 '윤이', 말풍선, 비행 경로
-   ========================================================================== */
-
-/* 비행 경로: 문서 전체 높이의 SVG (경로 좌표는 js/guide.js 가 계산) */
-/* 내용(z-index:2)보다 위에 둠: 아래에 두면 마키·유리 카드의 blur 에 가려져 선이 끊겨 보임. 네비(40)·캐릭터(60)보다는 아래 */
-#trail{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:5}
-#trail path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
-#trailFull{stroke:rgba(23,23,26,.18);stroke-width:2;stroke-dasharray:2 12}
-#trailDone{stroke:var(--coral);stroke-width:3}
-
-/* 캐릭터: 화면에 고정, 위치는 스크롤 진행도에 따라 JS 가 transform 으로 이동 */
-#pilot{position:fixed;left:0;top:0;z-index:60;pointer-events:none;will-change:transform}
-#bob{animation:hop 2.4s ease-in-out infinite}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-#mascot{display:block;width:clamp(78px,9vw,128px);transform-origin:50% 60%}
-#mascot .mouth-o{display:none}
-#mascot.wow .mouth-s{display:none}
-#mascot.wow .mouth-o{display:inline}
-#mascot .lid{transform-origin:50% 0;transform:scaleY(0)}
-#mascot.blink .lid{transform:scaleY(1)}
-
-/* 말풍선: #pilot 의 클래스(l/r)로 좌우 위치와 꼬리 방향 결정 */
-/* 말풍선: 데스크톱에서는 캐릭터 머리 위(위치는 js/guide.js 가 left/right/bottom 으로 지정),
-   .l = 캐릭터가 화면 오른쪽(말풍선은 왼쪽으로 뻗음), .r = 왼쪽(오른쪽으로 뻗음) */
-#bubble{
-  position:fixed;z-index:61;pointer-events:none;width:max-content;max-width:min(270px,36vw);min-height:46px;
-  background:#fff;border:3px solid var(--ink);border-radius:20px;padding:11px 16px;
-  font-weight:600;font-size:.92rem;box-shadow:5px 5px 0 var(--ink);
-}
-#bubble.l{border-radius:20px 20px 4px 20px}
-#bubble.r{border-radius:20px 20px 20px 4px}
-
-@media (max-width:820px){
-  /* 모바일: 본문을 가리지 않도록 화면 하단에 고정 */
-  #bubble{left:5vw;right:5vw;bottom:14px;top:auto;width:auto;max-width:none;border-radius:18px}
-}
-@media (prefers-reduced-motion:reduce){
-  #bob{animation:none}
-}
+.trail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-15deg) scale(1.03);z-index:-1}
+#pilot{position:absolute;width:21%;bottom:7%;left:-4%;pointer-events:none;animation:bob 3s ease-in-out infinite}
+#mascot{display:block;width:100%}
+.lid,.mouth-o{display:none}
+.blink .lid{display:block}
+#bubble{position:absolute;bottom:105%;right:32%;background:white;border:2px solid;padding:8px 13px;white-space:nowrap;border-radius:16px 16px 0 16px;box-shadow:3px 3px;font-size:14px;font-weight:700;transition:opacity .3s}
+.quiet #pilot,.quiet .trail{display:none}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-6deg)}}
+@media(max-width:1100px){#bubble{display:none}}
+@media(max-width:700px){#pilot{left:auto;right:-6%;bottom:25%}}
+@media(min-width:701px){#pilot{left:-8%}#bubble{right:8%}}

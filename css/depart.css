@@ -1,0 +1,22 @@
+#departure{display:none}
+.departing #departure{display:block;position:fixed;inset:0;z-index:99;pointer-events:none;--size:clamp(110px,12vw,162px)}
+.departing #pilot{visibility:hidden;animation:none}
+.departing:not(.launched) :is(.deck,.intro>*,mark){animation-play-state:paused}
+.sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#edf6ff,#d4e9ff 74%)}
+#traveler{position:absolute;width:var(--size);height:var(--size);left:calc(50% - var(--size)/2);top:calc(45% - var(--size)/2)}
+#traveler svg{display:block;width:100%;animation:floatTrip 1.45s ease-in-out infinite}
+#traveler .lid{display:block;animation:winkTrip 1.65s infinite;transform-box:fill-box;transform-origin:center}
+.ticket{position:absolute;top:calc(45% + var(--size)/2 + 22px);left:50%;transform:translateX(-50%);width:min(248px,62vw);text-align:center}
+.route{display:flex;justify-content:space-between;font-size:12px;font-weight:850;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.rail{margin:9px 0 15px;height:12px;background:#fff;border:2px solid;border-radius:18px;overflow:hidden}
+#distance{height:100%;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:none}
+.ticket strong{font-size:17px;letter-spacing:-.05em}
+.launched .sky{animation:liftSky .52s .35s both}
+.launched .ticket{animation:liftSky .24s .47s both}
+.launched #traveler svg{animation:takeOff .52s ease-in-out both}
+@keyframes liftSky{from{opacity:1}to{opacity:0}}
+@keyframes winkTrip{0%,9%,18%,100%{transform:scaleY(0)}12%,15%{transform:scaleY(1)}}
+@keyframes floatTrip{0%,100%{transform:translateX(-6px) rotate(-5deg)}50%{transform:translateX(6px) rotate(5deg)}}
+@keyframes takeOff{0%,100%{transform:none}30%{transform:translateX(-8px) rotate(-7deg)}68%{transform:translateX(6px) rotate(7deg)}}
+@media(max-width:700px){.launched .sky{animation-delay:.28s;animation-duration:.36s}.launched .ticket{animation-delay:.39s}}
+@media(max-height:450px){.departing #departure{--size:80px}#traveler{top:18%}.ticket{top:56%}}

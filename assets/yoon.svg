@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="mascot" viewBox="0 0 120 120" aria-label="안내 캐릭터 윤이" role="img">
+      <path d="M60 14c3-9 12-10 16-4-6 0-10 2-12 6z" fill="#7be0b8" stroke="#17171a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M60 18C28 18 10 44 12 72c2 28 20 40 48 40s46-12 48-40c2-28-16-54-48-54z" fill="#ffd23f" stroke="#17171a" stroke-width="4"/>
+      <g>
+        <circle cx="42" cy="62" r="12" fill="#fff" stroke="#17171a" stroke-width="3"/>
+        <circle cx="78" cy="62" r="12" fill="#fff" stroke="#17171a" stroke-width="3"/>
+        <circle class="p" cx="42" cy="62" r="5.5" fill="#17171a"/>
+        <circle class="p" cx="78" cy="62" r="5.5" fill="#17171a"/>
+        <path display="none" d="M28 50h28v24H28z" fill="#ffd23f"/><path display="none" d="M64 50h28v24H64z" fill="#ffd23f"/>
+      </g>
+      <circle cx="26" cy="82" r="6" fill="#ff5a36" opacity=".45"/><circle cx="94" cy="82" r="6" fill="#ff5a36" opacity=".45"/>
+      <path class="mouth-s" d="M48 86q12 12 24 0" fill="none" stroke="#17171a" stroke-width="4" stroke-linecap="round"/>
+      <ellipse display="none" cx="60" cy="92" rx="9" ry="8" fill="#17171a"/>
+    </svg>
