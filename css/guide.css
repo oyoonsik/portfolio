@@ -3,7 +3,8 @@
    ========================================================================== */
 
 /* 비행 경로: 문서 전체 높이의 SVG (경로 좌표는 js/guide.js 가 계산) */
-#trail{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1}
+/* 내용(z-index:2)보다 위에 둠: 아래에 두면 마키·유리 카드의 blur 에 가려져 선이 끊겨 보임. 네비(40)·캐릭터(60)보다는 아래 */
+#trail{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:5}
 #trail path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
 #trailFull{stroke:rgba(23,23,26,.18);stroke-width:2;stroke-dasharray:2 12}
 #trailDone{stroke:var(--coral);stroke-width:3}
