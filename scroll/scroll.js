@@ -18,11 +18,11 @@
   });
 
   // 움직임 줄이기 설정이면 모두 끝난 상태로 두고 스크롤 연동은 하지 않음
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) {
     scenes.forEach((s) => s.style.setProperty("--p", 1));
     count.textContent = "10";
     say.parentElement.hidden = true;
-    return;
   }
 
   let cur = -1, queued = false;
@@ -50,9 +50,46 @@
   }
 
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  addEventListener("scroll", queue, { passive: true });
-  addEventListener("resize", queue);
-  update();
+  if (!still) {
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    update();
+  }
+
+  // 뷰어: 누른 이미지의 원본을 보여주고, 같은 종류(배너/상세페이지/메인 비주얼) 안에서 이전·다음 이동
+  const lb = document.getElementById("lb"), lbi = document.getElementById("lbi");
+  const list = window.GALLERY || [];
+  let kindList = [], idx = 0;
+  const name = (u) => u.split("/").pop().replace(/\.\w+$/, "");
+
+  function show(i) {
+    idx = (i + kindList.length) % kindList.length;
+    const g = kindList[idx];
+    lbi.src = "../" + g.src;
+    lbi.alt = g.title;
+    document.getElementById("lbk").textContent = g.kind;
+    document.getElementById("lbt").textContent = g.title;
+    document.getElementById("lbd").textContent = g.desc;
+    document.getElementById("lbv").scrollTop = 0;
+  }
+  function open(img) {
+    const g = list.find((x) => name(x.thumb) === name(img.src));
+    if (!g) return;
+    kindList = list.filter((x) => x.kind === g.kind);
+    show(kindList.indexOf(g));
+    document.body.style.overflow = "hidden"; // 뒤 페이지가 같이 스크롤되지 않게
+    lb.showModal();
+  }
+  lb.addEventListener("close", () => { document.body.style.overflow = ""; lbi.removeAttribute("src"); });
+  document.getElementById("lbx").onclick = () => lb.close();
+  document.getElementById("lbp").onclick = () => show(idx - 1);
+  document.getElementById("lbn").onclick = () => show(idx + 1);
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.id === "lbv") lb.close(); });
+  document.querySelectorAll(".col img").forEach((img) => {
+    img.tabIndex = 0;
+    img.addEventListener("click", () => open(img));
+    img.addEventListener("keydown", (e) => { if (e.key === "Enter") open(img); });
+  });
 
   // 이메일 주소 복사
   document.getElementById("copy").addEventListener("click", (e) => {

@@ -46,6 +46,7 @@
   <section class="scene s3" style="--len:4.5" data-say="이건 6년 넘게 만든 광고 디자인이야. 배너, 메인 비주얼, 상세페이지!">
     <div class="pin">
       <h2 class="mix">광고 디자인</h2>
+      <p class="tip">이미지를 누르면 전체를 볼 수 있어요</p>
       <div class="col a" style="--a:0;--b:1;--gap:0vh">
         <img src="../assets/preview/banner_07.webp" alt="얼리윈터 배너">
         <img src="../assets/preview/banner_04.webp" alt="두근두근 봄 배너">
@@ -142,6 +143,17 @@
 <!-- 안내 캐릭터: 장면이 바뀔 때마다 말이 바뀜 -->
 <div id="guide" aria-live="polite"><span id="say"></span><img src="../assets/yoon.svg" alt="" width="84" height="84"></div>
 
+<!-- 이미지를 누르면 원본을 보여주는 뷰어 (목록·원본 경로는 기존 data/gallery.js 를 그대로 씀) -->
+<dialog id="lb" aria-label="작품 크게 보기">
+  <button id="lbx" type="button" aria-label="닫기">✕</button>
+  <div id="lbv">
+    <p id="lbk"></p><h3 id="lbt"></h3><p id="lbd"></p>
+    <img id="lbi" alt="">
+    <nav><button id="lbp" type="button">← 이전</button><button id="lbn" type="button">다음 →</button></nav>
+  </div>
+</dialog>
+
+<script src="../data/gallery.js"></script>
 <script src="scroll.js"></script>
 </body>
 </html>

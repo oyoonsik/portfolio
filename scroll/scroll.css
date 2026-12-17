@@ -57,7 +57,21 @@ mark{background:linear-gradient(transparent 58%,var(--sun) 58%);color:inherit;pa
 .col:nth-of-type(1){left:4%}
 .col:nth-of-type(2){left:36%}
 .col:nth-of-type(3){left:68%}
-.col img{width:100%;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.col img{width:100%;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45);cursor:zoom-in;transition:transform .25s}
+.col img:hover{transform:scale(1.03)}
+.tip{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:3;pointer-events:none;white-space:nowrap;
+  background:#fff;color:var(--ink);font-weight:800;font-size:.85rem;padding:.5em 1.2em;border-radius:99px}
+
+/* 원본 뷰어 */
+#lb{border:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(10,10,12,.96);color:#fff}
+#lbv{height:100%;overflow:auto;overscroll-behavior:contain;padding:10vh 6vw 8vh;display:flex;flex-direction:column;align-items:center;text-align:center}
+#lbk{font-weight:800;color:var(--sun);font-size:.85rem}
+#lbt{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:900;margin:.3em 0}
+#lbd{max-width:40em;opacity:.75;font-size:.95rem}
+#lbi{width:min(880px,100%);height:auto;margin-top:4vh;border-radius:8px;background:#222}
+#lbv nav{display:flex;gap:10px;margin-top:4vh}
+#lbv nav button,#lbx{font:inherit;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:2px solid #fff;border-radius:99px;padding:.5em 1.3em;cursor:pointer}
+#lbx{position:fixed;top:16px;right:5vw;z-index:2}
 .col.tall img{aspect-ratio:3/4;object-fit:cover;object-position:top}
 
 /* 4. 웹 프로젝트: 카드가 올라와 덮음 */
