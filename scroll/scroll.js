@@ -25,6 +25,7 @@
     say.parentElement.hidden = true;
   }
 
+  const menu = [...document.querySelectorAll("#menu a")];
   let cur = -1, queued = false;
 
   function update() {
@@ -45,6 +46,7 @@
       cur = now;
       say.textContent = scenes[now].dataset.say || "";
       say.style.animation = "none"; void say.offsetWidth; say.style.animation = ""; // 말풍선 팝 다시 재생
+      menu.forEach((m) => m.classList.toggle("on", +m.dataset.go.split(",")[0] === now));
     }
     bar.style.width = (y / (document.documentElement.scrollHeight - h)) * 100 + "%";
   }
@@ -55,6 +57,14 @@
     addEventListener("resize", queue);
     update();
   }
+
+  // 상단 메뉴: 장면 안에서 내용이 보이는 지점으로 바로 이동 (긴 거리라 부드러운 스크롤은 쓰지 않음)
+  menu.forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const [i, p] = a.dataset.go.split(",").map(Number);
+    const s = scenes[i];
+    scrollTo(0, s.offsetTop + p * (s.offsetHeight - s.firstElementChild.offsetHeight));
+  }));
 
   // 뷰어: 누른 이미지의 원본을 보여주고, 같은 종류(배너/상세페이지/메인 비주얼) 안에서 이전·다음 이동
   const lb = document.getElementById("lb"), lbi = document.getElementById("lbi");

@@ -15,6 +15,14 @@
 <div id="bar" aria-hidden="true"></div>
 <header class="top">
   <b>오윤식</b>
+  <!-- data-go="장면번호,그 장면에서의 진행도": 내용이 보이는 지점으로 바로 이동 -->
+  <nav id="menu" aria-label="장면 이동">
+    <a href="#s2" data-go="1,.6">경력</a>
+    <a href="#s3" data-go="2,.3">광고 디자인</a>
+    <a href="#s4" data-go="3,.02">웹 프로젝트</a>
+    <a href="#s5" data-go="4,.8">역량</a>
+    <a href="#s6" data-go="5,0">문의</a>
+  </nav>
   <a href="../">기존 포트폴리오 ↗</a>
 </header>
 
@@ -43,7 +51,7 @@
   </section>
 
   <!-- 3. 광고 디자인: 세 줄이 서로 다른 속도로 올라옴 -->
-  <section class="scene s3" style="--len:4.5" data-say="이건 6년 넘게 만든 광고 디자인이야. 배너, 메인 비주얼, 상세페이지!">
+  <section class="scene s3" id="s3" style="--len:4.5" data-say="이건 6년 넘게 만든 광고 디자인이야. 배너, 메인 비주얼, 상세페이지!">
     <div class="pin">
       <h2 class="mix">광고 디자인</h2>
       <p class="tip">이미지를 누르면 전체를 볼 수 있어요</p>
@@ -116,7 +124,7 @@
   </section>
 
   <!-- 5. 역량 -->
-  <section class="scene s5" style="--len:2.6" data-say="디자인부터 퍼블리싱, 간단한 서버 연동까지 혼자 끝낼 수 있어.">
+  <section class="scene s5" id="s5" style="--len:2.6" data-say="디자인부터 퍼블리싱, 간단한 서버 연동까지 혼자 끝낼 수 있어.">
     <div class="pin">
       <h2>디자인부터 웹 개발까지,<br><mark>총 경력 10년</mark>의<br>오윤식입니다.</h2>
       <dl>
@@ -130,7 +138,7 @@
   </section>
 
   <!-- 6. 연락 (고정 없이 한 화면) -->
-  <section class="scene s6" style="--len:1" data-say="도착! 끝까지 봐줘서 고마워. 마음에 들었다면 연락 줘.">
+  <section class="scene s6" id="s6" style="--len:1" data-say="도착! 끝까지 봐줘서 고마워. 마음에 들었다면 연락 줘.">
     <div class="pin">
       <h2>채용 및 프로젝트 문의</h2>
       <a class="mail" href="mailto:oyoonsik@gmail.com?subject=포트폴리오%20문의">이메일 보내기 ↗</a>
