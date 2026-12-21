@@ -5,6 +5,7 @@
   const say = document.getElementById("say");
   const bar = document.getElementById("bar");
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  let hideSay;
 
   // web 카드: 카드 i 는 자기 구간에서 아래로부터 올라옴 (첫 카드는 처음부터 보임)
   const cards = [...document.querySelectorAll(".s4 .card")];
@@ -46,6 +47,7 @@
       cur = now;
       say.textContent = scenes[now].dataset.say || "";
       say.style.animation = "none"; void say.offsetWidth; say.style.animation = ""; // 말풍선 팝 다시 재생
+      say.classList.remove("off"); clearTimeout(hideSay); hideSay = setTimeout(() => say.classList.add("off"), 4500); // 콘텐츠를 가리지 않게 잠깐만 보임
       menu.forEach((m) => m.classList.toggle("on", +m.dataset.go.split(",")[0] === now));
     }
     bar.style.width = (y / (document.documentElement.scrollHeight - h)) * 100 + "%";

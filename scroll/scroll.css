@@ -22,11 +22,11 @@ mark{background:linear-gradient(transparent 58%,var(--sun) 58%);color:inherit;pa
 
 /* 상단 바·진행 막대 */
 #bar{position:fixed;left:0;top:0;height:4px;width:0;background:var(--coral);z-index:30}
-.top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px 6vw;z-index:20;mix-blend-mode:difference;color:#fff;font-weight:800}
+.top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px 6vw;z-index:20;color:var(--ink);font-weight:800;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .top a{font-size:.9rem}
 #menu{display:flex;gap:clamp(14px,2.4vw,34px)}
 #menu a{font-weight:700;opacity:.65;border-bottom:2px solid transparent}
-#menu a.on{opacity:1;border-color:#fff}
+#menu a.on{opacity:1;border-color:currentColor}
 
 /* 1. 인트로 ------------------------------------------------------------ */
 .s1{--a:.35;--b:.9;--t:clamp(0,calc((var(--p) - var(--a)) / (var(--b) - var(--a))),1)}
@@ -52,7 +52,7 @@ mark{background:linear-gradient(transparent 58%,var(--sun) 58%);color:inherit;pa
 /* 3. 광고 디자인: 세 줄이 아래에서 위로 */
 .s3 .pin{background:#101012;padding:0;display:block}
 /* 제목은 이미지 위에서도 읽히도록 검정 알약 위에 흰 글씨 */
-.s3 h2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;
+.s3 h2{position:absolute;left:calc(50% - var(--t) * 34%);top:calc(50% + var(--t) * 39%);transform:translate(-50%,-50%) scale(calc(1 - var(--t) * .55));z-index:3;pointer-events:none;
   font-size:clamp(2.4rem,8vw,8rem);font-weight:900;letter-spacing:-.05em;color:#fff;background:var(--ink);
   padding:.12em .5em .18em;border-radius:99px;white-space:nowrap;box-shadow:0 0 0 .12em rgba(255,255,255,.9)}
 .col{position:absolute;top:100%;width:28%;display:flex;flex-direction:column;gap:3vh;
@@ -114,7 +114,8 @@ mark{background:linear-gradient(transparent 58%,var(--sun) 58%);color:inherit;pa
 #guide{position:fixed;right:3vw;bottom:3vh;z-index:25;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
 #guide img{animation:bob 3s ease-in-out infinite}
 #say{background:#fff;border:2px solid var(--ink);border-radius:16px 16px 0 16px;padding:8px 13px;max-width:min(260px,52vw);
-  box-shadow:3px 3px 0 var(--ink);font-size:.85rem;font-weight:700;animation:pop .4s both}
+  box-shadow:3px 3px 0 var(--ink);font-size:.85rem;font-weight:700;animation:pop .4s backwards;transition:opacity .4s,transform .4s}
+#say.off{opacity:0;transform:scale(.9)}
 @keyframes bob{50%{transform:translateY(-7px) rotate(-6deg)}}
 @keyframes pop{from{opacity:0;transform:scale(.85)}}
 
@@ -133,6 +134,8 @@ mark{background:linear-gradient(transparent 58%,var(--sun) 58%);color:inherit;pa
   .card h3{font-size:clamp(1.9rem,9vw,3rem);margin-bottom:1vh}
   .s5 .pin{grid-template-columns:1fr;align-content:center;gap:3vh}
   #say{font-size:.78rem}
+  .tip .long{display:none}
+  .s3 h2{left:calc(50% - var(--t) * 27.5%);top:calc(50% + var(--t) * (100px - 50%));transform:translate(-50%,-50%) scale(calc(1 - var(--t) * .5))}
   #guide img{width:60px;height:60px}
 }
 
