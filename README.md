@@ -4,7 +4,7 @@
 
 광고를 보고 들어온 고객이 제품을 살펴보고 이벤트에 참여하거나 상담을 신청하는 과정을 만듭니다. 광고 디자인으로 시작해 반응형 웹 퍼블리싱, JavaScript 인터랙션, PHP 기반 상담 DB 연동까지 업무 범위를 넓혀 왔습니다.
 
-[**포트폴리오 바로 보기 ↗**](https://oyoonsik.github.io/portfolio/)　·　[광고 디자인](https://oyoonsik.github.io/portfolio/#design)　·　[웹 프로젝트](https://oyoonsik.github.io/portfolio/#work)　·　[이메일](mailto:oyoonsik@gmail.com)
+[**스크롤 포트폴리오 ↗**](https://oyoonsik.github.io/portfolio/)　·　[기존 포트폴리오 ↗](https://oyoonsik.github.io/portfolio/classic.html)　·　[광고 디자인](https://oyoonsik.github.io/portfolio/classic.html#design)　·　[웹 프로젝트](https://oyoonsik.github.io/portfolio/classic.html#work)　·　[이메일](mailto:oyoonsik@gmail.com)
 
 ## 전문 분야와 실무 역량
 
@@ -29,7 +29,7 @@
 | [AdFlow Landing ↗](https://oyoonsik.github.io/adflow-landing-test/) | 랜딩페이지의 상담 신청 폼을 AdFlow 상담 DB에 연동했습니다. 신청 내역을 관리자 센터에서 기간과 상세페이지별로 조회할 수 있습니다. |
 | [지니앤솔루션 ↗](https://geniensol.co.kr/) | Claude와 Higgsfield를 활용해 기업 홈페이지를 제작했습니다. 스크롤을 따라 쇼릴에서 브랜드 소개로 이어지는 화면을 PC와 모바일에 맞춰 구성했습니다. |
 | [쏙타임 ↗](https://www.ssogtime1.com/gns69f07d9f47ddc) | 제품 후기를 중심으로 반응형 랜딩페이지를 구성하고, GPT의 도움을 받아 jQuery로 인터랙션을 구현했습니다. |
-| [모바일 청첩장 · 개인 프로젝트 ↗](https://oyoonsik.github.io/portfolio/#wedding) | 제 결혼식을 위해 모바일 청첩장을 디자인하고 개발했습니다. 하객 사진 업로드 기능을 구현하고 Google Sheets를 연동했습니다. 포트폴리오에서는 실제 데이터를 사용하지 않는 예시 데모를 볼 수 있습니다. |
+| [모바일 청첩장 · 개인 프로젝트 ↗](https://oyoonsik.github.io/portfolio/classic.html#wedding) | 제 결혼식을 위해 모바일 청첩장을 디자인하고 개발했습니다. 하객 사진 업로드 기능을 구현하고 Google Sheets를 연동했습니다. 포트폴리오에서는 실제 데이터를 사용하지 않는 예시 데모를 볼 수 있습니다. |
 | [랜딩페이지 템플릿 ↗](https://oyoonsik.github.io/landing-templates/) | 여러 광고 캠페인에서 재사용할 수 있도록 상담 신청형 랜딩페이지를 템플릿으로 만들었습니다. |
 
 ## 대표 상세페이지

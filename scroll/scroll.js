@@ -75,7 +75,7 @@
   function show(i) {
     idx = (i + kindList.length) % kindList.length;
     const g = kindList[idx];
-    lbi.src = "../" + g.src;
+    lbi.src = g.src;
     lbi.alt = g.title;
     document.getElementById("lbk").textContent = g.kind;
     document.getElementById("lbt").textContent = g.title;
