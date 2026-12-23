@@ -165,7 +165,7 @@ function atmosphere(canvas) {
   const mist=smoke(660,660,rnd);
   const sparks=Array.from({length:550},()=>[rnd(),rnd(),rnd(),rnd()]);
   const c=canvas.getContext('2d');
-  const pictures=['web1','genie-reel','yahoman-reel','ssog','web3','genie','web2','web0'].map(name=>{
+  const pictures=['web1','kwangdong','genie-reel','yahoman-reel','ssog','web3','genie','web2','web0'].map(name=>{
     const img=new Image();
     img.src='assets/preview/'+name+'-1280.webp';
     return img;
@@ -235,7 +235,7 @@ function atmosphere(canvas) {
     }
     for(let i=pictures.length-1;i>=0;i--){
       const img=pictures[i];
-      const depth=.255+i*.086-p;
+      const depth=.255+i*.602/(pictures.length-1)-p;
       if(depth<=-.03||!img.naturalWidth)continue;
       const z=.16/(depth+.078);
       const size=d*(w<h?.46:.38)*z;

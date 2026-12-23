@@ -26,6 +26,7 @@
 
 | 프로젝트 | 직접 작업한 내용 |
 | --- | --- |
+| [광동 침향환 프리미엄 ↗](https://oyoonsik.github.io/portfolio/projects/kwangdong/) | Three.js로 나무 상자와 금빛 육각 용기가 열리는 과정을 구현한 3D 시안입니다. 스크롤과 드래그로 제품을 살펴보거나 여섯 장면을 자동 재생할 수 있습니다. 상담 폼은 전송 없이 체험할 수 있는 데모입니다. |
 | [야호맨 골드 ↗](https://oyoonsik.github.io/portfolio/projects/yahoman/) | 스크롤에 맞춰 상자가 열리고 개별 포장이 나타납니다. 패키지를 드래그해 여러 각도에서 살펴볼 수 있습니다. |
 | [THE GENIE Reel ↗](https://oyoonsik.github.io/portfolio/projects/genie/) | 스크롤 위치에 16초 영상의 재생 시점을 맞춰 램프에서 제품으로 이어지는 장면을 직접 탐색할 수 있게 했습니다. |
 | [AdFlow Landing ↗](https://oyoonsik.github.io/adflow-landing-test/) | 랜딩페이지의 상담 신청 폼을 AdFlow 상담 DB에 연동했습니다. 신청 내역을 관리자 센터에서 기간과 상세페이지별로 조회할 수 있습니다. |

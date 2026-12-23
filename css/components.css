@@ -63,10 +63,10 @@ dialog{width:100%;border-radius:0}
 .tools-used{display:flex;gap:8px;margin-top:20px}
 .tools-used span{font-size:14px;font-weight:700;background:#e2edf8;padding:6px 14px;border-radius:20px}
 @media(max-width:700px){#work .wide-project{display:block}.project-info{padding:18px 20px 22px}.tools-used{margin-top:14px}}
-#work .site:nth-child(4) .mock{background:#d7e7fa}
-#work .site:nth-child(5) .mock{background:#bce3d9}
-#work .site:nth-child(7) .mock{background:#f4cdbd}
-#work .site:nth-child(8) .mock{background:#e7d7ed}
+#work .site:nth-child(5) .mock{background:#d7e7fa}
+#work .site:nth-child(6) .mock{background:#bce3d9}
+#work .site:nth-child(8) .mock{background:#f4cdbd}
+#work .site:nth-child(9) .mock{background:#e7d7ed}
 .project-info p{text-wrap:balance}
 #work .flow{container-type:inline-size;background:#bfd6f7}
 .dashboard{position:absolute;inset:10% 12% 10% 6%;display:flex;background:#f3f6fb;color:#112541;font-size:1.62cqw;letter-spacing:0;border:.66cqw solid #15171e;border-radius:1.9cqw;overflow:hidden;box-shadow:0 10px 23px #0002}
@@ -109,6 +109,8 @@ dialog{width:100%;border-radius:0}
 .sheet-example th{background:#e1f2ea}
 #wedding-demo .demo-note{font-size:13px}
 #sample-status.done{color:#166044;font-weight:bold}
+#work .reel-kwangdong .mock{background:#f3e2c7}
+.reel-kwangdong .tools-used span{background:#f7ead6}
 #work .reel-yahoman .mock{background:#e8ddfa}
 #work .reel-genie .mock{background:#d2edff}
 #work [class*="reel-"] .tools-used{flex-wrap:wrap;gap:6px;margin-top:14px}

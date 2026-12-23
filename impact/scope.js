@@ -6,7 +6,8 @@
   const reduce=matchMedia('(prefers-reduced-motion:reduce)');
   const clamp=t=>Math.min(1,Math.max(0,t));
   const ease=t=>1-Math.pow(1-clamp(t),3);
-  const hits=new Set();
+  // Each viewer retains its own hit list, even when a gallery filter rebuilds the tiles.
+  const hits=new WeakMap();
   const number=n=>String(n).padStart(2,'0');
   const fallback=new Image();
   fallback.src='impact/projectile.webp';
@@ -312,16 +313,17 @@
         {transform:'perspective(850px) translateZ(0)'}],{duration:290,easing:'ease-out'});
     };
   };
-  function remember(tile){
-    hits.add(tile.dataset.id);
+  function remember(tile,viewer){
+    const seen=hits.get(viewer);
+    seen.add(tile.dataset.id);
     tile.classList.add('hit');
-    tile.closest('.range').querySelector('.tally b').textContent=
-      number([...hits].filter(n=>(+n<=8)===(+tile.dataset.id<=8)).length);
+    tile.closest('.range').querySelector('.tally b').textContent=number(seen.size);
   }
   // Closing a case restores the same target; the tally persists during this visit.
   function bindViewer(viewer){
     if(viewer.dataset.bound)return;
     viewer.dataset.bound='true';
+    hits.set(viewer,new Set());
     viewer.addEventListener('cancel',e=>{e.preventDefault();window.dismissCase(viewer)});
     viewer.addEventListener('close',()=>{
       if(viewer.open)return;
@@ -359,7 +361,7 @@
     tile.setAttribute('aria-haspopup','dialog');
     tile.setAttribute('aria-controls',viewer.id);
     const image=tile.querySelector('img');
-    if(hits.has(tile.dataset.id))tile.classList.add('hit');
+    if(hits.get(viewer).has(tile.dataset.id))tile.classList.add('hit');
     const corner=document.createElement('i');
     corner.className='brackets';corner.setAttribute('aria-hidden','true');
     image.parentElement.append(corner);
@@ -386,7 +388,7 @@
       const point=sample(tile,x,y);
       selected=tile;
       if(aimed===tile)tile.classList.add('engaged');
-      release();prepare();remember(tile);
+      release();prepare();remember(tile,viewer);
       const animate=!reduce.matches&&typeof viewer.animate==='function';
       if(animate)viewer.classList.add('opening');
       viewer.showModal();

@@ -70,6 +70,7 @@
   });
 
   const projects=[
+    ['kwangdong','projects/kwangdong/index.html','3D Product Experience','스크롤하면 나무 상자가 열리고 금빛 육각 용기에서 한 환이 드러납니다. 제품을 드래그해 돌려 보거나 여섯 장면을 자동 재생할 수 있습니다.','projects/kwangdong/preview.mp4','3D 개봉 체험'],
     ['yahoman-reel','projects/yahoman/index.html','3D Package','스크롤하면 제품 상자가 열리고 개별 포장이 올라옵니다. 패키지를 드래그해 원하는 각도에서 살펴볼 수 있습니다.','impact/yahoman.mp4','3D 개봉 체험'],
     ['genie-reel','projects/genie/index.html','Cinematic Web','램프에서 제품이 등장하기까지 16초 분량의 영상을 스크롤 위치에 맞췄습니다. 위아래로 스크롤해 원하는 장면을 찾아보세요.','projects/genie/genie-scroll.mp4','시네마틱 스크롤 체험'],
     ['genie','https://geniensol.co.kr/','Corporate Website','쇼릴에서 브랜드 소개로 이어지는 반응형 기업 홈페이지입니다. Claude와 Higgsfield를 활용했습니다.'],
@@ -79,15 +80,17 @@
     ['web3','https://oyoonsik.github.io/landing-templates/','Landing Templates','여러 캠페인에 맞게 활용할 수 있도록 구성한 상담형 랜딩페이지 템플릿입니다.'],
     ['web2','classic.html#wedding','Wedding Invitation','직접 디자인하고 개발한 모바일 청첩장입니다. 하객의 휴대폰 사진 업로드 기능을 구현하고 Google Sheets를 연동했습니다.']
   ];
-  const names=['야호맨 골드','THE GENIE Reel','지니앤솔루션','쏙타임 SSOGTIME','AdFlow Landing','STUDIO O.D.D','Landing Templates','Wedding Invitation'];
+  const names=['광동 침향환 프리미엄','야호맨 골드','THE GENIE Reel','지니앤솔루션','쏙타임 SSOGTIME','AdFlow Landing','STUDIO O.D.D','Landing Templates','Wedding Invitation'];
   const viewer=document.getElementById('project-viewer');
   const media=viewer.querySelector('.case-media');
   const rack=document.querySelector('.rack');
+  const total=String(projects.length).padStart(2,'0');
+  rack.closest('.range').querySelector('.tally i').textContent='/ '+total;
   function present(index) {
     const [key,url,kind,desc,src,cta]=projects[index];
     const title=names[index], image='assets/preview/'+key;
     const link=viewer.querySelector('a');
-    viewer.querySelector('.case-id').textContent='TARGET  '+String(index+1).padStart(2,'0')+'   /   08';
+    viewer.querySelector('.case-id').textContent='TARGET  '+String(index+1).padStart(2,'0')+'   /   '+total;
     viewer.querySelector('.chapter-label').textContent=kind;
     viewer.querySelector('#project-title').textContent=title;
     viewer.querySelector('p').textContent=desc;

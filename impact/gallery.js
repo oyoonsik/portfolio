@@ -17,6 +17,7 @@
   }
 
   const order = mixed.filter(Boolean);
+  const firstAdId = document.querySelectorAll("#work .target").length + 1;
   gallery.innerHTML = `
     <div class="ad-filters" role="group" aria-label="광고 디자인 분류"></div>
     <div class="ad-grid"></div>
@@ -87,7 +88,7 @@
       tile.innerHTML = '<span class="ad-frame"><img loading="lazy" alt=""></span><span class="ad-caption"></span>';
       tile.querySelector('img').src = item.thumb;
       tile.querySelector('.ad-caption').textContent = item.title;
-      const id = order.indexOf(item) + 9;
+      const id = order.indexOf(item) + firstAdId;
       window.aimTarget(tile, id, viewer, () => display(start + offset));
       grid.append(tile);
     });

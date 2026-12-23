@@ -75,7 +75,7 @@ dialog.returning::backdrop{animation:clear-stage .33s both}
 .tally span{font-size:12px;color:#c7c9c4}
 .tally b{color:var(--acid);font-weight:400;font-size:29px;line-height:1}
 .tally i{color:#a5a7a9;font-style:normal}
-.rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3.4vh,45px) 1.55vw}
+.rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3.4vh,45px) 1.55vw}
 .target{display:block;text-align:left;position:relative;min-width:0;scroll-margin:calc(var(--head) + 12px) 0 40px}
 #gallery .ad-tile{scroll-margin:calc(var(--head) + 12px) 0 40px}
 .target-picture{display:block;width:100%;position:relative;aspect-ratio:1.74;overflow:hidden;background:#181a1c}
@@ -113,7 +113,7 @@ dialog.returning::backdrop{animation:clear-stage .33s both}
 .case-body{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(260px,1fr);align-items:center;gap:5vw;padding:4vw;margin:auto 0}
 .case-media video{display:block;width:100%;max-height:61dvh;object-fit:contain;background:#08090a}
 .case-copy .chapter-label{font-size:clamp(11px,1vw,15px);letter-spacing:.055em;margin-bottom:20px}
-#project-title{font-family:Pretendard,sans-serif;font-weight:860;font-size:clamp(36px,4.3vw,80px);letter-spacing:-.05em;line-height:1.05;text-wrap:balance;overflow-wrap:anywhere}
+#project-title{word-break:keep-all;font-family:Pretendard,sans-serif;font-weight:860;font-size:clamp(36px,4.3vw,80px);letter-spacing:-.05em;line-height:1.05;text-wrap:balance;overflow-wrap:anywhere}
 .case-copy p{color:#c5c6ca;font-size:clamp(16px,1.27vw,21px);letter-spacing:-.018em;line-height:1.65;margin:1.65em 0}
 .case-copy a{display:inline-block;background:var(--acid);color:#090a0b;font-weight:750;padding:1em 1.5em;white-space:pre}
 .case-copy a:hover{background:white}
@@ -128,6 +128,8 @@ dialog.returning::backdrop{animation:clear-stage .33s both}
 }
 @media(max-width:900px){
   .rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 3.6vw}
+  .rack>.target:first-child:nth-last-child(odd){grid-column:1/-1}
+  .rack>.target:first-child:nth-last-child(odd) .target-picture{aspect-ratio:16/9}
   .range-heading{flex-wrap:wrap;align-items:center;gap:16px}
   .instruction{order:3;flex-basis:100%;padding:0}
   .case-body{grid-template-columns:minmax(0,1fr);padding:5vw;gap:50px}

@@ -163,3 +163,7 @@ mark{background:linear-gradient(transparent 58%,var(--sun) 58%);color:inherit;pa
 .top .versions{display:flex;align-items:center;gap:clamp(14px,2vw,32px);white-space:nowrap}
 .top .versions a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:860px){.top .versions a{font-size:.8rem}}
+
+.card.kwangdong small{color:#874721}
+@media(min-width:761px){.card.kwangdong h3 span{display:block}}
+@media(max-width:760px){.card.kwangdong h3{font-size:min(8vw,3rem)}}
