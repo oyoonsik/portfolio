@@ -151,3 +151,11 @@ mark{background:linear-gradient(transparent 58%,var(--sun) 58%);color:inherit;pa
   .s1 h1 span{animation:none}
   #guide img,#say{animation:none}
 }
+@media(max-width:760px) and (max-height:740px){
+  .s4 .card{padding-top:78px;gap:10px}
+  .s4 .card .mock{width:min(90%,43svh);margin:0 auto 10px}
+  .s4 .card .tools{margin:10px 0}
+  .s4 .card .txt>a{margin-top:4px}
+  .s4 .card h3{font-size:clamp(25px,7vw,34px)}
+  body:has(#menu a[href="#s4"].on) #say{display:none}
+}

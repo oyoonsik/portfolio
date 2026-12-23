@@ -26,6 +26,8 @@
 
 | 프로젝트 | 직접 작업한 내용 |
 | --- | --- |
+| [야호맨 골드 ↗](https://oyoonsik.github.io/portfolio/projects/yahoman/) | 스크롤에 맞춰 상자가 열리고 개별 포장이 나타납니다. 패키지를 드래그해 여러 각도에서 살펴볼 수 있습니다. |
+| [THE GENIE Reel ↗](https://oyoonsik.github.io/portfolio/projects/genie/) | 스크롤 위치에 16초 영상의 재생 시점을 맞춰 램프에서 제품으로 이어지는 장면을 직접 탐색할 수 있게 했습니다. |
 | [AdFlow Landing ↗](https://oyoonsik.github.io/adflow-landing-test/) | 랜딩페이지의 상담 신청 폼을 AdFlow 상담 DB에 연동했습니다. 신청 내역을 관리자 센터에서 기간과 상세페이지별로 조회할 수 있습니다. |
 | [지니앤솔루션 ↗](https://geniensol.co.kr/) | Claude와 Higgsfield를 활용해 기업 홈페이지를 제작했습니다. 스크롤을 따라 쇼릴에서 브랜드 소개로 이어지는 화면을 PC와 모바일에 맞춰 구성했습니다. |
 | [쏙타임 ↗](https://www.ssogtime1.com/gns69f07d9f47ddc) | 제품 후기를 중심으로 반응형 랜딩페이지를 구성하고, GPT의 도움을 받아 jQuery로 인터랙션을 구현했습니다. |
