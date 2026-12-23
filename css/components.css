@@ -13,9 +13,6 @@
 .gif{position:absolute;inset:12px 12px auto auto;color:white;background:#151518e0;padding:4px 10px;font-size:12px;border-radius:30px}
 #more{display:flex;margin:32px auto 0}
 .mock{position:relative;aspect-ratio:1.6;background:#d7e7fa}
-.site:nth-child(2) .mock{background:#bce3d9}
-.site:nth-child(3) .mock{background:#f4cdbd}
-.site:nth-child(4) .mock{background:#e7d7ed}
 .mock img{position:absolute;left:6%;top:10%;width:82%;height:80%;object-fit:cover;object-position:top;border:4px solid #17171a;border-radius:10px;box-shadow:0 10px 23px #0002;transition:object-position 2s,transform .5s}
 .mock img+img{inset:auto 5% 5% auto;width:21%;height:auto;border-radius:15px}
 .site h3{margin:16px 0 5px}
@@ -63,24 +60,8 @@ dialog{width:100%;border-radius:0}
 .tools-used{display:flex;gap:8px;margin-top:20px}
 .tools-used span{font-size:14px;font-weight:700;background:#e2edf8;padding:6px 14px;border-radius:20px}
 @media(max-width:700px){#work .wide-project{display:block}.project-info{padding:18px 20px 22px}.tools-used{margin-top:14px}}
-#work .site:nth-child(5) .mock{background:#d7e7fa}
-#work .site:nth-child(6) .mock{background:#bce3d9}
-#work .site:nth-child(8) .mock{background:#f4cdbd}
-#work .site:nth-child(9) .mock{background:#e7d7ed}
 .project-info p{text-wrap:balance}
-#work .flow{container-type:inline-size;background:#bfd6f7}
-.dashboard{position:absolute;inset:10% 12% 10% 6%;display:flex;background:#f3f6fb;color:#112541;font-size:1.62cqw;letter-spacing:0;border:.66cqw solid #15171e;border-radius:1.9cqw;overflow:hidden;box-shadow:0 10px 23px #0002}
-.side{width:22%;background:#142239;color:white;padding:3% 2%;line-height:3}
-.side strong{font-size:2.15cqw}
-.side span{display:block;background:#2a507c;line-height:2.3;padding-left:7%;border-radius:.6cqw;margin-top:10%}
-.panel{width:78%;padding:4% 3%}
-.panel b{font-size:3.3cqw}
-.filters,.rows{background:white;border:1px solid #dae5f4;border-radius:1cqw;margin-top:4%;white-space:nowrap}
-.filters,.rows>*{display:block;padding:3%}
-.filters em{background:#2458da;color:white;font-style:normal;padding:1% 3%;border-radius:.5cqw}
-.rows span{border-top:1px solid #e2e9f6}
-.rows span:first-of-type{background:#edf2fc}
-#work .flow img{inset:auto 5% 5% auto;width:21%;height:auto;border-radius:2.6cqw}
+#work .adflow .mock{background:#bfd6f7}
 
 #work .ssog .mock{background:#ffcedb}.ssog .tools-used span{background:#fce2ea}
 #art[src$="landing_260223.webp"]{object-position:50% 26%}
@@ -115,3 +96,12 @@ dialog{width:100%;border-radius:0}
 #work .reel-genie .mock{background:#d2edff}
 #work [class*="reel-"] .tools-used{flex-wrap:wrap;gap:6px;margin-top:14px}
 #work [class*="reel-"] .tools-used span{font-size:13px;padding:5px 10px}
+
+#work .odd .mock{background:#d7e7fa}#work .templates .mock{background:#f4cdbd}#work .invite .mock{background:#e7d7ed}
+#work .project-summary small{display:block;font-size:13px;font-weight:800;letter-spacing:.02em;margin-top:18px;color:#625d66}
+#work .project-summary h3{margin:4px 0 9px}#work .site .tools-used{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:15px}
+#work .site .tools-used b{margin-right:4px;font-size:13px}#work .site .tools-used span{font-size:13px;padding:4px 9px}
+#work .site .used-tools{display:block;margin-top:12px;font-size:13px;letter-spacing:0;color:#57555a;font-weight:550}
+.demo-link{display:block;font-size:14px;margin-top:16px}
+#about p+p{margin-top:15px}
+@media(min-width:701px) and (max-width:980px){#work .wide-project{grid-template-columns:48% 1fr;gap:3%}#work .project-info{padding:20px 18px 20px 0}}

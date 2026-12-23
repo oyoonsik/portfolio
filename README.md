@@ -1,8 +1,10 @@
 # 오윤식 | 웹 퍼블리셔 · 광고 디자이너
 
-**총 경력 10년** · Web Publishing · Front-End · Ad Design
+**광고 디자인 · 웹 퍼블리싱 총 경력 10년**
 
-광고를 보고 들어온 고객이 제품을 살펴보고 이벤트에 참여하거나 상담을 신청하는 과정을 만듭니다. 광고 디자인으로 시작해 반응형 웹 퍼블리싱, JavaScript 인터랙션, PHP 기반 상담 DB 연동까지 업무 범위를 넓혀 왔습니다.
+이 포트폴리오의 모든 작업은 제가 직접 제작했습니다. 광고 디자이너로 시작해 웹 퍼블리싱과 개발로 업무를 넓혔습니다. 배너와 상세페이지를 디자인하고 JavaScript로 룰렛 이벤트를 구현합니다. 상담 신청 폼은 PHP로 데이터베이스에 연결합니다.
+
+화면 구성과 인터랙션을 설계하고, 영상 제작과 코드 작성에 AI를 활용합니다. 완성한 화면은 PC와 모바일에서 직접 테스트합니다.
 
 [**인터랙션 포트폴리오 ↗**](https://oyoonsik.github.io/portfolio/)　·　[스크롤 버전 ↗](https://oyoonsik.github.io/portfolio/scroll/)　·　[클래식 버전 ↗](https://oyoonsik.github.io/portfolio/classic.html)　·　[광고 디자인](https://oyoonsik.github.io/portfolio/#design)　·　[웹 프로젝트](https://oyoonsik.github.io/portfolio/#work)　·　[이메일](mailto:oyoonsik@gmail.com)
 
@@ -12,7 +14,7 @@
 | --- | --- |
 | Design | Photoshop · 광고 디자인 · 상세페이지 |
 | Front-End | HTML · CSS · JavaScript · jQuery |
-| Interaction | 룰렛 이벤트 · 스크롤 애니메이션 |
+| Interaction | 룰렛 이벤트 · 스크롤 애니메이션 · Three.js · WebGL |
 | Back-End | PHP · 상담 신청 폼 · DB 연동 |
 | AI Tools | ChatGPT · Claude · Codex · Higgsfield |
 
@@ -24,16 +26,17 @@
 
 ## 웹 프로젝트와 담당 범위
 
-| 프로젝트 | 직접 작업한 내용 |
-| --- | --- |
-| [광동 침향환 프리미엄 ↗](https://oyoonsik.github.io/portfolio/projects/kwangdong/) | Three.js로 나무 상자와 금빛 육각 용기가 열리는 과정을 구현한 3D 시안입니다. 스크롤과 드래그로 제품을 살펴보거나 여섯 장면을 자동 재생할 수 있습니다. 상담 폼은 전송 없이 체험할 수 있는 데모입니다. |
-| [야호맨 골드 ↗](https://oyoonsik.github.io/portfolio/projects/yahoman/) | 스크롤에 맞춰 상자가 열리고 개별 포장이 나타납니다. 패키지를 드래그해 여러 각도에서 살펴볼 수 있습니다. |
-| [THE GENIE Reel ↗](https://oyoonsik.github.io/portfolio/projects/genie/) | 스크롤 위치에 16초 영상의 재생 시점을 맞춰 램프에서 제품으로 이어지는 장면을 직접 탐색할 수 있게 했습니다. |
-| [AdFlow Landing ↗](https://oyoonsik.github.io/adflow-landing-test/) | 랜딩페이지의 상담 신청 폼을 AdFlow 상담 DB에 연동했습니다. 신청 내역을 관리자 센터에서 기간과 상세페이지별로 조회할 수 있습니다. |
-| [지니앤솔루션 ↗](https://geniensol.co.kr/) | Claude와 Higgsfield를 활용해 기업 홈페이지를 제작했습니다. 스크롤을 따라 쇼릴에서 브랜드 소개로 이어지는 화면을 PC와 모바일에 맞춰 구성했습니다. |
-| [쏙타임 ↗](https://www.ssogtime1.com/gns69f07d9f47ddc) | 제품 후기를 중심으로 반응형 랜딩페이지를 구성하고, GPT의 도움을 받아 jQuery로 인터랙션을 구현했습니다. |
-| [모바일 청첩장 · 개인 프로젝트 ↗](https://oyoonsik.github.io/portfolio/classic.html#wedding) | 제 결혼식을 위해 모바일 청첩장을 디자인하고 개발했습니다. 하객 사진 업로드 기능을 구현하고 Google Sheets를 연동했습니다. 포트폴리오에서는 실제 데이터를 사용하지 않는 예시 데모를 볼 수 있습니다. |
-| [랜딩페이지 템플릿 ↗](https://oyoonsik.github.io/landing-templates/) | 여러 광고 캠페인에서 재사용할 수 있도록 상담 신청형 랜딩페이지를 템플릿으로 만들었습니다. |
+| 프로젝트 | 담당 범위 | 구현한 내용 |
+| --- | --- | --- |
+| [광동 침향환 프리미엄 ↗](https://oyoonsik.github.io/portfolio/projects/kwangdong/) | 웹 디자인 · 퍼블리싱 · 3D 인터랙션 | 스크롤과 드래그로 상자와 육각 용기를 여는 3D 시안입니다. WebGL을 쓸 수 없을 때는 장면별 이미지로 대체했습니다. 상담 폼은 실제로 접수되지 않는 데모입니다. |
+| [AdFlow Landing ↗](https://oyoonsik.github.io/adflow-landing-test/) | 랜딩페이지 제작 · 상담 폼 개발 · DB 연동 | 상담 신청 폼을 AdFlow DB에 연결했습니다. 관리자 센터에서 기간과 상세페이지별로 접수 내역을 확인할 수 있습니다. 링크는 테스트 폼이며 입력한 정보가 테스트 DB에 저장됩니다. 가상 정보만 사용해 주세요. |
+| [지니앤솔루션 ↗](https://geniensol.co.kr/) | 웹 디자인 · 반응형 퍼블리싱 · AI 영상 제작 | 쇼릴에서 브랜드 소개로 이어지는 기업 홈페이지를 제작했습니다. PC와 모바일에 맞춰 영상과 문구를 배치했습니다. 영상 제작에 Higgsfield를, 웹 구현에 Claude를 활용했습니다. |
+| [THE GENIE Reel ↗](https://oyoonsik.github.io/portfolio/projects/genie/) | 영상 연출 · 퍼블리싱 · 스크롤 제어 | 램프에서 제품이 나타나는 16초 영상의 재생 시점을 스크롤 위치에 맞췄습니다. 위아래로 움직이며 장면을 탐색할 수 있습니다. |
+| [야호맨 골드 ↗](https://oyoonsik.github.io/portfolio/projects/yahoman/) | 웹 디자인 · 퍼블리싱 · 3D 인터랙션 | 스크롤에 맞춰 상자가 열리고 낱개 포장이 올라옵니다. 패키지를 드래그해 여러 각도에서 볼 수 있도록 만들었습니다. |
+| [쏙타임 SSOGTIME ↗](https://www.ssogtime1.com/gns69f07d9f47ddc) | 랜딩 디자인 · 반응형 퍼블리싱 · jQuery | 제품 후기 중심의 반응형 랜딩페이지를 제작했습니다. ChatGPT를 활용해 jQuery로 인터랙션을 구현했습니다. |
+| [STUDIO O.D.D ↗](https://www.studiodd.co.kr/) | 브랜드 디자인 · 웹 디자인 · 퍼블리싱 | 스튜디오의 작업물을 둘러보고 제작 서비스와 브랜드 소개로 이동할 수 있도록 개인 사이트를 설계했습니다. |
+| [Landing Templates ↗](https://oyoonsik.github.io/landing-templates/) | 화면 설계 · 퍼블리싱 · 상담 폼 구현 | 여러 캠페인에서 상담 신청 화면을 재사용할 수 있도록 제품 소개와 신청 폼을 템플릿으로 구성했습니다. |
+| [Wedding Invitation ↗](https://oyoonsik.github.io/portfolio/classic.html#wedding) | 모바일 디자인 · 사진 업로드 · Google Sheets 연동 | 제 결혼식을 위해 하객이 휴대폰으로 사진을 올릴 수 있는 청첩장을 만들고 Google Sheets를 연동했습니다. 공개 데모에서는 사진을 전송하거나 시트에 기록하지 않습니다. |
 
 ## 대표 상세페이지
 

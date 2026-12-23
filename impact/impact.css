@@ -193,3 +193,24 @@ footer{margin-top:auto;padding-top:30px;border-top:1px solid var(--line);font-si
   @keyframes notice{from{opacity:0;transform:translateX(-30px)}}
   @keyframes lock{from{clip-path:inset(0 100% 0 0);transform:translateX(-16px)}to{clip-path:inset(0);transform:translateX(0)}}
 }
+
+/* Career introduction */
+@media(orientation:portrait) and (max-height:610px){.stage .headline h1{font-size:8.25svh}}
+.headline .seniority{border-left:1px solid #ffffff64;padding-left:14px;font:700 clamp(12px,1vw,17px)/1.12 Pretendard,sans-serif;letter-spacing:0;color:var(--acid)}
+.headline p{line-height:1.5;color:#d1d1d4;text-shadow:0 1px 7px #070709}
+.headline strong{font-weight:760;color:#fff}
+.bio h3{word-break:keep-all;font-size:clamp(24px,2.4vw,54px)}
+.bio p+p{margin-top:14px}
+@media(orientation:landscape){
+  .headline h1{font-size:min(12.25vw,19.6svh);margin-block:2.6svh 2.2svh}
+  .actions{margin-top:3.7svh}
+}
+@media(orientation:portrait){.headline h1{font-size:min(22vw,10.6svh)}}
+@media(orientation:portrait) and (max-height:740px){.headline h1{font-size:9.2svh;margin-block:1.4svh}.headline{padding-top:max(11svh,calc(var(--head) + 7px))}}
+@media(max-width:360px){.headline .seniority{font-size:11px}.bio h3{font-size:22px}}
+@media(orientation:landscape) and (max-height:600px){
+  .headline{margin-top:0}.headline .seniority{font-size:11px}
+  .headline h1{font-size:min(16svh,10vw);margin-block:1.5svh}.headline p{font-size:clamp(12px,3.6svh,15px);line-height:1.35}
+  .actions{margin-top:2.4svh}
+}
+@media(orientation:landscape) and (max-height:390px){.headline .eyebrow{gap:9px}.headline h1{font-size:14svh}.status{bottom:1.6svh}}

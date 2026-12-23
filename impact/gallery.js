@@ -38,6 +38,7 @@
     </div>
     <div class="ad-scroll" tabindex="0" role="region" aria-label="광고 원본">
       <div class="ad-info" aria-live="polite" aria-atomic="true">
+        <div class="ad-role"></div>
         <strong id="ad-title"></strong>
         <p></p>
       </div>
@@ -55,6 +56,7 @@
     current = (index + list.length) % list.length;
     const item = list[current];
     viewer.querySelector('.ad-position').textContent = item.kind + '   ' + (current + 1) + ' / ' + list.length;
+    viewer.querySelector('.ad-role').textContent = '담당  /  '+item.kind+' 디자인';
     viewer.querySelector('#ad-title').textContent = item.title;
     viewer.querySelector('p').textContent = item.desc;
     full.alt = item.title + ' ' + item.kind;

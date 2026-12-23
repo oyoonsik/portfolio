@@ -70,32 +70,121 @@
   });
 
   const projects=[
-    ['kwangdong','projects/kwangdong/index.html','3D Product Experience','스크롤하면 나무 상자가 열리고 금빛 육각 용기에서 한 환이 드러납니다. 제품을 드래그해 돌려 보거나 여섯 장면을 자동 재생할 수 있습니다.','projects/kwangdong/preview.mp4','3D 개봉 체험'],
-    ['yahoman-reel','projects/yahoman/index.html','3D Package','스크롤하면 제품 상자가 열리고 개별 포장이 올라옵니다. 패키지를 드래그해 원하는 각도에서 살펴볼 수 있습니다.','impact/yahoman.mp4','3D 개봉 체험'],
-    ['genie-reel','projects/genie/index.html','Cinematic Web','램프에서 제품이 등장하기까지 16초 분량의 영상을 스크롤 위치에 맞췄습니다. 위아래로 스크롤해 원하는 장면을 찾아보세요.','projects/genie/genie-scroll.mp4','시네마틱 스크롤 체험'],
-    ['genie','https://geniensol.co.kr/','Corporate Website','쇼릴에서 브랜드 소개로 이어지는 반응형 기업 홈페이지입니다. Claude와 Higgsfield를 활용했습니다.'],
-    ['ssog','https://www.ssogtime1.com/gns69f07d9f47ddc','Landing Page','후기가 중심이 되는 반응형 제품 랜딩페이지입니다. GPT의 도움을 받아 jQuery로 화면 동작을 구현했습니다.'],
-    ['web0','https://oyoonsik.github.io/adflow-landing-test/','Consulting DB','상담 신청 폼을 AdFlow DB에 연결했습니다. 관리자가 접수 기간과 상세페이지별로 상담 내역을 검색할 수 있습니다.'],
-    ['web1','https://www.studiodd.co.kr/','Personal Project','스튜디오의 포트폴리오와 제작 서비스를 소개하는 개인 프로젝트입니다.'],
-    ['web3','https://oyoonsik.github.io/landing-templates/','Landing Templates','여러 캠페인에 맞게 활용할 수 있도록 구성한 상담형 랜딩페이지 템플릿입니다.'],
-    ['web2','classic.html#wedding','Wedding Invitation','직접 디자인하고 개발한 모바일 청첩장입니다. 하객의 휴대폰 사진 업로드 기능을 구현하고 Google Sheets를 연동했습니다.']
+    {
+      key: "kwangdong",
+      title: "광동 침향환 프리미엄",
+      kind: "3D Product Experience",
+      type: "3D 시안",
+      role: "웹 디자인 · 퍼블리싱 · 3D 인터랙션",
+      desc: "나무 상자에서 금빛 육각 용기까지, 개봉 과정을 여섯 장면으로 나눴습니다. 스크롤로 상자를 열고 드래그로 제품을 돌려 볼 수 있습니다.",
+      note: "WebGL을 지원하지 않는 기기에는 장면별 이미지를 보여줍니다.",
+      url: "projects/kwangdong/index.html",
+      src: "projects/kwangdong/preview.mp4",
+      cta: "3D 개봉 체험"
+    },
+    {
+      key: "web0",
+      title: "AdFlow Landing",
+      kind: "Consultation Form",
+      type: "상담 DB 연동",
+      role: "랜딩페이지 제작 · 상담 폼 개발 · DB 연동",
+      desc: "상담 신청 폼을 AdFlow DB에 연결했습니다. 접수한 내역은 AdFlow 관리자 센터에서 기간과 상세페이지별로 조회할 수 있습니다.",
+      note: "테스트 폼에 입력한 값은 테스트 DB에 저장됩니다. 가상 정보만 사용해 주세요.",
+      url: "https://oyoonsik.github.io/adflow-landing-test/",
+      cta: "상담 폼 테스트하기",
+      cover: "adflow"
+    },
+    {
+      key: "genie",
+      title: "지니앤솔루션",
+      kind: "Corporate Website",
+      type: "기업 홈페이지",
+      role: "웹 디자인 · 반응형 퍼블리싱 · AI 영상 제작",
+      desc: "첫 화면의 쇼릴에서 브랜드 소개로 이어지는 흐름을 설계했습니다. PC와 모바일에서 영상과 문구가 함께 보이도록 화면 구성과 스크롤 동작을 조정했습니다.",
+      note: "영상 제작에 Higgsfield를, 웹 구현에 Claude를 활용했습니다.",
+      url: "https://geniensol.co.kr/"
+    },
+    {
+      key: "genie-reel",
+      title: "THE GENIE Reel",
+      kind: "Cinematic Web",
+      type: "시네마틱 시안",
+      role: "영상 연출 · 퍼블리싱 · 스크롤 제어",
+      desc: "램프에서 제품이 나타나는 16초 영상을 스크롤 위치에 맞춰 재생하도록 구현했습니다. 스크롤을 되돌리면 원하는 장면을 다시 살펴볼 수 있습니다.",
+      url: "projects/genie/index.html",
+      src: "projects/genie/genie-scroll.mp4",
+      cta: "시네마틱 시안 보기"
+    },
+    {
+      key: "yahoman-reel",
+      title: "야호맨 골드",
+      kind: "3D Package",
+      type: "3D 시안",
+      role: "웹 디자인 · 퍼블리싱 · 3D 인터랙션",
+      desc: "제품 상자가 열리면서 낱개 포장이 올라오는 과정을 스크롤에 맞춰 구현했습니다. 드래그로 패키지의 각도를 바꿔 볼 수 있습니다.",
+      url: "projects/yahoman/index.html",
+      src: "impact/yahoman.mp4",
+      cta: "3D 개봉 체험"
+    },
+    {
+      key: "ssog",
+      title: "쏙타임 SSOGTIME",
+      kind: "Landing Page",
+      type: "제품 랜딩페이지",
+      role: "랜딩 디자인 · 반응형 퍼블리싱 · jQuery",
+      desc: "방문자가 제품 후기를 중심으로 정보를 읽을 수 있게 구성했습니다. ChatGPT를 활용해 PC와 모바일 화면의 인터랙션을 jQuery로 구현했습니다.",
+      url: "https://www.ssogtime1.com/gns69f07d9f47ddc"
+    },
+    {
+      key: "web1",
+      title: "STUDIO O.D.D",
+      kind: "Studio Website",
+      type: "개인 프로젝트",
+      role: "브랜드 디자인 · 웹 디자인 · 퍼블리싱",
+      desc: "스튜디오의 작업물을 먼저 살펴보고 제작 서비스와 스튜디오 소개로 이동할 수 있도록 포트폴리오 사이트를 구성했습니다.",
+      url: "https://www.studiodd.co.kr/"
+    },
+    {
+      key: "web3",
+      title: "Landing Templates",
+      kind: "Landing Templates",
+      type: "템플릿 제작",
+      role: "화면 설계 · 퍼블리싱 · 상담 폼 구현",
+      desc: "여러 광고 캠페인에서 반복되는 상담 신청 화면을 템플릿으로 만들었습니다. 캠페인마다 제품 설명과 이미지를 바꿔 같은 신청 구조를 활용할 수 있습니다.",
+      url: "https://oyoonsik.github.io/landing-templates/"
+    },
+    {
+      key: "web2",
+      title: "Wedding Invitation",
+      kind: "Wedding Invitation",
+      type: "개인 프로젝트",
+      role: "모바일 디자인 · 사진 업로드 · Google Sheets 연동",
+      desc: "제 결혼식에 쓸 모바일 청첩장을 만들었습니다. 하객이 휴대폰에서 사진을 올릴 수 있도록 개발하고 Google Sheets를 연동했습니다.",
+      note: "공개 데모에서는 사진을 전송하거나 시트에 기록하지 않습니다.",
+      url: "classic.html#wedding",
+      cta: "기능 데모 보기"
+    }
   ];
-  const names=['광동 침향환 프리미엄','야호맨 골드','THE GENIE Reel','지니앤솔루션','쏙타임 SSOGTIME','AdFlow Landing','STUDIO O.D.D','Landing Templates','Wedding Invitation'];
   const viewer=document.getElementById('project-viewer');
   const media=viewer.querySelector('.case-media');
   const rack=document.querySelector('.rack');
   const total=String(projects.length).padStart(2,'0');
   rack.closest('.range').querySelector('.tally i').textContent='/ '+total;
   function present(index) {
-    const [key,url,kind,desc,src,cta]=projects[index];
-    const title=names[index], image='assets/preview/'+key;
+    const {key,title,url,kind,type,role,desc,note,src,cta,cover}=projects[index];
+    const image='assets/preview/'+key;
     const link=viewer.querySelector('a');
     viewer.querySelector('.case-id').textContent='TARGET  '+String(index+1).padStart(2,'0')+'   /   '+total;
-    viewer.querySelector('.chapter-label').textContent=kind;
+    viewer.querySelector('.chapter-label').textContent=kind+'  /  '+type;
     viewer.querySelector('#project-title').textContent=title;
-    viewer.querySelector('p').textContent=desc;
+    viewer.querySelector('.case-role dd').textContent=role;
+    viewer.querySelector('.case-desc').textContent=desc;
+    viewer.querySelector('.case-flow').hidden=key!=='web0';
+    const extra=viewer.querySelector('.case-note');
+    extra.textContent=note||'';
+    extra.hidden=!note;
     link.href=url;
-    link.textContent=(cta||(key==='web2'?'기능 데모 보기':'사이트 보기'))+'   ↗';
+    link.textContent=(cta||'사이트 보기')+'   ↗';
     media.replaceChildren();
     if(src){
       const v=document.createElement('video');
@@ -109,7 +198,9 @@
       screens.className='screens';
       for(const w of [1280,390]){
         const img=new Image();
-        img.src=image+'-'+w+'.webp';img.alt=title+(w===390?' 모바일':' PC')+' 화면';
+        const example=w===1280&&cover;
+        img.src='assets/preview/'+(example||key)+'-'+w+'.webp';
+        img.alt=example?'가상 정보로 재구성한 AdFlow 관리자 센터의 상담 DB 목록 예시':title+(w===390?' 모바일':' PC')+' 화면';
         screens.append(img);
       }
       media.append(screens);
@@ -122,13 +213,13 @@
     media.querySelector('video')?.pause();
     media.replaceChildren();
   });
-  projects.forEach(([key],index)=>{
+  projects.forEach(({key,title,cover},index)=>{
     const target=document.createElement('button');
     target.className='target';
     target.type='button';
     target.innerHTML='<span class="target-picture"><img alt=""></span><span class="target-label"></span>';
-    target.querySelector('img').src='assets/preview/'+key+'-1280.webp';
-    target.querySelector('.target-label').textContent=names[index];
+    target.querySelector('img').src='assets/preview/'+(cover||key)+'-1280.webp';
+    target.querySelector('.target-label').textContent=title;
     window.aimTarget(target,index+1,viewer,()=>present(index));
     rack.append(target);
   });
