@@ -159,3 +159,7 @@ mark{background:linear-gradient(transparent 58%,var(--sun) 58%);color:inherit;pa
   .s4 .card h3{font-size:clamp(25px,7vw,34px)}
   body:has(#menu a[href="#s4"].on) #say{display:none}
 }
+
+.top .versions{display:flex;align-items:center;gap:clamp(14px,2vw,32px);white-space:nowrap}
+.top .versions a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.top .versions a{font-size:.8rem}}

@@ -4,7 +4,7 @@
 
 광고를 보고 들어온 고객이 제품을 살펴보고 이벤트에 참여하거나 상담을 신청하는 과정을 만듭니다. 광고 디자인으로 시작해 반응형 웹 퍼블리싱, JavaScript 인터랙션, PHP 기반 상담 DB 연동까지 업무 범위를 넓혀 왔습니다.
 
-[**스크롤 포트폴리오 ↗**](https://oyoonsik.github.io/portfolio/)　·　[기존 포트폴리오 ↗](https://oyoonsik.github.io/portfolio/classic.html)　·　[광고 디자인](https://oyoonsik.github.io/portfolio/classic.html#design)　·　[웹 프로젝트](https://oyoonsik.github.io/portfolio/classic.html#work)　·　[이메일](mailto:oyoonsik@gmail.com)
+[**인터랙션 포트폴리오 ↗**](https://oyoonsik.github.io/portfolio/)　·　[스크롤 버전 ↗](https://oyoonsik.github.io/portfolio/scroll/)　·　[클래식 버전 ↗](https://oyoonsik.github.io/portfolio/classic.html)　·　[광고 디자인](https://oyoonsik.github.io/portfolio/#design)　·　[웹 프로젝트](https://oyoonsik.github.io/portfolio/#work)　·　[이메일](mailto:oyoonsik@gmail.com)
 
 ## 전문 분야와 실무 역량
 
@@ -45,9 +45,11 @@
 
 HTML, CSS, JavaScript로 제작하고 GitHub Pages에 배포했습니다.
 
-- **대표작 탐색** — PC에서는 마우스 드래그로, 모바일에서는 손가락으로 밀어 작품을 넘길 수 있습니다.
+- **인터랙션 메인** — Three.js와 Canvas를 활용해 조준경과 탄환의 움직임을 구현했습니다. 작품을 조준해 클릭하거나 터치하면 유리가 깨지며 상세 화면이 열립니다. 키보드로도 열 수 있고, 기기의 동작 줄이기 설정을 지원합니다.
+- **스크롤 버전** — 스크롤 위치에 맞춰 경력, 광고 디자인, 웹 프로젝트가 장면별로 펼쳐집니다.
+- **클래식 버전의 대표작 탐색** — PC에서는 마우스 드래그로, 모바일에서는 손가락으로 밀어 작품을 넘길 수 있습니다.
 - **긴 상세페이지 감상** — 목록에서는 WebP 썸네일을 먼저 불러오고, 작품을 열면 전체 이미지를 확대하거나 방향키로 다음 작품을 볼 수 있습니다.
-- **첫 방문 애니메이션** — 첫 화면의 이미지와 글꼴이 준비되면 캐릭터 ‘윤이’가 메인 화면으로 이동합니다. 같은 세션에서 다시 방문하거나 기기에서 동작 줄이기를 설정하면 연출을 건너뜁니다.
+- **클래식 버전의 첫 방문 애니메이션** — 첫 화면의 이미지와 글꼴이 준비되면 캐릭터 ‘윤이’가 메인 화면으로 이동합니다. 같은 세션에서 다시 방문하거나 기기에서 동작 줄이기를 설정하면 연출을 건너뜁니다.
 
 ## 채용 및 인터뷰 문의
 

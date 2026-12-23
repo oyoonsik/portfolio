@@ -2,9 +2,193 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+  // Preserve section links shared before the scroll version became the homepage.
+  function openClassicSection() {
+    if (/^#(top|selected|design|work|wedding|about|process|contact)$/.test(location.hash)) {
+      location.replace('../classic.html' + location.search + location.hash);
+    }
+  }
+  openClassicSection();
+  addEventListener('hashchange', openClassicSection);
+</script>
+<meta property="og:title" content="오윤식 | 웹 퍼블리셔 · 광고 디자이너">
+<meta property="og:description" content="광고 디자인에서 웹 개발까지, 오윤식의 대표작과 실무 경험을 만나보세요.">
+<meta property="og:image" content="https://oyoonsik.github.io/portfolio/assets/share.jpg">
 <title>오윤식 | 스크롤 포트폴리오</title>
-<script>location.replace('../index.html' + location.search + location.hash)</script>
-<noscript><meta http-equiv="refresh" content="0;url=../index.html"></noscript>
+<meta name="description" content="광고 디자인과 웹 퍼블리싱 총 경력 10년, 오윤식의 스크롤 포트폴리오입니다.">
+<link rel="icon" href="../assets/yoon.svg">
+<link rel="stylesheet" href="scroll.css?v=editions">
 </head>
-<body><a href="../index.html">스크롤 포트폴리오 보기</a></body>
+<body>
+<!-- 스크롤 장면형 포트폴리오.
+     각 .scene 은 길이(--len × 화면 높이)만큼 스크롤되는 동안 .pin 이 화면에 고정되고,
+     scroll.js 가 장면의 진행도 --p (0~1)를 넣으면 CSS 가 그 값으로 움직임을 계산함. -->
+<div id="bar" aria-hidden="true"></div>
+<header class="top">
+  <b>오윤식</b>
+  <!-- data-go="장면번호,그 장면에서의 진행도": 내용이 보이는 지점으로 바로 이동 -->
+  <nav id="menu" aria-label="장면 이동">
+    <a href="#s2" data-go="1,.6">경력</a>
+    <a href="#s3" data-go="2,.3">광고 디자인</a>
+    <a href="#s4" data-go="3,0">웹 프로젝트</a>
+    <a href="#s5" data-go="4,.8">역량</a>
+    <a href="#s6" data-go="5,0">문의</a>
+  </nav>
+  <div class="versions"><a href="../index.html">인터랙션 메인 ↗</a><a href="../classic.html">클래식 ↗</a></div>
+</header>
+
+<main>
+  <!-- 1. 인트로 -->
+  <section class="scene s1" id="s1" style="--len:3" data-say="안녕! 나는 윤이야. 스크롤하면 오윤식의 10년이 펼쳐져.">
+    <div class="pin">
+      <p class="kicker">Web Publishing · Front-End · Ad Design</p>
+      <h1 class="zoom"><span>디자인하고,</span><span><mark>직접 구현</mark>합니다.</span><span>오윤식입니다.</span></h1>
+      <p class="hint fade-out">scroll ↓</p>
+    </div>
+  </section>
+
+  <!-- 2. 경력 숫자 -->
+  <section class="scene s2" id="s2" style="--len:2.6" data-say="광고 디자인에서 시작해서 웹 개발까지 넓혀 왔어.">
+    <div class="pin">
+      <p class="label">총 경력</p>
+      <p class="big"><span id="count">0</span><small>년</small></p>
+      <ul class="chips">
+        <li class="a" style="--a:.50;--b:.62">광고 디자인</li>
+        <li class="a" style="--a:.58;--b:.70">웹 퍼블리싱</li>
+        <li class="a" style="--a:.66;--b:.78">JavaScript · jQuery</li>
+        <li class="a" style="--a:.74;--b:.86">PHP · 상담 DB 연동</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. 광고 디자인: 세 줄이 서로 다른 속도로 올라옴 -->
+  <section class="scene s3" id="s3" style="--len:4.5" data-say="이건 6년 넘게 만든 광고 디자인이야. 배너, 메인 비주얼, 상세페이지!">
+    <div class="pin">
+      <h2 class="a" style="--a:.04;--b:.2">광고 디자인</h2>
+      <p class="tip"><span class="long">배너 · 메인 비주얼 · 상세페이지 · </span>이미지를 누르면 전체를 볼 수 있어요</p>
+      <div class="col a" style="--a:0;--b:1;--gap:0vh">
+        <img src="../assets/preview/banner_07.webp" alt="얼리윈터 배너">
+        <img src="../assets/preview/banner_04.webp" alt="두근두근 봄 배너">
+        <img src="../assets/preview/banner_08.webp" alt="크리스마스 세일 배너">
+        <img src="../assets/preview/banner_01.webp" alt="3월 이벤트 배너">
+        <img src="../assets/preview/banner_10.webp" alt="새해 이벤트 배너">
+      </div>
+      <div class="col tall a" style="--a:0;--b:1;--gap:30vh">
+        <img src="../assets/preview/landing_260223.webp" alt="발효해조전복 프라임 상세페이지">
+        <img src="../assets/preview/cont_00.webp" alt="아포지 플러스 제모 상세페이지">
+        <img src="../assets/preview/landing_260330.webp" alt="진잠원 상세페이지">
+        <img src="../assets/preview/landing_261201.webp" alt="BYO 하이프로틴 유산균 상세페이지">
+      </div>
+      <div class="col a" style="--a:0;--b:1;--gap:12vh">
+        <img src="../assets/preview/main_07.webp" alt="마시는 콜라겐 메인 비주얼">
+        <img src="../assets/preview/main_03.webp" alt="여름 세일 메인 비주얼">
+        <img src="../assets/preview/main_05.webp" alt="전립선 사군자 메인 비주얼">
+        <img src="../assets/preview/main_02.webp" alt="남성 건강 메인 비주얼">
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 웹 프로젝트: 카드가 아래에서 올라와 이전 카드를 덮음 -->
+  <section class="scene s4" id="s4" style="--len:9" data-say="3D 패키지와 영상 시안은 직접 스크롤해 봐!">
+    <div class="pin">
+      <article class="card reel" style="--bg:#e8ddfa">
+        <div class="txt"><span class="no">01 / 08</span><small>3D Package Design</small><h3>야호맨 골드</h3>
+          <p>스크롤에 맞춰 상자가 열리고 개별 포장이 나타납니다. 패키지를 드래그해 여러 각도에서 살펴볼 수 있습니다.</p>
+          <div class="tools"><span>Three.js</span><span>WebGL</span><span>3D 인터랙션</span></div>
+          <a href="../projects/yahoman/index.html" target="_blank" rel="noopener">3D 개봉 체험 ↗</a></div>
+        <div class="mock"><img class="pc" loading="lazy" src="../assets/preview/yahoman-reel-1280.webp" alt="야호맨 골드 PC 화면"><img class="mo" loading="lazy" src="../assets/preview/yahoman-reel-390.webp" alt="야호맨 골드 모바일 화면"></div>
+      </article>
+      <article class="card reel" style="--bg:#d2edff">
+        <div class="txt"><span class="no">02 / 08</span><small>Cinematic Web</small><h3>THE GENIE Reel</h3>
+          <p>스크롤 위치에 16초 영상의 재생 시점을 맞춰 램프에서 제품으로 이어지는 장면을 직접 탐색할 수 있게 했습니다.</p>
+          <div class="tools"><span>JavaScript</span><span>스크롤 영상</span><span>Canvas</span></div>
+          <a href="../projects/genie/index.html" target="_blank" rel="noopener">시네마틱 시안 보기 ↗</a></div>
+        <div class="mock"><img class="pc" loading="lazy" src="../assets/preview/genie-reel-1280.webp" alt="THE GENIE Reel PC 화면"><img class="mo" loading="lazy" src="../assets/preview/genie-reel-390.webp" alt="THE GENIE Reel 모바일 화면"></div>
+      </article>
+      <article class="card" style="--bg:#d9ebff">
+        <div class="txt"><span class="no">03 / 08</span><small>Corporate Website</small><h3>지니앤솔루션</h3>
+          <p>스크롤을 따라 쇼릴과 브랜드 소개가 이어지는 반응형 기업 홈페이지</p>
+          <div class="tools"><span>Claude</span><span>Higgsfield</span></div>
+          <a href="https://geniensol.co.kr/" target="_blank" rel="noopener">사이트 보기 ↗</a></div>
+        <div class="mock"><img class="pc" src="../assets/preview/genie-1280.webp" alt="지니앤솔루션 PC 화면"><img class="mo" src="../assets/preview/genie-390.webp" alt="지니앤솔루션 모바일 화면"></div>
+      </article>
+      <article class="card" style="--bg:#ffe9a8">
+        <div class="txt"><span class="no">04 / 08</span><small>Landing Page</small><h3>쏙타임 SSOGTIME</h3>
+          <p>제품 후기를 중심으로 구성한 반응형 랜딩페이지입니다. GPT의 도움을 받아 jQuery로 화면 동작을 구현했습니다.</p>
+          <div class="tools"><span>jQuery</span><span>GPT 활용</span></div>
+          <a href="https://www.ssogtime1.com/gns69f07d9f47ddc" target="_blank" rel="noopener">사이트 보기 ↗</a></div>
+        <div class="mock"><img class="pc" src="../assets/preview/ssog-1280.webp" alt="쏙타임 PC 화면"><img class="mo" src="../assets/preview/ssog-390.webp" alt="쏙타임 모바일 화면"></div>
+      </article>
+      <article class="card" style="--bg:#d7f5e8">
+        <div class="txt"><span class="no">05 / 08</span><small>Consulting DB</small><h3>AdFlow Landing</h3>
+          <p>랜딩페이지의 상담 신청 폼을 AdFlow DB에 연동했습니다. 관리자는 접수 내역을 기간과 상세페이지별로 검색할 수 있습니다.</p>
+          <div class="tools"><span>상담 폼</span><span>AdFlow DB 연동</span></div>
+          <a href="https://oyoonsik.github.io/adflow-landing-test/" target="_blank" rel="noopener">사이트 보기 ↗</a></div>
+        <div class="mock"><img class="pc" src="../assets/preview/web0-1280.webp" alt="AdFlow PC 화면"><img class="mo" src="../assets/preview/web0-390.webp" alt="AdFlow 모바일 화면"></div>
+      </article>
+      <article class="card" style="--bg:#e6defc">
+        <div class="txt"><span class="no">06 / 08</span><small>Personal Project</small><h3>STUDIO O.D.D</h3>
+          <p>스튜디오 브랜드와 제작 서비스를 소개하는 개인 프로젝트</p>
+          <a href="https://www.studiodd.co.kr/" target="_blank" rel="noopener">사이트 보기 ↗</a></div>
+        <div class="mock"><img class="pc" src="../assets/preview/web1-1280.webp" alt="STUDIO O.D.D PC 화면"><img class="mo" src="../assets/preview/web1-390.webp" alt="STUDIO O.D.D 모바일 화면"></div>
+      </article>
+      <article class="card" style="--bg:#ffd9cf">
+        <div class="txt"><span class="no">07 / 08</span><small>Template</small><h3>Landing Templates</h3>
+          <p>여러 캠페인에 활용할 수 있는 상담형 랜딩 템플릿</p>
+          <a href="https://oyoonsik.github.io/landing-templates/" target="_blank" rel="noopener">사이트 보기 ↗</a></div>
+        <div class="mock"><img class="pc" src="../assets/preview/web3-1280.webp" alt="Landing Templates PC 화면"><img class="mo" src="../assets/preview/web3-390.webp" alt="Landing Templates 모바일 화면"></div>
+      </article>
+      <article class="card" style="--bg:#fff3d6">
+        <div class="txt"><span class="no">08 / 08</span><small>Personal Project</small><h3>Wedding Invitation</h3>
+          <p>직접 디자인하고 개발한 모바일 청첩장입니다. 하객이 휴대폰으로 찍은 사진을 올릴 수 있도록 업로드 기능을 만들고, Google Sheets를 연동했습니다.</p>
+          <div class="tools"><span>사진 업로드</span><span>Google Sheets</span></div>
+          <a href="../classic.html#wedding">기능 데모 보기 ↗</a></div>
+        <div class="mock"><img class="pc" src="../assets/preview/web2-1280.webp" alt="모바일 청첩장 PC 미리보기"><img class="mo" src="../assets/preview/web2-390.webp" alt="모바일 청첩장 화면"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. 역량 -->
+  <section class="scene s5" id="s5" style="--len:2.6" data-say="디자인부터 퍼블리싱, 간단한 서버 연동까지 혼자 끝낼 수 있어.">
+    <div class="pin">
+      <h2>디자인부터 웹 개발까지,<br><mark>총 경력 10년</mark>의<br>오윤식입니다.</h2>
+      <dl>
+        <div class="a" style="--a:.10;--b:.24"><dt>Design</dt><dd>Photoshop · 광고 디자인 · 상세페이지</dd></div>
+        <div class="a" style="--a:.22;--b:.36"><dt>Front-End</dt><dd>HTML · CSS · JavaScript · jQuery</dd></div>
+        <div class="a" style="--a:.34;--b:.48"><dt>Interaction</dt><dd>룰렛 이벤트 · 스크롤 애니메이션</dd></div>
+        <div class="a" style="--a:.46;--b:.60"><dt>Back-End</dt><dd>PHP · 상담 신청 폼 · DB 연동</dd></div>
+        <div class="a" style="--a:.58;--b:.72"><dt>AI Tools</dt><dd>ChatGPT · Claude · Codex · Higgsfield</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 6. 연락 (고정 없이 한 화면) -->
+  <section class="scene s6" id="s6" style="--len:1" data-say="도착! 끝까지 봐줘서 고마워. 마음에 들었다면 연락 줘.">
+    <div class="pin">
+      <h2>채용 및 프로젝트 문의</h2>
+      <a class="mail" href="mailto:oyoonsik@gmail.com?subject=포트폴리오%20문의">이메일 보내기 ↗</a>
+      <p class="addr">oyoonsik@gmail.com <button id="copy" type="button">주소 복사</button></p>
+      <p class="foot">© 2026 오윤식 · <a href="https://github.com/oyoonsik" target="_blank" rel="noopener">GitHub ↗</a> · <a href="../index.html">메인</a> · <a href="../classic.html">클래식</a></p>
+    </div>
+  </section>
+</main>
+
+<!-- 안내 캐릭터: 장면이 바뀔 때마다 말이 바뀜 -->
+<div id="guide" aria-live="polite"><span id="say"></span><img src="../assets/yoon.svg" alt="" width="84" height="84"></div>
+
+<!-- 이미지를 누르면 원본을 보여주는 뷰어 (목록·원본 경로는 기존 data/gallery.js 를 그대로 씀) -->
+<dialog id="lb" aria-label="작품 크게 보기">
+  <button id="lbx" type="button" aria-label="닫기">✕</button>
+  <div id="lbv">
+    <p id="lbk"></p><h3 id="lbt"></h3><p id="lbd"></p>
+    <img id="lbi" alt="">
+    <nav><button id="lbp" type="button">← 이전</button><button id="lbn" type="button">다음 →</button></nav>
+  </div>
+</dialog>
+
+<script src="../data/gallery.js"></script>
+<script src="scroll.js?v=editions"></script>
+</body>
 </html>

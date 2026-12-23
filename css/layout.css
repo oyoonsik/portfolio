@@ -95,3 +95,4 @@ footer{font-size:12px}.email{font-size:15px}
   .skills div{grid-template-columns:1fr;gap:3px;padding-block:12px}
   .intro .kicker{font-size:clamp(11px,3.2vw,14px)}
 }
+@media(min-width:851px) and (max-width:1140px){#menu{gap:1.65vw;font-size:14px}}

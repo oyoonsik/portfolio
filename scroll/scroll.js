@@ -61,6 +61,12 @@
   }
 
   // 상단 메뉴: 장면 안에서 내용이 보이는 지점으로 바로 이동 (긴 거리라 부드러운 스크롤은 쓰지 않음)
+  function openLinkedScene() {
+    const link = menu.find((a) => a.hash === location.hash);
+    if (link) link.click();
+  }
+  window.addEventListener("load", () => requestAnimationFrame(openLinkedScene));
+  window.addEventListener("hashchange", openLinkedScene);
   menu.forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
     const [i, p] = a.dataset.go.split(",").map(Number);
@@ -77,7 +83,7 @@
   function show(i) {
     idx = (i + kindList.length) % kindList.length;
     const g = kindList[idx];
-    lbi.src = g.src;
+    lbi.src = "../" + g.src;
     lbi.alt = g.title;
     document.getElementById("lbk").textContent = g.kind;
     document.getElementById("lbt").textContent = g.title;
