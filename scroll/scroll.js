@@ -40,7 +40,7 @@
       const p = span > 0 ? clamp((y - s.offsetTop) / span) : 0;
       s.style.setProperty("--p", p.toFixed(4));
       if (y + h * 0.5 >= s.offsetTop) now = i;
-      if (s.id === "s2") count.textContent = Math.round(10 * (1 - (1 - clamp((p - 0.05) / 0.45)) ** 3));
+      if (s.id === "s2") s.style.setProperty('--reveal',clamp((y - s.offsetTop + h * .66) / (h * .61)).toFixed(3));
     });
 
     if (now !== cur) {

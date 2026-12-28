@@ -464,16 +464,24 @@ function plan(){
   fade=1-eased((closest-.29)/.19);
   n=key;
   const right=w-(m?18:Math.max(34,.033*w));
-  const z=eased((closest-.26)/.235);
+  const departing=signed<0?id:id-1;
+  const between=departing>=0&&departing<8;
+  const exit=between&&signed<0;
+  // Keep a narrow centre path on desktop. On phones clear the copy before moving down.
+  const z=between?(m?(exit?eased((closest-.148)/.199):eased((closest-.20)/.28)):eased((closest-.18)/.315)):eased((closest-.26)/.235);
+  if(between)fade=1-eased((closest-(m && exit ? .18 : .20))/(m && exit ? .15 : .23));
   const leg=(id===9&&signed<0)||(id===10&&m&&signed<0);
   let side=right;
   if(id<9){
-    const departing=signed<0?id:id-1;
-    const stopToLeft=[0,2,4,6].includes(departing);
-    side=stopToLeft?w-right:right;
+    if(between){
+      const margin=w*.028;
+      side=m?(departing%2===0?margin:w-margin):w*.511;
+    }
   }
   const bend=leg?eased((h*.11-target.y)/(h*.18)):z;
-  spot={x:mix(target.x,side,bend),y:mix(target.y,h*.47,bend),s:mix(target.s,m?45:Math.min(122,w*.088),bend)};
+  const vertical=m&&exit?eased((closest-.18)/.302):bend;
+  const resting=between?(m?Math.min(38,w*.09):Math.min(145,w*.098)):(m?45:Math.min(122,w*.088));
+  spot={x:mix(target.x,side,bend),y:mix(target.y,h*.47,vertical),s:mix(target.s,resting,bend)};
   if(leg){fade=1-bend}
   if(id===9&&follow&&!m&&follow.isConnected){
     const r=follow.getBoundingClientRect();
@@ -497,7 +505,7 @@ function plan(){
 const beam=$('#magic-ray'),lampStage=$('.lamp .stage'),lampArt=$('.lamp .scene-film');
 let rayTarget;
 function illuminate(x,y,size){
- if(!beam||!lampStage.parentElement.classList.contains('lit'))return;
+ if(!beam||!lampStage.parentElement.classList.contains('lit')||Number(lampStage.style.getPropertyValue('--d'))<-.24)return;
  if(!rayTarget){
    const box=lampArt.getBoundingClientRect(),frame=lampStage.getBoundingClientRect();
    rayTarget={left:frame.left,top:frame.top,x:box.left+box.width*.415-frame.left,y:box.top+box.height*.422-frame.top};

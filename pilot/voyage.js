@@ -280,7 +280,7 @@ function move(){
    stage.style.setProperty('--d',shift.toFixed(4));
    stage.style.setProperty('--spread',Math.abs(shift).toFixed(4));
    if(i===0){
-    const visible=r.top<h*.22&&r.bottom>h*.37;
+    const visible=r.top<h*(el.classList.contains('lit') ? .53 : .33)&&r.bottom>h*.37;
     if(visible&&!el.classList.contains('lit')&&on)window.dispatchEvent(new Event('genie-cast'));
     el.classList.toggle('lit',visible);
    }

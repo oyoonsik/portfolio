@@ -34,7 +34,7 @@
 .wand-ray path{stroke-opacity:.62}
 .lamp.lit .wand-ray use{stroke:white;stroke-width:2.8;stroke-dasharray:.22 .78;animation:travel 1.6s ease-in-out infinite}
 @keyframes travel{to{stroke-dashoffset:-1}}
-.lamp.lit .wand-ray{opacity:1;transition:opacity .35s}
+.lamp.lit .wand-ray{opacity:clamp(0,calc((var(--d) + .24)*14),1);transition:opacity .09s linear}
 html:not(.motion-off) .lamp:not(.lit) .forecast-chart{opacity:0;pointer-events:none;transition:opacity .22s}
 html:not(.motion-off) .lamp.lit .columns i{animation:genie-rise .62s cubic-bezier(.17,.75,.14,1) both;animation-delay:calc(.34s + var(--n)*.055s)}
 html:not(.motion-off) .lamp.lit .metrics,html:not(.motion-off) .lamp.lit .columns span{animation:genie-fade .45s ease-out .44s both}
