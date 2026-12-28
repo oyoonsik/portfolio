@@ -36,7 +36,7 @@ function makeImg(src,alt,lazy=true){
 
 // Each stop has its own lighting, composition, media and pilot choreography.
 const scenes=[
- ['lamp','THE GENIE<br>Reel','시간을 거꾸로 돌릴 수 있는 16초. 스크롤에 맞춰 램프에서 제품이 나타나고 다시 사라집니다.','113,185,255','ice','wand'],
+ ['lamp','지니앤솔루션','광고대행사 홈페이지에 성과 예측 도구를 구현했습니다. 전환율을 바꿔 예상 매출을 비교해 보세요.','113,185,255','ice','wand'],
  ['stembell','스템벨<br>룰렛 이벤트','스템벨 상세페이지의 룰렛을 다시 구현했습니다. 직접 돌려서 어떤 혜택이 나오는지 확인해 보세요.','255,157,88','mars','prize'],
  ['gold','광동 침향환<br>프리미엄','나무 상자부터 금빛 용기까지, 포장을 여는 여섯 장면을 스크롤과 드래그로 구현했습니다.','255,200,117','amber','unbox'],
  ['adflow','AdFlow<br>Landing','상담 폼을 AdFlow DB에 연결했습니다. 관리자는 신청이 들어온 페이지와 접수 날짜로 상담 내역을 찾을 수 있습니다.','107,232,255','ice','send'],
@@ -104,8 +104,69 @@ function showEvent(desc){
  };
 }
 
+// A local, illustrative forecast using the public GENIE LAB defaults.
+function mountForecast(stop){
+ const budget=3000000,cpc=1000,orderValue=80000;
+ const rates=Array.from({length:7},(_,i)=>1.5+i*.5);
+ const sales=rate=>Math.round(budget/cpc*rate/100)*orderValue;
+ const maxSales=sales(rates[rates.length-1]);
+ const stage=$('.stage',stop);
+ $('.project',stop).insertAdjacentHTML('beforebegin',`
+  <div class="forecast-control">
+   <label for="genie-rate">구매 전환율 <strong>3%</strong></label>
+   <input class="forecast-range" id="genie-rate" type="range" min="1.5" max="4.5" value="3" step="0.5" aria-describedby="genie-inputs">
+   <small id="genie-inputs">월 광고비 300만 원 · 클릭당 1,000원 · 객단가 8만 원</small>
+  </div>`);
+ stage.insertAdjacentHTML('beforeend',`
+  <svg class="wand-ray" aria-hidden="true" width="100%" height="100%"><path id="magic-ray" pathLength="1"></path><use href="#magic-ray"/></svg>
+  <div class="forecast-chart" role="group" aria-label="전환율별 예상 광고 성과">
+   <output for="genie-rate" class="metrics" aria-live="polite">
+    <span>월 예상 매출 <b class="sales"></b></span>
+    <span>예상 ROAS <b class="roas"></b></span>
+   </output>
+   <div class="columns">${rates.map((rate,i)=>`<button type="button" tabindex="-1" style="--n:${i};--level:${100*sales(rate)/maxSales}%" aria-label="구매 전환율 ${rate}% 선택"><i></i><span>${rate}%</span></button>`).join('')}</div>
+  </div>`);
+ const slider=$('.forecast-range',stop),columns=$$('.columns button',stop);
+ const label=$('.forecast-control strong',stop),total=$('.sales',stop),roas=$('.roas',stop);
+ function update(){
+   const rate=Number(slider.value),revenue=sales(rate);
+   label.textContent=rate+'%';
+   slider.setAttribute('aria-valuetext',rate+'%');
+   slider.style.setProperty('--amount',100*(rate-slider.min)/(slider.max-slider.min)+'%');
+   total.textContent=(revenue/10000).toLocaleString('ko-KR')+'만 원';
+   roas.textContent=Math.round(100*revenue/budget)+'%';
+   columns.forEach((button,i)=>button.setAttribute('aria-pressed',String(rate===rates[i])));
+ }
+ columns.forEach((button,i)=>button.onclick=()=>{slider.value=rates[i];slider.dispatchEvent(new Event('input'))});
+ slider.oninput=()=>{
+   update();
+   if(motion())window.dispatchEvent(new Event('genie-cast'));
+ };
+ update();
+}
+function showGenie(desc,p){
+ const external=(href,text,cls)=>'<a class="'+cls+'" href="'+href+'" target="_blank" rel="noopener">'+text+' '+arrow+'</a>';
+ desc.innerHTML=`<p class="d-role"><b>담당</b> ${p.role}</p>
+ <p>${p.desc}</p><p class="note">${p.note}</p>
+ <p class="genie-tools">JavaScript · GSAP · Three.js · Node.js · PHP</p>
+ <div class="genie-actions">${external(p.url,'홈페이지 보기','see')}${external(p.url+'?gns_page=lab#simulate','GENIE LAB','see')}</div>`;
+ visual.innerHTML=`<div class="genie-preview"></div>
+ <div class="genie-tabs" role="group" aria-label="프로젝트 미리보기">
+  <button type="button">홈페이지</button><button type="button">GENIE LAB</button><button type="button">THE GENIE Reel</button>
+ </div>
+ <div class="genie-reel-link"><span>스크롤 연출 · 16초</span>${external(local(p.reel),'시네마틱 시안 보기','reel-link')}</div>`;
+ const preview=$('.genie-preview',visual),options=$$('.genie-tabs button',visual);
+ function select(index){
+  options.forEach((option,i)=>option.setAttribute('aria-pressed',String(i===index)));
+  const prev=$('video',preview);if(prev)prev.pause();
+  const media=index===2?video(local(p.src),'projects/genie/genie-start.jpg','THE GENIE Reel 시네마틱 시안'):
+    makeImg('pilot/genie-'+(index?'lab':'site')+'.webp',index?'GENIE LAB 성과 시뮬레이션 화면':'지니앤솔루션 홈페이지 첫 화면',false);
+  preview.replaceChildren(media);
+ }
+ options.forEach((button,i)=>button.onclick=()=>select(i));select(0);
+}
 const contents=[
- ()=>'<div class="scene-film">'+videoArt(works[0].src,'projects/genie/genie-start.jpg','nebula')+'</div>',
+ ()=>'<div class="scene-film">'+img('projects/genie/genie-start.jpg','nebula')+'</div>',
  spinner,
  ()=>'<div class="relic">'+[0,1,2,3].map((k)=>img('projects/kwangdong/assets/frame'+k+'.webp','gold-frame g'+k)).join('')+'</div>',
  ()=>$('#sim').innerHTML,
@@ -140,6 +201,7 @@ works.forEach((item,i)=>{
  route.append(stop);stops.push(stop);
  const b=$('.project',stop);
  b.onclick=()=>open('work',i,works,b);
+ if(i===0)mountForecast(stop);
  if(item===stembell)enableWheel($('.roulette',stop));
  else if(item.key!=='web0'){
    const subject=$('.subject',stop);
@@ -150,7 +212,7 @@ works.forEach((item,i)=>{
  dot.setAttribute('aria-label',item.title+' 위치로 이동');dot.title=item.title;
  dot.onclick=()=>navClick(i);course.append(dot);
  const link=document.createElement('button');
- link.innerHTML='<small>'+two(i+1)+'</small>'+(item===stembell?'<i class="wheel-thumb" aria-hidden="true"></i>':shot(item.cover||item.key))+'<b>'+item.title+'</b><span>'+item.type+'</span>'+arrow;
+ link.innerHTML='<small>'+two(i+1)+'</small>'+(i===0?'<img src="pilot/genie-site.webp" alt="">':item===stembell?'<i class="wheel-thumb" aria-hidden="true"></i>':shot(item.cover||item.key))+'<b>'+item.title+'</b><span>'+item.type+'</span>'+arrow;
  link.onclick=()=>{map.close();navClick(i)};$('#map-list').append(link)
 });
 if(location.hash==='#studio')navClick(1);
@@ -217,6 +279,11 @@ function move(){
    const shift=on?clamp(delta,-1,1):0;
    stage.style.setProperty('--d',shift.toFixed(4));
    stage.style.setProperty('--spread',Math.abs(shift).toFixed(4));
+   if(i===0){
+    const visible=r.top<h*.22&&r.bottom>h*.37;
+    if(visible&&!el.classList.contains('lit')&&on)window.dispatchEvent(new Event('genie-cast'));
+    el.classList.toggle('lit',visible);
+   }
    if(i===2){
     const part=on?clamp((.39-shift)*3.88,0,3):1;
     $$('.gold-frame',stage).forEach((img,j)=>{
@@ -345,6 +412,8 @@ function show(){
  $('#viewtitle').textContent=mode==='film'?'Showreel':p.title;
  if(mode==='film'){
   visual.append(video('pilot/reel.mp4',BASE+'projects/genie/genie-start.jpg','오윤식 포트폴리오 쇼릴'));
+ }else if(mode==='work'&&p===works[0]){
+  showGenie(desc,p);
  }else if(mode==='work'&&p===stembell){
   showEvent(desc);
  }else if(mode==='work'){

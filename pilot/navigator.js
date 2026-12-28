@@ -3,6 +3,8 @@
 'use strict';
 const host=document.querySelector('#pilot'),canvas=document.querySelector('#robot');
 const T=window.THREE, still=()=>document.documentElement.classList.contains('motion-off');
+const starPoint={x:0,y:0};
+let castTime=-10;
 function pilotModel(){
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(25,1,.1,35);camera.position.z=11.3;
@@ -308,13 +310,15 @@ function perform(key,q,fade,t,delivered){
  head.rotation.x+=f*q*.18;
  if(kit)kit.scale.setScalar(f);
  switch(key){
- case 'wand':
+ case 'wand': {
+  const flash=Math.max(0,1-Math.abs(performance.now()/1000-castTime-.29)*3.45);
   rig.rotation.y+=.83*f;rig.rotation.z+=.28*f;
   raise(right,1.5+.24*s,.31+.33*beat);raise(left,-1.41,.38);
-  held(wand,right);wand.rotation.z=-.42-.47*beat;
-  star.rotation.y=.53*s;star.scale.setScalar(.8+.29*beat);
+  held(wand,right);wand.rotation.z=-.42-.47*beat-.5*flash;
+  star.rotation.y=.53*s;star.scale.setScalar(.8+.29*beat+.55*flash);
   sparks.forEach((a,i)=>{const r=(t*.72+i/7)%1;a.position.set(Math.cos(i*3.7)*r*.8,.94+r*.75*Math.sin(i*3.7),.09);a.scale.setScalar(.047*(1-r))});
   break;
+ }
  case 'prize': {
   const win=joy.value;
   carry(-.58+.052*s+.14*win,.925);
@@ -389,7 +393,11 @@ function pose(time,x,y,turn,bounce,greet,roll,bank,key,q,fade,delivered){
  legs[0].rotation.set(.62+nod*.18+.45*bank,.12,-.47);
  legs[1].rotation.set(-.59-.19*nod+.2*bank,-.12,.22);
  perform(key,q,fade,time,delivered);
- renderer.render(scene,camera)
+ renderer.render(scene,camera);
+ if(key==='wand'&&fade>.01){
+   star.getWorldPosition(grip).project(camera);
+   starPoint.x=grip.x;starPoint.y=grip.y;
+ }
 }
 let size=0;
 return (res,...args)=>{
@@ -485,8 +493,24 @@ function plan(){
  active=n;
  return {...spot,flight,key,q,fade}
 }
+// Project the actual wand tip into the first stage. Cache scene geometry while stationary.
+const beam=$('#magic-ray'),lampStage=$('.lamp .stage'),lampArt=$('.lamp .scene-film');
+let rayTarget;
+function illuminate(x,y,size){
+ if(!beam||!lampStage.parentElement.classList.contains('lit'))return;
+ if(!rayTarget){
+   const box=lampArt.getBoundingClientRect(),frame=lampStage.getBoundingClientRect();
+   rayTarget={left:frame.left,top:frame.top,x:box.left+box.width*.415-frame.left,y:box.top+box.height*.422-frame.top};
+ }
+ const tipX=x+starPoint.x*size*.5-rayTarget.left,tipY=y-starPoint.y*size*.5-rayTarget.top;
+ const {x:endX,y:endY}=rayTarget;
+ const bend=Math.min(45,Math.abs(endX-tipX)*.35);
+ const shimmer=Math.cos(now*3.2)*bend*.38;
+ beam.setAttribute('d','M'+tipX+' '+tipY+' C'+(tipX+bend)+' '+(tipY-bend+shimmer)+' '+(endX-bend)+' '+(endY+bend+shimmer)+' '+endX+' '+endY);
+}
+addEventListener('genie-cast',()=>{castTime=performance.now()/1000;changed()});
 function schedule(){if(!job&&!document.hidden&&!dialog.open&&!map.open)job=requestAnimationFrame(frame)}
-function changed(){dirty=true;schedule()}
+function changed(){rayTarget=null;dirty=true;schedule()}
 let eyeX=0,eyeY=0,prevScroll=0,bank=0,focusX=0,focusY=0;
 function frame(ms){
  job=0;
@@ -525,7 +549,8 @@ function frame(ms){
  }
  if(draw&&!paused){
    const res=scale>330?Math.min(1120,Math.round(Math.min(1.6,devicePixelRatio)*Math.max(540,Math.min(innerWidth*.55,innerHeight*.86)))):scale>145?460:176;
-   draw(res,now,eyeX,eyeY,turn,.02*Math.sin(now*1.44),grin,roll,swing+Math.abs(bank),target.key,target.q,target.fade,document.querySelector("#inbox").hidden?0:1)
+   draw(res,now,eyeX,eyeY,turn,.02*Math.sin(now*1.44),grin,roll,swing+Math.abs(bank),target.key,target.q,target.fade,document.querySelector("#inbox").hidden?0:1);
+   if(target.key==='wand')illuminate(x,y,scale)
  }
  if((draw&&!paused)||Math.abs(spin-target.s)+Math.abs(target.x-focusX)+Math.abs(target.y-focusY)>.1||delivery<1.5)schedule()
 }

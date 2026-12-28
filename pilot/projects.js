@@ -25,14 +25,15 @@ window.works=[
     },
     {
       key: "genie-reel",
-      title: "THE GENIE Reel",
-      kind: "Cinematic Web",
-      type: "시네마틱 시안",
-      role: "영상 연출 · 퍼블리싱 · 스크롤 제어",
-      desc: "램프에서 제품이 나타나는 16초 영상을 스크롤 위치에 맞춰 재생하도록 구현했습니다. 스크롤을 되돌리면 원하는 장면을 다시 살펴볼 수 있습니다.",
-      url: "projects/genie/index.html",
-      src: "projects/genie/genie-scroll.mp4",
-      cta: "시네마틱 시안 보기"
+      title: "지니앤솔루션",
+      kind: "Corporate Web · GENIE LAB",
+      type: "기업 홈페이지 · 광고 도구",
+      role: "웹 디자인 · 반응형 퍼블리싱 · 광고 성과 시뮬레이션",
+      desc: "검색광고 대행사 홈페이지를 디자인하고 구현했습니다. GENIE LAB에서는 광고 예산과 전환율에 따른 예상 매출을 계산하고, 제품 정보를 바탕으로 네이버·구글·Meta·랜딩페이지용 문구 초안을 비교할 수 있습니다.",
+      note: "개발 버전에서는 OpenAI와 네이버 검색광고·데이터랩 API 연동 로직을 구현했습니다. 공개 버전은 브라우저에서 계산하고 문구 초안을 만듭니다.",
+      url: "https://www.geniensolution.com/gns6b31bdc269d25",
+      reel: "projects/genie/index.html",
+      src: "projects/genie/genie-scroll.mp4"
     },
     {
       key: "yahoman-reel",

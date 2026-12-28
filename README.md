@@ -28,10 +28,10 @@
 
 | 프로젝트 | 담당 범위 | 구현한 내용 |
 | --- | --- | --- |
+| [지니앤솔루션 ↗](https://www.geniensolution.com/gns6b31bdc269d25) | 웹 디자인 · 반응형 퍼블리싱 · 광고 성과 시뮬레이션 | [GENIE LAB](https://www.geniensolution.com/gns6b31bdc269d25?gns_page=lab#simulate)에서 예상 매출과 ROAS를 계산하고 매체별 광고 문구 초안을 비교할 수 있습니다. 개발 버전에서 OpenAI와 네이버 검색광고·데이터랩 API 연동 로직을 구현했습니다. [THE GENIE Reel 시네마틱 시안 ↗](https://oyoonsik.github.io/portfolio/projects/genie/) |
 | [광동 침향환 프리미엄 ↗](https://oyoonsik.github.io/portfolio/projects/kwangdong/) | 웹 디자인 · 퍼블리싱 · 3D 인터랙션 | 스크롤과 드래그로 상자와 육각 용기를 여는 3D 시안입니다. WebGL을 쓸 수 없을 때는 장면별 이미지로 대체했습니다. 상담 폼은 실제로 접수되지 않는 데모입니다. |
 | [AdFlow Landing ↗](https://oyoonsik.github.io/adflow-landing-test/) | 랜딩페이지 제작 · 상담 폼 개발 · DB 연동 | 상담 신청 폼을 AdFlow DB에 연결했습니다. 관리자 센터에서 기간과 상세페이지별로 접수 내역을 확인할 수 있습니다. 링크는 테스트 폼이며 입력한 정보가 테스트 DB에 저장됩니다. 가상 정보만 사용해 주세요. |
 | [스템벨 룰렛 이벤트 ↗](https://oyoonsik.github.io/portfolio/#stembell) | 상세페이지 디자인 · JavaScript 인터랙션 | 기존 상세페이지의 룰렛을 포트폴리오에서 다시 구현했습니다. 여섯 칸 중 화살표가 가리키는 혜택을 보여 주는 체험용 데모입니다. |
-| [THE GENIE Reel ↗](https://oyoonsik.github.io/portfolio/projects/genie/) | 영상 연출 · 퍼블리싱 · 스크롤 제어 | 램프에서 제품이 나타나는 16초 영상의 재생 시점을 스크롤 위치에 맞췄습니다. 위아래로 움직이며 장면을 탐색할 수 있습니다. |
 | [야호맨 골드 ↗](https://oyoonsik.github.io/portfolio/projects/yahoman/) | 웹 디자인 · 퍼블리싱 · 3D 인터랙션 | 스크롤에 맞춰 상자가 열리고 낱개 포장이 올라옵니다. 패키지를 드래그해 여러 각도에서 볼 수 있도록 만들었습니다. |
 | [쏙타임 SSOGTIME ↗](https://www.ssogtime1.com/gns69f07d9f47ddc) | 랜딩 디자인 · 반응형 퍼블리싱 · jQuery | 제품 후기 중심의 반응형 랜딩페이지를 제작했습니다. ChatGPT를 활용해 jQuery로 인터랙션을 구현했습니다. |
 | [STUDIO O.D.D ↗](https://www.studiodd.co.kr/) | 브랜드 디자인 · 웹 디자인 · 퍼블리싱 | 스튜디오의 작업물을 둘러보고 제작 서비스와 브랜드 소개로 이동할 수 있도록 개인 사이트를 설계했습니다. |
@@ -49,7 +49,7 @@
 
 HTML, CSS, JavaScript로 제작하고 GitHub Pages에 배포했습니다.
 
-- **Click Pilot 메인** — 스크롤에 따라 3D 로봇과 함께 웹 프로젝트 9개를 둘러봅니다. 스템벨 룰렛과 AdFlow 상담 접수 흐름을 체험하고, 광고 디자인 27개를 유형별로 볼 수 있습니다. 상단의 다른 버전 메뉴에서 스나이퍼와 스크롤 버전으로 이동할 수 있습니다.
+- **Click Pilot 메인** — 스크롤에 따라 3D 로봇과 함께 웹 프로젝트 9개를 둘러봅니다. [지니앤솔루션 광고 성과 예측](https://oyoonsik.github.io/portfolio/#genie-reel), 스템벨 룰렛, AdFlow 상담 접수 흐름을 체험하고, 광고 디자인 27개를 유형별로 볼 수 있습니다. 상단의 다른 버전 메뉴에서 스나이퍼와 스크롤 버전으로 이동할 수 있습니다.
 - **스나이퍼 버전** — Three.js와 Canvas를 활용해 조준경과 탄환의 움직임을 구현했습니다. 작품을 조준해 클릭하거나 터치하면 유리가 깨지며 상세 화면이 열립니다. 키보드로도 열 수 있고, 기기의 동작 줄이기 설정을 지원합니다.
 - **스크롤 버전** — 스크롤 위치에 맞춰 경력, 광고 디자인, 웹 프로젝트가 장면별로 펼쳐집니다.
 - **클래식 버전의 대표작 탐색** — PC에서는 마우스 드래그로, 모바일에서는 손가락으로 밀어 작품을 넘길 수 있습니다.
