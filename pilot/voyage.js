@@ -45,7 +45,7 @@ const scenes=[
  ['odd','STUDIO<br>O.D.D','작업을 먼저 보여주고, 궁금한 제작 서비스와 스튜디오 소개로 이어지도록 구성한 개인 프로젝트입니다.','185,205,255','ice','flag'],
  ['kits','Landing<br>Templates','제품과 캠페인이 바뀔 때마다 같은 신청 폼을 다시 만들지 않도록 공통 구조를 설계했습니다.','112,237,207','mars','build'],
  ['vows','Wedding<br>Invitation','제 결혼식을 위해 만든 모바일 청첩장입니다. 하객의 사진 업로드와 Google Sheets 연동을 직접 구현했습니다.','255,172,196','amber','love'],
- ['design-studio','디자인 자동화','회사에서 반복하던 광고 수정 업무를 개선하려고 AI를 활용해 ‘디자인작업실’을 만들었습니다. 원본 PSD 검색과 문구·사진 교체를 자동화했습니다.','103,242,209','ice','review']
+ ['design-studio','디자인 자동화','회사에서 반복하던 디자인 업무를 개선하려고 AI를 활용해 ‘디자인작업실’을 만들었습니다. 상세페이지 시안 생성부터 PSD 제작, 문구·사진 교체까지 자동화했습니다.','103,242,209','ice','review']
 ];
 const img=(path,cls='')=>'<img draggable="false" alt="" class="'+cls+'" src="'+BASE+path+'">';
 const shot=(key,w=1280,cls='')=>img('assets/preview/'+key+'-'+w+'.webp',cls);
@@ -171,9 +171,15 @@ function mountWorkshop(root,initial){
  const art=(side,alt)=>'<img src="pilot/workshop-'+side+'.webp" width="640" height="760" alt="'+alt+'" draggable="false">';
  const before=art('before','수정 전, 감사 선물전 문구와 닫힌 상자');
  const after=art('after','수정 후, 한가위 선물전 문구와 열린 상자');
- root.innerHTML=`<div class="workshop-preview" role="group" aria-label="디자인작업실 검수 예시">
+ root.innerHTML=`<div class="workshop-preview" role="group" aria-label="디자인작업실 제작 및 검수 예시">
    <div class="workshop-screens">
     <div class="lab-board"><img src="assets/preview/design-studio-1280.webp" width="1610" height="860" alt="디자인작업실의 요청 목록, 광동 침향환 예시 배너 전후 비교, 수정 내역"></div>
+    <div class="lab-drafts" hidden>
+     ${['카피 강조','제품 중심','비대칭'].map((name,i)=>{
+       const id='ABC'[i],src='pilot/workshop-'+id+'.webp';
+       return '<a href="'+src+'" target="_blank" rel="noopener" aria-label="'+id+'안 '+name+' 원본 열기"><img loading="lazy" src="'+src+'" alt=""><span>'+id+' · '+name+'</span></a>';
+     }).join('')}
+    </div>
     <div class="lab-pair" hidden>
      <figure>${before}<figcaption>수정 전 · v1</figcaption></figure>
      <figure>${after}<figcaption>수정 후 · v2</figcaption></figure>
@@ -187,8 +193,9 @@ function mountWorkshop(root,initial){
      <span>수정 후<small>v2</small></span>
     </div>
    </div>
-   <div class="workshop-options" role="group" aria-label="검수 화면 선택">
+   <div class="workshop-options" role="group" aria-label="제작 및 검수 화면 선택">
     <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M12 18v3M7 21h10"/></svg>작업 화면</button>
+    <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM9 4v16M15 4v16"/></svg>메인 3안</button>
     <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg>나란히</button>
     <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m8 0h4a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-4M12 1v22"/></svg>겹쳐 보기</button>
    </div>
@@ -196,7 +203,7 @@ function mountWorkshop(root,initial){
  </div>`;
  const choices=$$('.workshop-options button',root),panels=$$('.workshop-screens > div',root);
  const split=$('.lab-split',root),slider=$('input',split);
- const hints=['예시 시안으로 전후 비교를 체험해 보세요.','문구와 제품 사진, 배경색을 바꿨습니다.','가운데 선을 좌우로 밀어 비교해 보세요.'];
+ const hints=['메인 시안과 수정 전후를 확인해 보세요.','시안을 선택하면 원본 크기로 열립니다.','문구와 제품 사진, 배경색을 바꿨습니다.','가운데 선을 좌우로 밀어 비교해 보세요.'];
  function select(i){
   choices.forEach((btn,n)=>{
    btn.setAttribute('aria-pressed',String(i===n));
@@ -535,11 +542,13 @@ function show(){
  }else if(mode==='work'&&p===stembell){
   showEvent(desc);
  }else if(mode==='work'&&p.key==='design-studio'){
-  mountWorkshop(visual,2);
+  mountWorkshop(visual,1);
   desc.innerHTML=`<p class="d-role"><b>담당</b> ${p.role}</p>
-    <p>${p.desc}</p><p>${p.note}</p>
+    <p>${p.desc}</p>
+    <p><b>상세페이지 제작</b> ${p.production}</p>
+    <p><b>수정 및 검수</b> ${p.note}</p>
     <p class="workshop-tech">JavaScript · Node.js · Photoshop JSX</p>
-    <p class="note">개인 PC용 도구입니다. 여기서는 예시 배너로 비교 기능만 체험할 수 있습니다.</p>
+    <p class="note">개인 PC용 도구로 제작한 예시 시안입니다.</p>
     <a class="see" href="assets/preview/design-studio-1280.webp" target="_blank" rel="noopener">작업 화면 크게 보기 ${arrow}</a>`;
  }else if(mode==='work'){
   const isDB=p.key==='web0';

@@ -9,6 +9,10 @@
 .workshop-screens>div{position:absolute;inset:0}
 .workshop-screens img{display:block;width:100%;height:100%;pointer-events:none}
 .lab-board img{border-radius:clamp(6px,.8vw,15px);box-shadow:0 22px 75px -20px #000b,0 0 0 1px #aaf3ff4d}
+.lab-drafts{display:grid;grid-template: minmax(0,1fr) / repeat(3,minmax(0,1fr));gap:2.4%}
+.lab-drafts a{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.66em;justify-items:center;font-weight:600;color:var(--mint);font-size:clamp(12px,1.08vw,17px);cursor:zoom-in}
+.lab-drafts img{object-fit:contain}
+.lab-drafts a:hover span{text-decoration:underline;text-underline-offset:4px}
 .lab-pair,.lab-swipe{display:flex;align-items:center;justify-content:center;gap:3%;color:#b9c9e0;font-size:clamp(12px,1.04vw,17px);font-weight:580}
 .lab-pair figure{height:calc(100% - 1.8em);aspect-ratio:640/760;margin-top:1.8em;position:relative}
 .lab-pair figcaption{position:absolute;inset:auto 0 100%;padding-bottom:.45em}
@@ -32,6 +36,10 @@
 .workshop-options svg{width:1.14em;stroke-width:1.7}
 .lab-hint{font-size:clamp(12px,.98vw,18px);color:#c6d5ed;margin-top:.88em;line-height:1.4}
 #view .description .workshop-tech{color:#98ffdf;font-size:clamp(14px,1.12vw,21px);font-weight:600}
+@media(min-width:951px){
+ #view[data-type=work] .dialog-scroll:has(.workshop-preview){padding-block:clamp(18px,3svh,45px)}
+ #view .modal-text:has(.workshop-tech) .description p{margin-block:clamp(12px,1.8svh,19px);line-height:1.52}
+}
 @media(min-width:761px) and (max-width:1080px){
  .design-studio .guide{--gx:49%;--gy:30%;width:17vw}
  .design-studio .subject{width:45vw;left:5%}
@@ -53,10 +61,15 @@
  .design-studio .guide{--gy:13%;--gx:89%;width:min(25vw,14svh)}
  .design-studio .copy h2{font-size:min(9.6vw,5.6svh)}
 }
+@media(max-width:1030px),(min-width:1031px) and (min-aspect-ratio:2/1){
+ .workshop-options button{padding-inline:.88em}
+ .workshop-options svg{display:none}
+}
 @media(max-width:374px),(min-width:761px) and (max-width:865px){
  .workshop-options button{padding-inline:.75em}
  .workshop-options svg{display:none}
 }
+@media(max-width:355px){.workshop-options button{padding-inline:.53em}}
 @media(orientation:landscape) and (max-height:600px){
  .design-studio .guide{--gx:49%;--gy:23%}
  .workshop-options button{padding-inline:.8em}

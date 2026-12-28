@@ -29,7 +29,7 @@
 | 프로젝트 | 담당 범위 | 구현한 내용 |
 | --- | --- | --- |
 | [지니앤솔루션 ↗](https://www.geniensolution.com/gns6b31bdc269d25) | 웹 디자인 · 반응형 퍼블리싱 · 광고 성과 시뮬레이션 | [GENIE LAB](https://www.geniensolution.com/gns6b31bdc269d25?gns_page=lab#simulate)에서 예상 매출과 ROAS를 계산하고 매체별 광고 문구 초안을 비교할 수 있습니다. 개발 버전에서 OpenAI와 네이버 검색광고·데이터랩 API 연동 로직을 구현했습니다. [THE GENIE Reel 시네마틱 시안 ↗](https://oyoonsik.github.io/portfolio/projects/genie/) |
-| [디자인 자동화 ↗](https://oyoonsik.github.io/portfolio/#design-studio) | 업무 분석 · UI 디자인 · Node.js · Photoshop 연동 | 회사에서 반복하던 광고 수정 업무를 개선하려고 AI를 활용해 ‘디자인작업실’을 직접 만들었습니다. 원본 PSD 검색과 문구·사진 교체를 자동화하고, 수정 전후를 한 화면에서 비교할 수 있게 했습니다. 포트폴리오에서는 예시 시안으로 비교 기능을 체험할 수 있습니다. |
+| [디자인 자동화 ↗](https://oyoonsik.github.io/portfolio/#design-studio) | 업무 분석 · UI 디자인 · Node.js · Photoshop 연동 | 회사에서 반복하던 상세페이지 제작과 광고 수정 업무를 개선하려고 AI를 활용해 ‘디자인작업실’을 만들었습니다. 기획안과 제품 사진으로 메인 시안 3종을 생성하고, 선택한 시안을 바탕으로 640px 상세페이지를 편집 가능한 PSD로 제작합니다. 원본 PSD 검색과 문구·사진 교체도 자동화해 수정 전후를 한 화면에서 검수합니다. |
 | [광동 침향환 프리미엄 ↗](https://oyoonsik.github.io/portfolio/projects/kwangdong/) | 웹 디자인 · 퍼블리싱 · 3D 인터랙션 | 스크롤과 드래그로 상자와 육각 용기를 여는 3D 시안입니다. WebGL을 쓸 수 없을 때는 장면별 이미지로 대체했습니다. 상담 폼은 실제로 접수되지 않는 데모입니다. |
 | [AdFlow Landing ↗](https://oyoonsik.github.io/adflow-landing-test/) | 랜딩페이지 제작 · 상담 폼 개발 · DB 연동 | 상담 신청 폼을 AdFlow DB에 연결했습니다. 관리자 센터에서 기간과 상세페이지별로 접수 내역을 확인할 수 있습니다. 링크는 테스트 폼이며 입력한 정보가 테스트 DB에 저장됩니다. 가상 정보만 사용해 주세요. |
 | [스템벨 룰렛 이벤트 ↗](https://oyoonsik.github.io/portfolio/#stembell) | 상세페이지 디자인 · JavaScript 인터랙션 | 기존 상세페이지의 룰렛을 포트폴리오에서 다시 구현했습니다. 여섯 칸 중 화살표가 가리키는 혜택을 보여 주는 체험용 데모입니다. |
