@@ -133,7 +133,8 @@
       type: "제품 랜딩페이지",
       role: "랜딩 디자인 · 반응형 퍼블리싱 · jQuery",
       desc: "방문자가 제품 후기를 중심으로 정보를 읽을 수 있게 구성했습니다. ChatGPT를 활용해 PC와 모바일 화면의 인터랙션을 jQuery로 구현했습니다.",
-      url: "https://www.ssogtime1.com/gns69f07d9f47ddc"
+      url: "projects/ssog/index.html",
+      cta: "제작 화면 보기"
     },
     {
       key: "web1",

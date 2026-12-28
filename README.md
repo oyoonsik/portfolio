@@ -34,7 +34,7 @@
 | [AdFlow Landing ↗](https://oyoonsik.github.io/adflow-landing-test/) | 랜딩페이지 제작 · 상담 폼 개발 · DB 연동 | 상담 신청 폼을 AdFlow DB에 연결했습니다. 관리자 센터에서 기간과 상세페이지별로 접수 내역을 확인할 수 있습니다. 링크는 테스트 폼이며 입력한 정보가 테스트 DB에 저장됩니다. 가상 정보만 사용해 주세요. |
 | [스템벨 룰렛 이벤트 ↗](https://oyoonsik.github.io/portfolio/#stembell) | 상세페이지 디자인 · JavaScript 인터랙션 | 기존 상세페이지의 룰렛을 포트폴리오에서 다시 구현했습니다. 여섯 칸 중 화살표가 가리키는 혜택을 보여 주는 체험용 데모입니다. |
 | [야호맨 골드 ↗](https://oyoonsik.github.io/portfolio/projects/yahoman/) | 웹 디자인 · 퍼블리싱 · 3D 인터랙션 | 스크롤에 맞춰 상자가 열리고 낱개 포장이 올라옵니다. 패키지를 드래그해 여러 각도에서 볼 수 있도록 만들었습니다. |
-| [쏙타임 SSOGTIME ↗](https://www.ssogtime1.com/gns69f07d9f47ddc) | 랜딩 디자인 · 반응형 퍼블리싱 · jQuery | 제품 후기 중심의 반응형 랜딩페이지를 제작했습니다. ChatGPT를 활용해 jQuery로 인터랙션을 구현했습니다. |
+| [쏙타임 SSOGTIME · 제작 화면 보기 ↗](https://oyoonsik.github.io/portfolio/projects/ssog/) | 랜딩 디자인 · 반응형 퍼블리싱 · jQuery | 제품 후기 중심의 반응형 랜딩페이지를 제작했습니다. ChatGPT를 활용해 jQuery로 인터랙션을 구현했습니다. |
 | [STUDIO O.D.D ↗](https://www.studiodd.co.kr/) | 브랜드 디자인 · 웹 디자인 · 퍼블리싱 | 스튜디오의 작업물을 둘러보고 제작 서비스와 브랜드 소개로 이동할 수 있도록 개인 사이트를 설계했습니다. |
 | [Landing Templates ↗](https://oyoonsik.github.io/landing-templates/) | 화면 설계 · 퍼블리싱 · 상담 폼 구현 | 여러 캠페인에서 상담 신청 화면을 재사용할 수 있도록 제품 소개와 신청 폼을 템플릿으로 구성했습니다. |
 | [Wedding Invitation ↗](https://oyoonsik.github.io/portfolio/classic.html#wedding) | 모바일 디자인 · 사진 업로드 · Google Sheets 연동 | 제 결혼식을 위해 하객이 휴대폰으로 사진을 올릴 수 있는 청첩장을 만들고 Google Sheets를 연동했습니다. 공개 데모에서는 사진을 전송하거나 시트에 기록하지 않습니다. |

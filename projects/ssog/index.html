@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>쏙타임 제작 화면 | 오윤식 포트폴리오</title>
+  <meta name="description" content="오윤식이 디자인하고 반응형으로 구현한 쏙타임 랜딩페이지의 PC와 모바일 첫 화면입니다.">
+  <meta name="theme-color" content="#090e19">
+  <link rel="icon" href="../../pilot/click.svg" type="image/svg+xml">
+  <style>
+    @font-face{font-family:Studio;src:url("../genie/fonts/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+    *{box-sizing:border-box}
+    body{margin:0;background:#090e19;color:#f8faff;font:16px/1.5 Studio,sans-serif;letter-spacing:-.025em;word-break:keep-all}
+    main{width:min(90%,1540px);margin:auto;padding-bottom:6vw}
+    header,.intro,.label,.back,.logo{display:flex;align-items:center}
+    header,.intro,.label{justify-content:space-between}
+    header{padding:clamp(16px,1.7vw,32px) 0;border-bottom:1px solid #ffffff23}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid #ffb4ca;outline-offset:5px}
+    .logo{align-items:flex-start;font-size:clamp(29px,2.6vw,44px);line-height:1;font-weight:920;letter-spacing:-.085em;transform:skewX(-8deg)}
+    .logo img{width:.53em}
+    .back{gap:.6em;border-radius:2em;padding:.55em 1.1em;border:1px solid #ffffff52;font-size:clamp(14px,1.05vw,18px);font-weight:600}
+    .intro{margin:clamp(24px,3vw,54px) 0;gap:24px;align-items:end}
+    h1,p{margin:0}
+    h1{font-size:clamp(48px,5.2vw,88px);line-height:1.08;letter-spacing:-.058em;font-weight:730}
+    h1 span{font-size:.34em;color:#ffb7cd;letter-spacing:.015em;font-weight:640;margin-left:.32em}
+    .copy{line-height:1.6;font-size:clamp(15px,1.22vw,21px);color:#c1cbdf}
+    .copy p:first-child{color:white;font-weight:620}
+    .screens{display:grid;grid-template-columns:1280fr 390fr;gap:clamp(20px,2.2vw,38px)}
+    .screen{cursor:zoom-in;display:block}
+    .label{gap:8px;color:#b5c0d7;font-variant-numeric:tabular-nums;margin-bottom:12px;font-size:clamp(13px,1vw,17px)}
+    .label strong{font-size:1.24em;color:#fff;font-weight:650}
+    .label svg{margin-left:auto}
+    svg{width:1.24em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .screen img{display:block;width:100%;height:auto;border-radius:clamp(8px,.9vw,16px)}
+    .screen:hover img{outline:2px solid #ffb7cd}
+    .screen:hover .label,.back:hover{color:#ffb7cd}
+    @media(max-width:920px){
+      .intro{flex-direction:column;align-items:start;gap:14px}
+      .label{font-size:13px;margin-bottom:8px}
+    }
+    @media(max-width:740px){
+      main{max-width:550px}
+      .screens{grid-template-columns:1fr;gap:28px}
+      .mobile{width:min(390px,100%);justify-self:center}
+      .copy{font-size:clamp(14px,3.8vw,16px)}
+      h1{font-size:clamp(39px,11vw,56px)}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo">OYS<img src="../../pilot/click.svg" alt=""></div>
+      <a class="back" href="../../index.html#ssog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>포트폴리오
+      </a>
+    </header>
+    <div class="intro">
+      <h1>쏙타임 <span lang="en">SSOGTIME</span></h1>
+      <div class="copy">
+        <p>랜딩 디자인 · 반응형 퍼블리싱 · jQuery 인터랙션</p>
+        <p>제작 당시의 첫 화면입니다. 이미지를 눌러 원본을 보세요.</p>
+      </div>
+    </div>
+    <div class="screens">
+      <a class="screen" href="../../assets/preview/ssog-1280.webp" aria-label="쏙타임 PC 화면 원본 보기">
+        <span class="label"><strong>PC</strong>1280 × 844
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+        </span>
+        <img src="../../assets/preview/ssog-1280.webp" width="1280" height="844" alt="쏙타임 PC 랜딩페이지의 제목과 가로로 나열한 세 개의 후기 요약">
+      </a>
+      <a class="screen mobile" href="../../assets/preview/ssog-390.webp" aria-label="쏙타임 모바일 화면 원본 보기">
+        <span class="label"><strong>모바일</strong>390 × 844
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+        </span>
+        <img src="../../assets/preview/ssog-390.webp" width="390" height="844" alt="쏙타임 모바일 랜딩페이지에서 좁은 폭에 맞춰 배치한 제목, 후기 요약과 영상">
+      </a>
+    </div>
+  </main>
+</body>
+</html>
