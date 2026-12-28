@@ -270,6 +270,14 @@ const cards=[aqua,silver,tangerine].map((m,i)=>{
  for(let k=0;k<3;k++)oval(o,pearl,-.36+k*.14,0,.405,.035);
  return o
 });
+// A clipboard with a glowing approval tick for the PSD review stop.
+const board=kit('review');
+rounded(board,graphite,0,0,0,1.16,.99,.115,.09);
+rounded(board,ice,0,0,.058,1.08,.92,.045,.07);
+rounded(board,dark,0,0,.089,1,.84,.04,.056);
+rounded(board,tangerine,0,.455,.13,.48,.134,.09,.037);
+const tick=group(board,0,-.02,.14);
+wire(tick,neon(0x58ffcd),[[-.304,.012,0],[-.095,-.184,0],[.298,.212,0]],.069);
 const love=kit('love');
 const cupid=symbol(love,Array.from({length:44},(_,i)=>{
  const t=i*Math.PI*2/44;
@@ -362,6 +370,10 @@ function perform(key,q,fade,t,delivered){
  case 'build':
   carry(-.61,.87);bricks.rotation.z=.13;bricks.rotation.y=-.39;
   cards.forEach((a,i)=>{a.position.y=(i-1)*(.21+.16*beat);a.position.x=(i-1)*.35*beat;a.rotation.y=i*beat*.27});break;
+ case 'review':
+  carry(-.6,.963);board.rotation.y=-.19+.18*s;board.rotation.z=-.09;
+  head.rotation.x+=.135*beat*f;tick.scale.setScalar(.93+.11*beat);
+  break;
  case 'love':
   carry(-.48,.944);joy.value=f;love.scale.setScalar(f*(.85+.28*Math.pow(beat,4)));rig.rotation.z+=.22*s*f;break;
  case 'film':
@@ -427,6 +439,7 @@ function point(el){
 }
 
 const chapters=Array.from(document.querySelectorAll('.stop'));
+const designIndex=chapters.length;
 const targets=chapters.map(el=>el.querySelector('.guide'));
 const gallery=$('#design'),map=$('#map');
 
@@ -459,31 +472,29 @@ function plan(){
    if(Math.abs(offset)<closest){closest=Math.abs(offset);id=i;signed=offset}
   });
   const target=point(posts[id]);
-  key=posts[id].dataset.gesture||['film','salute','homecoming'][id-9];
+  key=posts[id].dataset.gesture||['film','salute','homecoming'][id-designIndex];
   q=clamp((.39-signed)*1.38);
   fade=1-eased((closest-.29)/.19);
   n=key;
   const right=w-(m?18:Math.max(34,.033*w));
   const departing=signed<0?id:id-1;
-  const between=departing>=0&&departing<8;
+  const between=departing>=0&&departing<designIndex-1;
   const exit=between&&signed<0;
   // Keep a narrow centre path on desktop. On phones clear the copy before moving down.
   const z=between?(m?(exit?eased((closest-.148)/.199):eased((closest-.20)/.28)):eased((closest-.18)/.315)):eased((closest-.26)/.235);
   if(between)fade=1-eased((closest-(m && exit ? .18 : .20))/(m && exit ? .15 : .23));
-  const leg=(id===9&&signed<0)||(id===10&&m&&signed<0);
+  const leg=(id===designIndex&&signed<0)||(id===designIndex+1&&m&&signed<0);
   let side=right;
-  if(id<9){
-    if(between){
-      const margin=w*.028;
-      side=m?(departing%2===0?margin:w-margin):w*.511;
-    }
+  if(between){
+    const margin=w*.028;
+    side=m?(departing%2===0?margin:w-margin):w*.511;
   }
   const bend=leg?eased((h*.11-target.y)/(h*.18)):z;
   const vertical=m&&exit?eased((closest-.18)/.302):bend;
   const resting=between?(m?Math.min(38,w*.09):Math.min(145,w*.098)):(m?45:Math.min(122,w*.088));
   spot={x:mix(target.x,side,bend),y:mix(target.y,h*.47,vertical),s:mix(target.s,resting,bend)};
   if(leg){fade=1-bend}
-  if(id===9&&follow&&!m&&follow.isConnected){
+  if(id===designIndex&&follow&&!m&&follow.isConnected){
     const r=follow.getBoundingClientRect();
     if(r.top>32&&r.top<h&&r.right>0&&r.left<w){spot={x:clamp(r.right-24,40,w-36),y:r.top+14,s:120};fade=1}
   }

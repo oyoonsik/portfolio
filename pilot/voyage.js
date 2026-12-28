@@ -22,7 +22,7 @@ editions.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&editions.open){editions.open=false;$('summary',editions).focus()}
 });
 const byKey=new Map(window.works.map(item=>[item.key,item]));
-const works=['genie-reel',stembell,'kwangdong','web0','yahoman-reel','ssog','web1','web3','web2']
+const works=['genie-reel',stembell,'kwangdong','web0','yahoman-reel','ssog','web1','web3','web2','design-studio']
  .map(item=>typeof item==='string'?byKey.get(item):item);
 const dialog=$('#view'),scrollPane=$('.dialog-scroll'),visual=$('#visual');
 const route=$('#route'),map=$('#map');
@@ -44,7 +44,8 @@ const scenes=[
  ['ssog','쏙타임','사용 후기를 먼저 읽을 수 있게 화면을 설계하고, PC와 모바일의 움직임을 jQuery로 구현했습니다.','255,162,115','amber','scan'],
  ['odd','STUDIO<br>O.D.D','작업을 먼저 보여주고, 궁금한 제작 서비스와 스튜디오 소개로 이어지도록 구성한 개인 프로젝트입니다.','185,205,255','ice','flag'],
  ['kits','Landing<br>Templates','제품과 캠페인이 바뀔 때마다 같은 신청 폼을 다시 만들지 않도록 공통 구조를 설계했습니다.','112,237,207','mars','build'],
- ['vows','Wedding<br>Invitation','제 결혼식을 위해 만든 모바일 청첩장입니다. 하객의 사진 업로드와 Google Sheets 연동을 직접 구현했습니다.','255,172,196','amber','love']
+ ['vows','Wedding<br>Invitation','제 결혼식을 위해 만든 모바일 청첩장입니다. 하객의 사진 업로드와 Google Sheets 연동을 직접 구현했습니다.','255,172,196','amber','love'],
+ ['design-studio','디자인 자동화','회사에서 반복하던 광고 수정 업무를 개선하려고 AI를 활용해 ‘디자인작업실’을 만들었습니다. 원본 PSD 검색과 문구·사진 교체를 자동화했습니다.','103,242,209','ice','review']
 ];
 const img=(path,cls='')=>'<img draggable="false" alt="" class="'+cls+'" src="'+BASE+path+'">';
 const shot=(key,w=1280,cls='')=>img('assets/preview/'+key+'-'+w+'.webp',cls);
@@ -165,6 +166,52 @@ function showGenie(desc,p){
  }
  options.forEach((button,i)=>button.onclick=()=>select(i));select(0);
 }
+// The public demo uses only sample artwork. No local job data or Photoshop connection.
+function mountWorkshop(root,initial){
+ const art=(side,alt)=>'<img src="pilot/workshop-'+side+'.webp" width="640" height="760" alt="'+alt+'" draggable="false">';
+ const before=art('before','수정 전, 감사 선물전 문구와 닫힌 상자');
+ const after=art('after','수정 후, 한가위 선물전 문구와 열린 상자');
+ root.innerHTML=`<div class="workshop-preview" role="group" aria-label="디자인작업실 검수 예시">
+   <div class="workshop-screens">
+    <div class="lab-board"><img src="assets/preview/design-studio-1280.webp" width="1610" height="860" alt="디자인작업실의 요청 목록, 광동 침향환 예시 배너 전후 비교, 수정 내역"></div>
+    <div class="lab-pair" hidden>
+     <figure>${before}<figcaption>수정 전 · v1</figcaption></figure>
+     <figure>${after}<figcaption>수정 후 · v2</figcaption></figure>
+    </div>
+    <div class="lab-swipe" hidden>
+     <span>수정 전<small>v1</small></span>
+     <div class="lab-split">${before}${after}
+      <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+      <input min="0" max="100" value="50" type="range" aria-label="수정 전후 비교 위치">
+     </div>
+     <span>수정 후<small>v2</small></span>
+    </div>
+   </div>
+   <div class="workshop-options" role="group" aria-label="검수 화면 선택">
+    <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M12 18v3M7 21h10"/></svg>작업 화면</button>
+    <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg>나란히</button>
+    <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m8 0h4a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-4M12 1v22"/></svg>겹쳐 보기</button>
+   </div>
+   <p class="lab-hint" role="status"></p>
+ </div>`;
+ const choices=$$('.workshop-options button',root),panels=$$('.workshop-screens > div',root);
+ const split=$('.lab-split',root),slider=$('input',split);
+ const hints=['예시 시안으로 전후 비교를 체험해 보세요.','문구와 제품 사진, 배경색을 바꿨습니다.','가운데 선을 좌우로 밀어 비교해 보세요.'];
+ function select(i){
+  choices.forEach((btn,n)=>{
+   btn.setAttribute('aria-pressed',String(i===n));
+   panels[n].hidden=i!==n;
+  });
+  $('.lab-hint',root).textContent=hints[i];
+ }
+ slider.oninput=()=>{
+  split.style.setProperty('--line',slider.value+'%');
+  slider.setAttribute('aria-valuetext','수정 전 '+slider.value+'%, 수정 후 '+(100-slider.value)+'%');
+ };
+ choices.forEach((btn,n)=>btn.onclick=()=>select(n));
+ select(initial);slider.oninput();
+}
+
 const contents=[
  ()=>'<div class="scene-film">'+img('projects/genie/genie-start.jpg','nebula')+'</div>',
  spinner,
@@ -174,12 +221,13 @@ const contents=[
  ()=>'<div class="devices">'+shot('ssog',1280,'panel')+phone('ssog')+'<i class="scan-light"></i></div>',
  ()=>'<div class="moon-window">'+shot('web1')+'</div>',
  ()=>'<div class="stack">'+['web0','web3'].map((key,i)=>shot(key,1280,'panel layer'+i)).join('')+phone('web3')+'</div>',
- ()=>'<div class="memories">'+phone('web2')+'<div class="rings"><i></i><i></i></div></div>'
+ ()=>'<div class="memories">'+phone('web2')+'<div class="rings"><i></i><i></i></div></div>',
+ ()=>''
 ];
 let index=0;
 const stops=[],nav=$('.navigator'),course=$('.course');
 const navClick=(i)=>{
- const target=i<0?$('#home'):i>=9?$('#design'):stops[i];
+ const target=i<0?$('#home'):i>=stops.length?$('#design'):stops[i];
  const to=target.getBoundingClientRect().top+scrollY;
  const quick=Math.abs(to-scrollY)>innerHeight*2.2;
  history.replaceState(null,'','#'+target.id);
@@ -203,6 +251,9 @@ works.forEach((item,i)=>{
  b.onclick=()=>open('work',i,works,b);
  if(i===0)mountForecast(stop);
  if(item===stembell)enableWheel($('.roulette',stop));
+ else if(item.key==='design-studio'){
+   mountWorkshop($('.subject',stop),0);
+ }
  else if(item.key!=='web0'){
    const subject=$('.subject',stop);
    subject.classList.add('selectable');subject.setAttribute('aria-hidden','true');
@@ -216,6 +267,7 @@ works.forEach((item,i)=>{
  link.onclick=()=>{map.close();navClick(i)};$('#map-list').append(link)
 });
 if(location.hash==='#studio')navClick(1);
+if(location.hash==='#design-studio')$('#design-studio').scrollIntoView({behavior:'instant'});
 $('#map-show').onclick=()=>{map.showModal();adjustFilms();$('#map-list').scrollTop=0};
 $('#map-close').onclick=()=>map.close();
 $('#map-ads').onclick=()=>map.close();
@@ -341,39 +393,105 @@ demo.onclick=()=>{
 const ordered=[0,15,1,8,21,23,2,17,4,16,22,24,6,18,11,20,25,26,3,7,10,19,13,9,5,14,12].map(i=>gallery[i]);
 const filters=$('#filters'),grid=$('#gallery');
 let ads=[];
+// Each ad can have a different width. Share the actual snap points between
+// the counter, the arrow controls and mouse dragging. Touch scroll stays native.
+let stopsX=[],drag=null,settling=0,ignoreClick=false;
+function measureStrip(){
+ cancelSlide();
+ const origin=grid.firstElementChild.offsetLeft;
+ const end=grid.scrollWidth-grid.clientWidth;
+ stopsX=Array.from(grid.children,el=>el.offsetLeft-origin).filter(x=>x<end-1);
+ stopsX.push(end);
+ updateStrip();
+}
+function nearestStop(x){
+ return stopsX.reduce((best,left,i)=>Math.abs(left-x)<Math.abs(stopsX[best]-x)?i:best,0)
+}
 function updateStrip(){
  const arrowHolder=innerWidth<=760?$('.strip-scale'):$('.film-controls');
  const arrows=$('.strip-arrows');
  if(arrowHolder!==arrows.parentElement)arrowHolder.append(arrows);
- const end=grid.scrollWidth-grid.clientWidth;
- const fraction=end>1?clamp(grid.scrollLeft/end):0;
- const one=grid.children[0];
- const distance=grid.children[1]?.offsetLeft-one?.offsetLeft||1;
- $('#filmno').textContent=two(Math.max(1,Math.min(ads.length,1+Math.round(grid.scrollLeft/distance))));
+ const left=grid.scrollLeft;
+ $('#filmno').textContent=two(nearestStop(left)+1);
  $('#filmend').textContent=two(ads.length);
- $('.strip-scale i').style.width=((fraction*(1-grid.clientWidth/grid.scrollWidth)+grid.clientWidth/grid.scrollWidth)*100)+'%';
- $('#ad-left').disabled=grid.scrollLeft<=1;$('#ad-right').disabled=grid.scrollLeft>=end-1
+ $('.strip-scale i').style.width=clamp((left+grid.clientWidth)/grid.scrollWidth)*100+'%';
+ $('#ad-left').disabled=left<=1;$('#ad-right').disabled=left>=stopsX[stopsX.length-1]-1
+}
+function cancelSlide(){
+ cancelAnimationFrame(settling);
+ settling=0;
+ if(drag&&grid.hasPointerCapture(drag.id))grid.releasePointerCapture(drag.id);
+ drag=null;
+ grid.classList.remove('dragging','free-scroll')
 }
 function slide(dir){
- const stride=grid.children[1].offsetLeft-grid.children[0].offsetLeft;
- grid.scrollBy({left:dir*stride*Math.max(1,Math.floor((grid.clientWidth-40)/stride)),behavior:motion()?'smooth':'instant'})
+ cancelSlide();
+ const page=grid.clientWidth-2*grid.firstElementChild.offsetLeft;
+ const i=nearestStop(grid.scrollLeft+dir*page);
+ grid.scrollTo({left:stopsX[i],behavior:motion()?'smooth':'instant'})
 }
+grid.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ ignoreClick=false;
+ if(settling)cancelSlide();
+ if(e.pointerType!=='mouse'||stopsX.length<2)return;
+ drag={id:e.pointerId,x:e.clientX,left:grid.scrollLeft,active:false};
+});
+window.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ if(!(e.buttons&1)){cancelSlide();return}
+ const distance=drag.x-e.clientX;
+ if(!drag.active){
+  if(Math.abs(distance)<6)return;
+  drag.active=ignoreClick=true;
+  grid.setPointerCapture(e.pointerId);
+  grid.classList.add('dragging','free-scroll');
+ }
+ grid.scrollLeft=drag.left+distance
+});
+function finishDrag(e){
+ if(!drag||(e.pointerId!=null&&drag.id!==e.pointerId))return;
+ const start=drag.left,moved=drag.active;
+ drag=null;
+ if(!moved)return;
+ grid.classList.remove('dragging');
+ const from=grid.scrollLeft,dist=from-start;
+ let index=nearestStop(from);
+ // A short deliberate pull should also advance a wide banner.
+ if(index===nearestStop(start)&&Math.abs(dist)>=36)index=clamp(index+Math.sign(dist),0,stopsX.length-1);
+ const to=stopsX[index],begin=performance.now();
+ function settle(now){
+  const progress=motion()?clamp((now-begin)/245):1;
+  grid.scrollLeft=to+(from-to)*(1-progress)**3;
+  if(progress<1)settling=requestAnimationFrame(settle);
+  else cancelSlide()
+ }
+ settle(begin)
+}
+window.addEventListener('pointerup',finishDrag);
+grid.addEventListener('lostpointercapture',finishDrag);
+window.addEventListener('pointercancel',finishDrag);
+window.addEventListener('blur',finishDrag);
+grid.addEventListener('wheel',()=>{if(settling)cancelSlide()},{passive:true});
+grid.addEventListener('click',e=>{
+ if(ignoreClick&&e.detail>0){e.preventDefault();e.stopPropagation()}
+},true);
 grid.addEventListener('scroll',updateStrip,{passive:true});
 $('#ad-left').onclick=()=>slide(-1);$('#ad-right').onclick=()=>slide(1);
-addEventListener('resize',updateStrip);
+addEventListener('resize',measureStrip);
 function fill(){
  for(let i=0;i<ads.length;i++){
     const work=ads[i],el=document.createElement('button');el.type='button';el.className='ad';
    if(work.kind==='배너')el.classList.add('banner');
    el.setAttribute('aria-haspopup','dialog');el.setAttribute('aria-label',work.title+' '+work.kind+' 원본 보기');
    const frame=document.createElement('span');frame.className='print';
-   const art=makeImg(BASE+work.thumb,'');frame.append(art);
+   const art=makeImg(BASE+work.thumb,'');art.draggable=false;frame.append(art);
    el.innerHTML='<span class="caption"><strong>'+work.title+'</strong>'+arrow+'</span>';
    el.prepend(frame);el.addEventListener('click',()=>open('design',i,ads,el));
    grid.append(el)
  }
 
- grid.scrollTo({left:0,behavior:'instant'});updateStrip()
+ grid.scrollTo({left:0,behavior:'instant'});measureStrip()
 }
 ['전체','상세페이지','메인 비주얼','배너'].forEach((cat,i)=>{
  const items=i===0?ordered:gallery.filter(a=>a.kind===cat);
@@ -416,6 +534,13 @@ function show(){
   showGenie(desc,p);
  }else if(mode==='work'&&p===stembell){
   showEvent(desc);
+ }else if(mode==='work'&&p.key==='design-studio'){
+  mountWorkshop(visual,2);
+  desc.innerHTML=`<p class="d-role"><b>담당</b> ${p.role}</p>
+    <p>${p.desc}</p><p>${p.note}</p>
+    <p class="workshop-tech">JavaScript · Node.js · Photoshop JSX</p>
+    <p class="note">개인 PC용 도구입니다. 여기서는 예시 배너로 비교 기능만 체험할 수 있습니다.</p>
+    <a class="see" href="assets/preview/design-studio-1280.webp" target="_blank" rel="noopener">작업 화면 크게 보기 ${arrow}</a>`;
  }else if(mode==='work'){
   const isDB=p.key==='web0';
   desc.innerHTML='<p class="d-role"><b>담당</b> '+p.role+'</p><p>'+p.desc+'</p>'+
@@ -445,7 +570,7 @@ $('#next').onclick=()=>advance(1);$('#prev').onclick=()=>advance(-1);$('#close')
 dialog.addEventListener('close',()=>{if(dialog.open)return;visual.replaceChildren();trigger?.focus({preventScroll:true});adjustFilms()});
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 dialog.addEventListener('keydown',e=>{
- if(e.target.tagName==='VIDEO')return;
+ if(e.target.matches('video,input[type=range]'))return;
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}
 });
 let notify;

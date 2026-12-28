@@ -74,6 +74,15 @@ window.works=[
       url: "https://oyoonsik.github.io/landing-templates/"
     },
     {
+      key: "design-studio",
+      title: "디자인 자동화",
+      kind: "Design Automation",
+      type: "AI 활용 · 포토샵 연동",
+      role: "업무 분석 · UI 설계 및 디자인 · 자동화 개발",
+      desc: "광고 문구 한 줄을 바꾸는 데도 기획안과 원본 PSD, 이전 시안을 번갈아 열어야 했습니다. 회사에서 반복하던 이 과정을 줄이려고 AI를 활용해 ‘디자인작업실’을 직접 설계하고 개발했습니다.",
+      note: "기획안을 올리면 원본 PSD 후보를 찾고, 일치하는 문구와 사진을 사본에서 자동으로 교체합니다. 이제 수정 전후를 한 화면에서 검수하고, 추가 요청이 오면 확정한 버전에서 바로 작업을 이어갑니다."
+    },
+    {
       key: "web2",
       title: "Wedding Invitation",
       kind: "Wedding Invitation",

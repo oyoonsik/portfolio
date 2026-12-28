@@ -173,7 +173,7 @@ html:not(.motion-off) .won .prize{animation:bonus .41s ease-out}
 #design{position:relative;padding:clamp(92px,12svh,170px) 0 10svh;background:none;isolation:isolate;overflow:clip}
 #design:before{content:'';position:absolute;inset:40% 0 0 -28vw;background:url('worlds/ice.webp') no-repeat center top/110vw auto;opacity:.45;z-index:-1;mask-image:linear-gradient(#000 26%,transparent 100%)}
 .album{position:relative;margin:0 var(--edge)}
-#design [data-dock="design"]{width:min(24vw,38svh);top:-3vw;right:2vw}
+#design [data-dock="design"]{width:min(21vw,34svh);top:-2.5vw;right:max(104px,8vw)}
 #design .heading{display:block;padding:0}
 #design .heading h2{font-size:6.8vw}
 #design .heading p{margin-top:.5em;padding:0;color:#c2d4ea}
@@ -187,6 +187,10 @@ html:not(.motion-off) .won .prize{animation:bonus .41s ease-out}
 #filters button[aria-pressed=true]{box-shadow:inset 0 -2px #88c7ff}
 #gallery{display:flex;gap:1.6vw;scroll-snap-type:x mandatory;overflow-x:auto;scroll-padding:var(--edge);scrollbar-width:none;padding:.7em var(--edge) 2em;align-items:center}
 #gallery::-webkit-scrollbar{display:none}
+#gallery,#gallery .ad{cursor:grab;-webkit-user-select:none;user-select:none}
+#gallery.free-scroll{scroll-snap-type:none;scroll-behavior:auto}
+#gallery.dragging,#gallery.dragging .ad{cursor:grabbing}
+#gallery.dragging+.strip-scale i{transition:none}
 .ad{width:min(24vw,41svh);flex-shrink:0;scroll-snap-align:start}
 .ad.banner{width:min(46vw,77svh)}
 #gallery .print{aspect-ratio:1/1.17;border-radius:1vw;box-shadow:0 10px 30px #0005}
