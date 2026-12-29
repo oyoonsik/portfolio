@@ -22,8 +22,19 @@ editions.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&editions.open){editions.open=false;$('summary',editions).focus()}
 });
 const byKey=new Map(window.works.map(item=>[item.key,item]));
-const works=['genie-reel',stembell,'kwangdong','web0','yahoman-reel','ssog','web1','web3','web2','design-studio']
- .map(item=>typeof item==='string'?byKey.get(item):item);
+// One route drives each chapter, its viewer, and the work map.
+const scenes=[
+ [byKey.get('genie-reel'),'lamp','지니앤솔루션','광고대행사 홈페이지에 성과 예측 도구를 구현했습니다. 전환율을 바꿔 예상 매출을 비교해 보세요.','113,185,255','ice','wand'],
+ [byKey.get('design-studio'),'design-studio','디자인 자동화','회사에서 반복하던 디자인 업무를 개선하려고 AI를 활용해 ‘디자인작업실’을 만들었습니다. 상세페이지 시안 생성부터 PSD 제작, 문구·사진 교체까지 자동화했습니다.','103,242,209','ice','review'],
+ [byKey.get('kwangdong'),'gold','광동 침향환<br>프리미엄','나무 상자부터 금빛 용기까지, 포장을 여는 여섯 장면을 스크롤과 드래그로 구현했습니다.','255,200,117','amber','unbox'],
+ [byKey.get('web0'),'adflow','AdFlow<br>Landing','상담 폼을 AdFlow DB에 연결했습니다. 관리자는 신청이 들어온 페이지와 접수 날짜로 상담 내역을 찾을 수 있습니다.','107,232,255','ice','send'],
+ [stembell,'stembell','스템벨<br>룰렛 이벤트','스템벨 상세페이지의 룰렛을 다시 구현했습니다. 직접 돌려서 어떤 혜택이 나오는지 확인해 보세요.','255,157,88','mars','prize'],
+ [byKey.get('yahoman-reel'),'pack','야호맨 골드','스크롤하면 상자가 열리고 낱개 포장이 올라옵니다. 제품을 드래그해 옆면도 볼 수 있습니다.','191,149,255','mars','launch'],
+ [byKey.get('web1'),'odd','STUDIO<br>O.D.D','작업을 먼저 보여주고, 궁금한 제작 서비스와 스튜디오 소개로 이어지도록 구성한 개인 프로젝트입니다.','185,205,255','ice','flag'],
+ [byKey.get('web3'),'kits','Landing<br>Templates','제품과 캠페인이 바뀔 때마다 같은 신청 폼을 다시 만들지 않도록 공통 구조를 설계했습니다.','112,237,207','mars','build'],
+ [byKey.get('web2'),'vows','Wedding<br>Invitation','제 결혼식을 위해 만든 모바일 청첩장입니다. 하객의 사진 업로드와 Google Sheets 연동을 직접 구현했습니다.','255,172,196','amber','love']
+];
+const works=scenes.map(([project])=>project);
 const dialog=$('#view'),scrollPane=$('.dialog-scroll'),visual=$('#visual');
 const route=$('#route'),map=$('#map');
 
@@ -34,19 +45,6 @@ function makeImg(src,alt,lazy=true){
  return pic
 }
 
-// Each stop has its own lighting, composition, media and pilot choreography.
-const scenes=[
- ['lamp','지니앤솔루션','광고대행사 홈페이지에 성과 예측 도구를 구현했습니다. 전환율을 바꿔 예상 매출을 비교해 보세요.','113,185,255','ice','wand'],
- ['stembell','스템벨<br>룰렛 이벤트','스템벨 상세페이지의 룰렛을 다시 구현했습니다. 직접 돌려서 어떤 혜택이 나오는지 확인해 보세요.','255,157,88','mars','prize'],
- ['gold','광동 침향환<br>프리미엄','나무 상자부터 금빛 용기까지, 포장을 여는 여섯 장면을 스크롤과 드래그로 구현했습니다.','255,200,117','amber','unbox'],
- ['adflow','AdFlow<br>Landing','상담 폼을 AdFlow DB에 연결했습니다. 관리자는 신청이 들어온 페이지와 접수 날짜로 상담 내역을 찾을 수 있습니다.','107,232,255','ice','send'],
- ['pack','야호맨 골드','스크롤하면 상자가 열리고 낱개 포장이 올라옵니다. 제품을 드래그해 옆면도 볼 수 있습니다.','191,149,255','mars','launch'],
- ['ssog','쏙타임','사용 후기를 먼저 읽을 수 있게 화면을 설계하고, PC와 모바일의 움직임을 jQuery로 구현했습니다.','255,162,115','amber','scan'],
- ['odd','STUDIO<br>O.D.D','작업을 먼저 보여주고, 궁금한 제작 서비스와 스튜디오 소개로 이어지도록 구성한 개인 프로젝트입니다.','185,205,255','ice','flag'],
- ['kits','Landing<br>Templates','제품과 캠페인이 바뀔 때마다 같은 신청 폼을 다시 만들지 않도록 공통 구조를 설계했습니다.','112,237,207','mars','build'],
- ['vows','Wedding<br>Invitation','제 결혼식을 위해 만든 모바일 청첩장입니다. 하객의 사진 업로드와 Google Sheets 연동을 직접 구현했습니다.','255,172,196','amber','love'],
- ['design-studio','디자인 자동화','회사에서 반복하던 디자인 업무를 개선하려고 AI를 활용해 ‘디자인작업실’을 만들었습니다. 상세페이지 시안 생성부터 PSD 제작, 문구·사진 교체까지 자동화했습니다.','103,242,209','ice','review']
-];
 const img=(path,cls='')=>'<img draggable="false" alt="" class="'+cls+'" src="'+BASE+path+'">';
 const shot=(key,w=1280,cls='')=>img('assets/preview/'+key+'-'+w+'.webp',cls);
 const phone=(key,cls='')=>'<div class="handset '+cls+'">'+shot(key,390)+'</div>';
@@ -219,18 +217,17 @@ function mountWorkshop(root,initial){
  select(initial);slider.oninput();
 }
 
-const contents=[
- ()=>'<div class="scene-film">'+img('projects/genie/genie-start.jpg','nebula')+'</div>',
- spinner,
- ()=>'<div class="relic">'+[0,1,2,3].map((k)=>img('projects/kwangdong/assets/frame'+k+'.webp','gold-frame g'+k)).join('')+'</div>',
- ()=>$('#sim').innerHTML,
- ()=>'<div class="launch-pad">'+videoArt(works[4].src,'assets/preview/yahoman-reel-1280.webp','violet')+'</div>',
- ()=>'<div class="devices">'+shot('ssog',1280,'panel')+phone('ssog')+'<i class="scan-light"></i></div>',
- ()=>'<div class="moon-window">'+shot('web1')+'</div>',
- ()=>'<div class="stack">'+['web0','web3'].map((key,i)=>shot(key,1280,'panel layer'+i)).join('')+phone('web3')+'</div>',
- ()=>'<div class="memories">'+phone('web2')+'<div class="rings"><i></i><i></i></div></div>',
- ()=>''
-];
+const contents={
+ 'lamp':()=>'<div class="scene-film">'+img('projects/genie/genie-start.jpg','nebula')+'</div>',
+ 'design-studio':()=>'',
+ 'gold':()=>'<div class="relic">'+[0,1,2,3].map((k)=>img('projects/kwangdong/assets/frame'+k+'.webp','gold-frame g'+k)).join('')+'</div>',
+ 'adflow':()=>$('#sim').innerHTML,
+ 'stembell':spinner,
+ 'pack':item=>'<div class="launch-pad">'+videoArt(item.src,'assets/preview/yahoman-reel-1280.webp','violet')+'</div>',
+ 'odd':()=>'<div class="moon-window">'+shot('web1')+'</div>',
+ 'kits':()=>'<div class="stack">'+['web0','web3'].map((key,i)=>shot(key,1280,'panel layer'+i)).join('')+phone('web3')+'</div>',
+ 'vows':()=>'<div class="memories">'+phone('web2')+'<div class="rings"><i></i><i></i></div></div>'
+};
 let index=0;
 const stops=[],nav=$('.navigator'),course=$('.course');
 const navClick=(i)=>{
@@ -242,9 +239,9 @@ const navClick=(i)=>{
  target.focus({preventScroll:true});
 };
 works.forEach((item,i)=>{
- const [key,title,desc,tint,planet,gesture]=scenes[i];
+ const [,key,title,desc,tint,planet,gesture]=scenes[i];
  const stop=document.createElement('article');
- stop.className='stop '+key+(i%2?' flipped':'');stop.id=i===0?'genie-reel':key;stop.tabIndex=-1;
+ stop.className='stop '+key+(i%2?' flipped':'');stop.id=key==='lamp'?'genie-reel':key;stop.tabIndex=-1;
  stop.style.setProperty('--tone',tint);
  stop.setAttribute('aria-labelledby','name-'+i);
  stop.innerHTML='<div class="stage"><div class="sky" aria-hidden="true"><div class="halo"></div><div class="planet '+planet+'" aria-hidden="true"></div>'+
@@ -252,11 +249,11 @@ works.forEach((item,i)=>{
  '<div class="copy"><div class="chapter"><i></i>'+two(i+1)+'<span></span>'+item.kind+'</div>'+
  '<h2 id="name-'+i+'">'+title.replace('<br>','<br> ')+'</h2><p>'+desc+'</p>'+
  '<button type="button" aria-haspopup="dialog" aria-label="'+item.title+' 자세히 보기" class="project">프로젝트 보기 '+arrow+'</button></div>'+
- '<div class="subject">'+contents[i]()+'</div><div class="guide" aria-hidden="true" data-gesture="'+gesture+'"></div></div>';
+ '<div class="subject">'+contents[key](item)+'</div><div class="guide" aria-hidden="true" data-gesture="'+gesture+'"></div></div>';
  route.append(stop);stops.push(stop);
  const b=$('.project',stop);
  b.onclick=()=>open('work',i,works,b);
- if(i===0)mountForecast(stop);
+ if(key==='lamp')mountForecast(stop);
  if(item===stembell)enableWheel($('.roulette',stop));
  else if(item.key==='design-studio'){
    mountWorkshop($('.subject',stop),0);
@@ -270,10 +267,10 @@ works.forEach((item,i)=>{
  dot.setAttribute('aria-label',item.title+' 위치로 이동');dot.title=item.title;
  dot.onclick=()=>navClick(i);course.append(dot);
  const link=document.createElement('button');
- link.innerHTML='<small>'+two(i+1)+'</small>'+(i===0?'<img src="pilot/genie-site.webp" alt="">':item===stembell?'<i class="wheel-thumb" aria-hidden="true"></i>':shot(item.cover||item.key))+'<b>'+item.title+'</b><span>'+item.type+'</span>'+arrow;
+ link.innerHTML='<small>'+two(i+1)+'</small>'+(key==='lamp'?'<img src="pilot/genie-site.webp" alt="">':item===stembell?'<i class="wheel-thumb" aria-hidden="true"></i>':shot(item.cover||item.key))+'<b>'+item.title+'</b><span>'+item.type+'</span>'+arrow;
  link.onclick=()=>{map.close();navClick(i)};$('#map-list').append(link)
 });
-if(location.hash==='#studio')navClick(1);
+if(location.hash==='#studio')navClick(works.indexOf(stembell));
 if(location.hash==='#design-studio')$('#design-studio').scrollIntoView({behavior:'instant'});
 $('#map-show').onclick=()=>{map.showModal();adjustFilms();$('#map-list').scrollTop=0};
 $('#map-close').onclick=()=>map.close();
@@ -338,12 +335,12 @@ function move(){
    const shift=on?clamp(delta,-1,1):0;
    stage.style.setProperty('--d',shift.toFixed(4));
    stage.style.setProperty('--spread',Math.abs(shift).toFixed(4));
-   if(i===0){
+   if(el.classList.contains('lamp')){
     const visible=r.top<h*(el.classList.contains('lit') ? .53 : .33)&&r.bottom>h*.37;
     if(visible&&!el.classList.contains('lit')&&on)window.dispatchEvent(new Event('genie-cast'));
     el.classList.toggle('lit',visible);
    }
-   if(i===2){
+   if(el.classList.contains('gold')){
     const part=on?clamp((.39-shift)*3.88,0,3):1;
     $$('.gold-frame',stage).forEach((img,j)=>{
      const d=clamp(part-j,-1,1);
@@ -398,6 +395,8 @@ demo.onclick=()=>{
 };
 // The first selection spans campaigns, formats and art directions.
 const ordered=[0,15,1,8,21,23,2,17,4,16,22,24,6,18,11,20,25,26,3,7,10,19,13,9,5,14,12].map(i=>gallery[i]);
+// Keep the archived landing in this edition only, alongside the shared artwork.
+const ssog={...byKey.get('ssog'),kind:'상세페이지',thumb:thumb('ssog-390')};
 const filters=$('#filters'),grid=$('#gallery');
 let ads=[];
 // Each ad can have a different width. Share the actual snap points between
@@ -489,6 +488,7 @@ addEventListener('resize',measureStrip);
 function fill(){
  for(let i=0;i<ads.length;i++){
     const work=ads[i],el=document.createElement('button');el.type='button';el.className='ad';
+   if(work===ssog)el.id='ssog';
    if(work.kind==='배너')el.classList.add('banner');
    el.setAttribute('aria-haspopup','dialog');el.setAttribute('aria-label',work.title+' '+work.kind+' 원본 보기');
    const frame=document.createElement('span');frame.className='print';
@@ -502,6 +502,7 @@ function fill(){
 }
 ['전체','상세페이지','메인 비주얼','배너'].forEach((cat,i)=>{
  const items=i===0?ordered:gallery.filter(a=>a.kind===cat);
+ if(!i||cat===ssog.kind)items.splice(1,0,ssog);
  const btn=document.createElement('button');btn.type='button';
  btn.innerHTML=cat+'<sup>'+items.length+'</sup>';
  btn.setAttribute('aria-pressed','false');
@@ -512,6 +513,17 @@ function fill(){
  };
  filters.append(btn);if(!i)btn.click()
 });
+// The old work link and the archived screenshots both return to this card.
+function locateSsog(){
+ if(location.hash!=='#ssog')return;
+ if(!$('#ssog'))filters.firstElementChild.click();
+ const card=$('#ssog');
+ grid.scrollTo({left:card.offsetLeft-grid.firstElementChild.offsetLeft,behavior:'instant'});
+ $('#design').scrollIntoView({behavior:'instant'});
+ card.focus({preventScroll:true});
+}
+addEventListener('hashchange',locateSsog);
+if(location.hash==='#ssog')addEventListener('load',()=>requestAnimationFrame(locateSsog),{once:true});
 function video(src,poster,name){
  const v=document.createElement('video');v.controls=true;v.muted=true;v.playsInline=true;v.loop=true;
  v.setAttribute('aria-label',name);v.poster=poster;v.autoplay=motion()||mode==='film';v.preload='metadata';v.src=src;
@@ -531,13 +543,13 @@ function showArt(p){
 function show(){
  const p=collection[current];
  const desc=$('.description');
- desc.replaceChildren();visual.replaceChildren();dialog.dataset.type=mode;
+ desc.replaceChildren();visual.replaceChildren();dialog.dataset.type=p===ssog?'work':mode;
  $('#number').textContent=mode==='film'?'OYS   /   Showreel':(mode==='work'?'Web project':'Ad design')+'     '+two(current+1)+' / '+two(collection.length);
  $('#prev').hidden=$('#next').hidden=mode==='film';
  $('#viewtitle').textContent=mode==='film'?'Showreel':p.title;
  if(mode==='film'){
   visual.append(video('pilot/reel.mp4',BASE+'projects/genie/genie-start.jpg','오윤식 포트폴리오 쇼릴'));
- }else if(mode==='work'&&p===works[0]){
+ }else if(mode==='work'&&p.key==='genie-reel'){
   showGenie(desc,p);
  }else if(mode==='work'&&p===stembell){
   showEvent(desc);
@@ -550,7 +562,7 @@ function show(){
     <p class="workshop-tech">JavaScript · Node.js · Photoshop JSX</p>
     <p class="note">개인 PC용 도구로 제작한 예시 시안입니다.</p>
     <a class="see" href="assets/preview/design-studio-1280.webp" target="_blank" rel="noopener">작업 화면 크게 보기 ${arrow}</a>`;
- }else if(mode==='work'){
+ }else if(mode==='work'||p===ssog){
   const isDB=p.key==='web0';
   desc.innerHTML='<p class="d-role"><b>담당</b> '+p.role+'</p><p>'+p.desc+'</p>'+
    (isDB?'<ol class="flow"><li>신청 폼</li><li>DB 저장</li><li>관리자 조회</li></ol>':'')+

@@ -496,7 +496,10 @@ function plan(){
   if(leg){fade=1-bend}
   if(id===designIndex&&follow&&!m&&follow.isConnected){
     const r=follow.getBoundingClientRect();
-    if(r.top>32&&r.top<h&&r.right>0&&r.left<w){spot={x:clamp(r.right-24,40,w-36),y:r.top+14,s:120};fade=1}
+    if(r.top>32&&r.top<h&&r.right>0&&r.left<w){
+      spot={x:clamp(r.right-24,40,w-36),y:r.top+14,s:120};fade=1;
+      if(follow.id==='ssog')key='scan';
+    }
   }
  }
  const diff=performance.now()/1000-drop;
