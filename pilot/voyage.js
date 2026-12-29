@@ -25,7 +25,7 @@ const byKey=new Map(window.works.map(item=>[item.key,item]));
 // One route drives each chapter, its viewer, and the work map.
 const scenes=[
  [byKey.get('genie-reel'),'lamp','지니앤솔루션','광고대행사 홈페이지에 성과 예측 도구를 구현했습니다. 전환율을 바꿔 예상 매출을 비교해 보세요.','113,185,255','ice','wand'],
- [byKey.get('design-studio'),'design-studio','디자인 자동화','회사에서 반복하던 디자인 업무를 개선하려고 AI를 활용해 ‘디자인작업실’을 만들었습니다. 상세페이지 시안 생성부터 PSD 제작, 문구·사진 교체까지 자동화했습니다.','103,242,209','ice','review'],
+ [byKey.get('design-studio'),'design-studio','디자인 자동화','같은 광고를 규격마다 다시 만드는 일을 줄이려고 AI를 활용해 ‘디자인작업실’을 만들었습니다. 상세페이지와 배너 제작부터 GIF 출력, 수정 검수까지 한곳에서 처리합니다.','103,242,209','ice','review'],
  [byKey.get('kwangdong'),'gold','광동 침향환<br>프리미엄','나무 상자부터 금빛 용기까지, 포장을 여는 여섯 장면을 스크롤과 드래그로 구현했습니다.','255,200,117','amber','unbox'],
  [byKey.get('web0'),'adflow','AdFlow<br>Landing','상담 폼을 AdFlow DB에 연결했습니다. 관리자는 신청이 들어온 페이지와 접수 날짜로 상담 내역을 찾을 수 있습니다.','107,232,255','ice','send'],
  [stembell,'stembell','스템벨<br>룰렛 이벤트','스템벨 상세페이지의 룰렛을 다시 구현했습니다. 직접 돌려서 어떤 혜택이 나오는지 확인해 보세요.','255,157,88','mars','prize'],
@@ -164,17 +164,38 @@ function showGenie(desc,p){
  }
  options.forEach((button,i)=>button.onclick=()=>select(i));select(0);
 }
-// The public demo uses only sample artwork. No local job data or Photoshop connection.
-function mountWorkshop(root,initial){
- const art=(side,alt)=>'<img src="pilot/workshop-'+side+'.webp" width="640" height="760" alt="'+alt+'" draggable="false">';
+// Only rendered samples are public. The working files and Photoshop stay on the local PC.
+function mountWorkshop(root){
+ const asset=(name,ext='webp')=>'pilot/workshop-'+name+'.'+ext;
+ const wide=asset('wide');
+ const groups=[
+  {label:'배너 제작',icon:'M2 4h20v16H2zM6 15l4-4 3 3 3-3 3 3M7 8h1',views:[
+   ['작업 화면',thumb('design-studio-1280')+'?v=2','배너 제작 화면. 같은 제품과 문구를 세 가지 광고 규격에 배치한 모습'],
+   ['가로형',wide,'가로형 배너 1200 × 628, 왼쪽에 한가위 선물 문구와 오른쪽에 제품 배치'],
+   ['정사각형',asset('square'),'정사각형 배너 1200 × 1200, 문구 아래에 제품 배치'],
+   ['세로형',asset('tall'),'세로형 배너 960 × 1200, 제품을 아래쪽에 크게 배치']
+  ]},
+  {label:'상세페이지',icon:'M2 4h20v16H2zM9 4v16M15 4v16',views:[['메인 시안 3종']]},
+  {label:'GIF 제작',icon:'M5 3l15 9-15 9z',views:[
+   ['정지 화면',wide,'효과를 넣기 전 광동 침향환 선물 배너'],
+   ['제품 빛 반사',asset('shine','gif'),'제품 위로 빛이 지나가는 GIF'],
+   ['버튼 누르기',asset('press','gif'),'선물 구성 보기 버튼이 눌리는 GIF']
+  ]},
+  {label:'수정 검수',icon:'M2 4h20v16H2zM12 2v20',views:[
+   ['작업 화면',asset('review'),'수정게시판에서 원본과 수정본, 변경 내역을 검수하는 화면'],
+   ['나란히'],['겹쳐 보기']
+  ]}
+ ];
+ const art=(side,alt)=>'<img loading="lazy" src="'+asset(side)+'" width="640" height="760" alt="'+alt+'" draggable="false">';
  const before=art('before','수정 전, 감사 선물전 문구와 닫힌 상자');
  const after=art('after','수정 후, 한가위 선물전 문구와 열린 상자');
+ const mainButtons=groups.map(g=>`<button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${g.icon}"/></svg>${g.label}</button>`).join('');
  root.innerHTML=`<div class="workshop-preview" role="group" aria-label="디자인작업실 제작 및 검수 예시">
    <div class="workshop-screens">
-    <div class="lab-board"><img src="assets/preview/design-studio-1280.webp" width="1610" height="860" alt="디자인작업실의 요청 목록, 광동 침향환 예시 배너 전후 비교, 수정 내역"></div>
+    <a class="lab-output" target="_blank" rel="noopener" title="원본 크기로 열기"><img alt=""><span aria-hidden="true">${arrow}</span></a>
     <div class="lab-drafts" hidden>
      ${['카피 강조','제품 중심','비대칭'].map((name,i)=>{
-       const id='ABC'[i],src='pilot/workshop-'+id+'.webp';
+       const id='ABC'[i],src=asset(id);
        return '<a href="'+src+'" target="_blank" rel="noopener" aria-label="'+id+'안 '+name+' 원본 열기"><img loading="lazy" src="'+src+'" alt=""><span>'+id+' · '+name+'</span></a>';
      }).join('')}
     </div>
@@ -191,30 +212,53 @@ function mountWorkshop(root,initial){
      <span>수정 후<small>v2</small></span>
     </div>
    </div>
-   <div class="workshop-options" role="group" aria-label="제작 및 검수 화면 선택">
-    <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M12 18v3M7 21h10"/></svg>작업 화면</button>
-    <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM9 4v16M15 4v16"/></svg>메인 3안</button>
-    <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg>나란히</button>
-    <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m8 0h4a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-4M12 1v22"/></svg>겹쳐 보기</button>
-   </div>
-   <p class="lab-hint" role="status"></p>
+   <div class="workshop-options" role="group" aria-label="작업 선택">${mainButtons}</div>
+   <div class="lab-views" role="group"></div>
+   <span class="sr" role="status"></span>
+   <p class="lab-hint" hidden>시안을 선택하면 원본 크기로 열립니다.</p>
  </div>`;
- const choices=$$('.workshop-options button',root),panels=$$('.workshop-screens > div',root);
+ const choices=$$('.workshop-options button',root),views=$('.lab-views',root);
+ const output=$('.lab-output',root),image=$('img',output),drafts=$('.lab-drafts',root);
+ const pair=$('.lab-pair',root),swipe=$('.lab-swipe',root);
  const split=$('.lab-split',root),slider=$('input',split);
- const hints=['메인 시안과 수정 전후를 확인해 보세요.','시안을 선택하면 원본 크기로 열립니다.','문구와 제품 사진, 배경색을 바꿨습니다.','가운데 선을 좌우로 밀어 비교해 보세요.'];
  function select(i){
-  choices.forEach((btn,n)=>{
-   btn.setAttribute('aria-pressed',String(i===n));
-   panels[n].hidden=i!==n;
+  const group=groups[i];
+  choices.forEach((btn,n)=>btn.setAttribute('aria-pressed',String(i===n)));
+  views.setAttribute('aria-label',group.label+' 예시 선택');
+  views.hidden=group.views.length===1;
+  $('.lab-hint',root).hidden=!views.hidden;
+  function display(index){
+   const [label,src,alt]=group.views[index];
+   buttons.forEach((btn,n)=>btn.setAttribute('aria-pressed',String(index===n)));
+   output.hidden=!src;
+   drafts.hidden=i!==1;
+   pair.hidden=i!==3||index!==1;
+   swipe.hidden=i!==3||index!==2;
+   if(src){
+    image.src=output.href=src;
+    image.alt=alt;
+    output.setAttribute('aria-label',alt+' 원본 열기');
+   }else image.removeAttribute('src');
+   const hint=!swipe.hidden?'가운데 선을 좌우로 움직여 수정 전후를 비교하세요.':!drafts.hidden?'시안을 선택하면 원본이 열립니다.':'';
+   $('[role=status]',root).textContent=group.label+' '+label+'. '+(alt||hint);
+  }
+  const buttons=group.views.map(([label,,alt],n)=>{
+   const button=document.createElement('button');
+   button.type='button';button.textContent=label;
+   if(i===2&&n===0)button.className='lab-still';
+   if(alt)button.title=alt;
+   button.onclick=()=>display(n);
+   return button;
   });
-  $('.lab-hint',root).textContent=hints[i];
+  views.replaceChildren(...buttons);
+  display(i===2&&motion()?1:0);
  }
  slider.oninput=()=>{
   split.style.setProperty('--line',slider.value+'%');
   slider.setAttribute('aria-valuetext','수정 전 '+slider.value+'%, 수정 후 '+(100-slider.value)+'%');
  };
  choices.forEach((btn,n)=>btn.onclick=()=>select(n));
- select(initial);slider.oninput();
+ select(0);slider.oninput();
 }
 
 const contents={
@@ -256,7 +300,7 @@ works.forEach((item,i)=>{
  if(key==='lamp')mountForecast(stop);
  if(item===stembell)enableWheel($('.roulette',stop));
  else if(item.key==='design-studio'){
-   mountWorkshop($('.subject',stop),0);
+   mountWorkshop($('.subject',stop));
  }
  else if(item.key!=='web0'){
    const subject=$('.subject',stop);
@@ -296,6 +340,7 @@ function setMotion(active){
  document.documentElement.classList.toggle('motion-off',!active);
  $('span',control).textContent=active?'Motion on':'Motion off';
  control.setAttribute('aria-pressed',String(active));control.setAttribute('aria-label',active?'모션 끄기':'모션 켜기');
+ if(!active)$$('.lab-still[aria-pressed=false]').forEach(button=>button.click());
  window.dispatchEvent(new Event('studio-motion'));adjustFilms()
 }
 setMotion(!reduced.matches);reduced.addEventListener('change',()=>setMotion(!reduced.matches));
@@ -554,14 +599,15 @@ function show(){
  }else if(mode==='work'&&p===stembell){
   showEvent(desc);
  }else if(mode==='work'&&p.key==='design-studio'){
-  mountWorkshop(visual,1);
+  mountWorkshop(visual);
   desc.innerHTML=`<p class="d-role"><b>담당</b> ${p.role}</p>
     <p>${p.desc}</p>
-    <p><b>상세페이지 제작</b> ${p.production}</p>
-    <p><b>수정 및 검수</b> ${p.note}</p>
-    <p class="workshop-tech">JavaScript · Node.js · Photoshop JSX</p>
-    <p class="note">개인 PC용 도구로 제작한 예시 시안입니다.</p>
-    <a class="see" href="assets/preview/design-studio-1280.webp" target="_blank" rel="noopener">작업 화면 크게 보기 ${arrow}</a>`;
+    <p><b>배너 제작</b> ${p.banners}</p>
+    <p><b>상세페이지</b> ${p.production}</p>
+    <p><b>GIF 제작</b> ${p.animation}</p>
+    <p><b>수정 검수</b> ${p.note}</p>
+    <p class="workshop-tech">JavaScript · Node.js · Photoshop JSX · FFmpeg</p>
+    <p class="note">개인 PC에서 사용하는 도구입니다. 공개용 예시로 제작 과정을 재현했습니다.</p>`;
  }else if(mode==='work'||p===ssog){
   const isDB=p.key==='web0';
   desc.innerHTML='<p class="d-role"><b>담당</b> '+p.role+'</p><p>'+p.desc+'</p>'+
