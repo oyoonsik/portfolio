@@ -377,7 +377,7 @@ works.forEach((item,i)=>{
  link.onclick=()=>{map.close();navClick(i)};$('#map-list').append(link)
 });
 if(location.hash==='#studio')navClick(works.indexOf(stembell));
-if(location.hash==='#design-board'||location.hash==='#design-studio'){
+if(['#design-board','#design-studio','#gold','#pack'].includes(location.hash)){
  $(location.hash).scrollIntoView({behavior:'instant'});
 }
 $('#map-show').onclick=()=>{map.showModal();adjustFilms();$('#map-list').scrollTop=0};
@@ -450,7 +450,9 @@ function move(){
     el.classList.toggle('lit',visible);
    }
    if(el.classList.contains('gold')){
-    const part=on?clamp((.39-shift)*3.88,0,3):1;
+    // Include a short lead-in and tail so the first and last frames are fully visible while pinned.
+    const travel=Math.max(1,r.height-bounds.height);
+    const part=on?3*clamp((.1-r.top/travel)/1.2):1;
     $$('.gold-frame',stage).forEach((img,j)=>{
      const d=clamp(part-j,-1,1);
      img.style.opacity=String(1-clamp((Math.abs(d)-.27)*2.16));

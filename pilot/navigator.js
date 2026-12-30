@@ -474,6 +474,11 @@ function plan(){
   const target=point(posts[id]);
   key=posts[id].dataset.gesture||['film','salute','homecoming'][id-designIndex];
   q=clamp((.39-signed)*1.38);
+  // On long product stops, leave the guide with the preview until the stage starts moving.
+  if(key==='unbox'||key==='launch'){
+    const stage=posts[id].closest('.stage').getBoundingClientRect();
+    closest=.12+.38*clamp(Math.abs(stage.top)/(h*.5));
+  }
   fade=1-eased((closest-.29)/.19);
   n=key;
   const right=w-(m?18:Math.max(34,.033*w));

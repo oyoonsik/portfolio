@@ -14,7 +14,9 @@ main,#contact{position:relative}
 #topbar a{text-shadow:0 1px 12px #0007}
 #pilot{transition:opacity .3s}
 #work .stop{margin:0;display:block;position:relative;padding:0;outline:none;min-height:max(116svh,710px);scroll-margin-top:0}
-#work .stop.gold{min-height:max(138svh,780px)}
+/* Leave an extra screen of natural scroll for the two product previews. */
+#work .stop.gold{min-height:216svh}
+#work .stop.pack{min-height:190svh}
 .stage{--d:0;--spread:0;position:sticky;top:0;height:max(100svh,650px);display:flex;align-items:center;isolation:isolate;overflow:clip}
 .sky{position:absolute;inset:0;z-index:-1;isolation:isolate;pointer-events:none;
  mask-image:linear-gradient(transparent,#000 var(--sky-start,17%),#000 var(--sky-end,83%),transparent)}
@@ -231,7 +233,6 @@ html:not(.motion-off) .won .prize{animation:bonus .41s ease-out}
 }
 @media(max-width:760px){
  #work .stop{min-height:max(111svh,740px)}
- #work .stop.gold{min-height:max(132svh,840px)}
  #work .stop.adflow{min-height:max(112svh,880px)}
  .stage{height:max(100svh,692px);align-items:flex-start}
  .stop.adflow .stage{height:max(100svh,840px)}
@@ -418,4 +419,19 @@ html:not(.motion-off) .won .prize{animation:bonus .41s ease-out}
  #topbar nav a,.contact,.editions{font-size:12px}
  .contact{padding:.54em .4em}
  .legal{font-size:12px;gap:3vw}
+}
+
+/* Keep the product and CTA above the controls while pinned on short screens. */
+@media(orientation:landscape) and (min-width:560px) and (max-height:600px){
+ :is(.gold,.pack) .stage{height:100svh}
+ :is(.gold,.pack) .copy{position:absolute;top:51%;left:5%;width:40%;margin:0;transform:translateY(-50%)}
+ :is(.gold,.pack) .chapter{font-size:12px}
+ :is(.gold,.pack) .copy h2{font-size:min(5.1vw,9svh);margin:.32em 0}
+ :is(.gold,.pack) .copy p{font-size:clamp(13px,3.6svh,16px);line-height:1.42;max-width:100%}
+ :is(.gold,.pack) .project{font-size:13px;margin-top:1em;padding:.75em 1.2em}
+ :is(.gold,.pack) .subject{left:74%;right:auto;top:50%;transform:translate(-50%,-50%)}
+ .gold .planet{width:73vw;top:-10%;right:-19%}
+ .gold .subject{width:min(36vw,56svh)}
+ .pack .subject{width:min(43vw,82svh)}
+ :is(.gold,.pack) .guide{--gx:51%;--gy:62%;width:min(17vw,30svh)}
 }
