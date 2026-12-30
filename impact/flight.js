@@ -165,7 +165,7 @@ function atmosphere(canvas) {
   const mist=smoke(660,660,rnd);
   const sparks=Array.from({length:550},()=>[rnd(),rnd(),rnd(),rnd()]);
   const c=canvas.getContext('2d');
-  const pictures=['web1','kwangdong','genie-reel','yahoman-reel','ssog','web3','genie','web2','web0'].map(name=>{
+  const pictures=['design-studio','kwangdong','genie-reel','yahoman-reel','ssog','web3','genie','web2','web0'].map(name=>{
     const img=new Image();
     img.src='assets/preview/'+name+'-1280.webp';
     return img;

@@ -97,7 +97,9 @@ dialog{width:100%;border-radius:0}
 #work [class*="reel-"] .tools-used{flex-wrap:wrap;gap:6px;margin-top:14px}
 #work [class*="reel-"] .tools-used span{font-size:13px;padding:5px 10px}
 
-#work .odd .mock{background:#d7e7fa}#work .templates .mock{background:#f4cdbd}#work .invite .mock{background:#e7d7ed}
+#work .automation .mock{background:#d8ece7}
+#work .automation .mock img:first-child{top:13%;height:auto}
+#work .templates .mock{background:#f4cdbd}#work .invite .mock{background:#e7d7ed}
 #work .project-summary small{display:block;font-size:13px;font-weight:800;letter-spacing:.02em;margin-top:18px;color:#625d66}
 #work .project-summary h3{margin:4px 0 9px}#work .site .tools-used{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:15px}
 #work .site .tools-used b{margin-right:4px;font-size:13px}#work .site .tools-used span{font-size:13px;padding:4px 9px}

@@ -54,10 +54,10 @@ main,#contact{position:relative}
 .lamp .planet{width:min(41vw,76svh);top:-24%;right:-9%;opacity:.7}
 .lamp .arc{top:51%;right:-16%;transform:translateY(-45%) rotate(calc(-16deg + var(--d) * 14deg))}
 .lamp .guide{--gx:48%;--gy:40%;width:min(26vw,44svh)}
-.stembell .planet{right:-18%;width:48vw;top:27%;opacity:.72}
+.stembell .planet{left:-18%;width:48vw;top:27%;opacity:.72}
 .stembell .copy h2,.gold .copy h2,.pack .copy h2{font-size:5.9vw;line-height:1.09}
-.stembell .subject{right:auto;left:74%;width:min(33.5vw,54svh);top:48%;translate:-50% 0}
-.stembell .guide{--gx:54%;--gy:62%;width:min(22vw,34svh)}
+.stembell .subject{right:auto;left:26%;width:min(33.5vw,54svh);top:48%;translate:-50% 0}
+.stembell .guide{--gx:46%;--gy:62%;width:min(22vw,34svh)}
 /* Centre (320, 5392), diameter 536px on the original 640 x 12059 landing. */
 .roulette{position:relative;isolation:isolate}
 .roulette:before{content:'';position:absolute;inset:-29%;background:radial-gradient(closest-side,#ff990c66 46%,#ff53002a 72%,transparent);pointer-events:none}
@@ -98,22 +98,17 @@ html:not(.motion-off) .won .prize{animation:bonus .41s ease-out}
 .adflow .steps li[aria-current]{text-decoration-color:#6aeaeb}
 .adflow .steps{margin-top:1.5em}
 .adflow #sim-status{color:#d8e9f6}
-.pack .planet{width:45vw;left:-10vw;right:auto;top:42%;filter:hue-rotate(235deg);opacity:.67}
-.pack .subject{width:min(50vw,86svh);left:3%;top:52%}
+.pack .planet{width:45vw;right:-10vw;top:42%;filter:hue-rotate(235deg);opacity:.67}
+.pack .subject{width:min(50vw,86svh);right:3%;top:52%}
 .launch-pad{position:relative;perspective:1300px}
 .launch-pad:after{width:81%;left:12%;height:14%;top:106%}
-.violet{transform:rotateY(14deg) rotateX(4deg) rotateZ(5deg);border-radius:1.15vw;box-shadow:0 1.3vw 3vw #0009}
-.pack .guide{--gx:48%;--gy:66%}
+.violet{transform:rotateY(-14deg) rotateX(4deg) rotateZ(-5deg);border-radius:1.15vw;box-shadow:0 1.3vw 3vw #0009}
+.pack .guide{--gx:52%;--gy:66%}
 .stack{position:relative;perspective:1200px;aspect-ratio:1.7}
 .stack .panel{border-radius:1vw;box-shadow:0 1.1vw 3vw #0008}
 .handset{width:31%;position:absolute;right:3%;top:-5%;background:#11161e;padding:.28vw;border:0;border-radius:2vw;overflow:hidden;box-shadow:0 1vw 2.7vw #000a;transform:rotate(7deg) translateY(calc(var(--d) * -26%))}
 .handset img{border-radius:1.65vw}
 
-.odd .planet{top:10%;right:3%;width:min(45vw,84svh);opacity:.98;filter:grayscale(.88)}
-.odd .arc{top:63%;border-color:#edf4ff30;transform:rotate(calc(-16deg + var(--d)*9deg)) translateY(-90%)}
-.odd .subject{width:43%;right:3%;mix-blend-mode:screen;transform:translateY(calc(-50% + var(--d)*15vh)) rotate(-12deg)}
-.moon-window img{scale:1.2;mask-image:radial-gradient(ellipse 27% 22% at center,#000 79%,transparent 100%)}
-.odd .guide{--gx:57%;--gy:32%;width:min(23vw,38svh)}
 .kits .planet{width:45vw;left:-17vw;opacity:.7;filter:hue-rotate(140deg)}
 .kits .subject{width:min(39vw,76svh);left:9%}
 .kits .guide{--gx:46%;--gy:31%;width:min(21vw,36svh)}
@@ -284,10 +279,6 @@ html:not(.motion-off) .won .prize{animation:bonus .41s ease-out}
  .handset{padding:.5vw;border-radius:3.2vw}
  .handset img{border-radius:2.8vw}
  .stack .panel,.violet{border-radius:2vw}
- .odd .planet{width:min(79vw,44svh);right:9%;top:9%}
- .odd .subject{left:52%;top:31%;width:77%;transform:translate(-50%,-50%) rotate(-9deg)}
- .odd .guide{--gx:23%;--gy:23%;width:min(39vw,24svh)}
- .odd .arc{top:36%}
  .kits .planet{width:86vw;top:11%}
  .kits .subject{left:46%;top:31%;width:min(70vw,44svh)}
  .kits .guide{--gx:84%;--gy:20%;width:min(36vw,21svh)}

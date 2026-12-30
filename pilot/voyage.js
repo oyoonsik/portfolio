@@ -23,14 +23,15 @@ editions.addEventListener('keydown',e=>{
 });
 const byKey=new Map(window.works.map(item=>[item.key,item]));
 // One route drives each chapter, its viewer, and the work map.
+const board=byKey.get('design-board'),studio=byKey.get('design-studio');
 const scenes=[
  [byKey.get('genie-reel'),'lamp','지니앤솔루션','광고대행사 홈페이지에 성과 예측 도구를 구현했습니다. 전환율을 바꿔 예상 매출을 비교해 보세요.','113,185,255','ice','wand'],
- [byKey.get('design-studio'),'design-studio',byKey.get('design-studio').title,byKey.get('design-studio').summary,'103,242,209','ice','review'],
- [byKey.get('kwangdong'),'gold','광동 침향환<br>프리미엄','나무 상자부터 금빛 용기까지, 포장을 여는 여섯 장면을 스크롤과 드래그로 구현했습니다.','255,200,117','amber','unbox'],
+ [board,board.key,board.title,board.summary,'103,242,209','ice','review'],
+ [studio,studio.key,studio.title,studio.summary,'192,186,255','ice','flag'],
  [byKey.get('web0'),'adflow','AdFlow<br>Landing','상담 폼을 AdFlow DB에 연결했습니다. 관리자는 신청이 들어온 페이지와 접수 날짜로 상담 내역을 찾을 수 있습니다.','107,232,255','ice','send'],
+ [byKey.get('kwangdong'),'gold','광동 침향환<br>프리미엄','나무 상자부터 금빛 용기까지, 포장을 여는 여섯 장면을 스크롤과 드래그로 구현했습니다.','255,200,117','amber','unbox'],
  [stembell,'stembell','스템벨<br>룰렛 이벤트','스템벨 상세페이지의 룰렛을 다시 구현했습니다. 직접 돌려서 어떤 혜택이 나오는지 확인해 보세요.','255,157,88','mars','prize'],
  [byKey.get('yahoman-reel'),'pack','야호맨 골드','스크롤하면 상자가 열리고 낱개 포장이 올라옵니다. 제품을 드래그해 옆면도 볼 수 있습니다.','191,149,255','mars','launch'],
- [byKey.get('web1'),'odd','STUDIO<br>O.D.D','작업을 먼저 보여주고, 궁금한 제작 서비스와 스튜디오 소개로 이어지도록 구성한 개인 프로젝트입니다.','185,205,255','ice','flag'],
  [byKey.get('web3'),'kits','Landing<br>Templates','제품과 캠페인이 바뀔 때마다 같은 신청 폼을 다시 만들지 않도록 공통 구조를 설계했습니다.','112,237,207','mars','build'],
  [byKey.get('web2'),'vows','Wedding<br>Invitation','제 결혼식을 위해 만든 모바일 청첩장입니다. 하객의 사진 업로드와 Google Sheets 연동을 직접 구현했습니다.','255,172,196','amber','love']
 ];
@@ -165,7 +166,7 @@ function showGenie(desc,p){
  options.forEach((button,i)=>button.onclick=()=>select(i));select(0);
 }
 // Only rendered samples are public. The working files and Photoshop stay on the local PC.
-function mountWorkshop(root){
+function mountWorkshop(root,initial=0){
  const asset=(name,ext='webp')=>'pilot/workshop-'+name+'.'+ext;
  const wide=asset('wide');
  const groups=[
@@ -258,13 +259,10 @@ function mountWorkshop(root){
   slider.setAttribute('aria-valuetext','수정 전 '+slider.value+'%, 수정 후 '+(100-slider.value)+'%');
  };
  choices.forEach((btn,n)=>btn.onclick=()=>select(n));
- select(0);slider.oninput();
+ select(initial);slider.oninput();
 }
 
-// Project 02 includes two tools. Both the stage and detail dialog use the selected case.
-const studio=byKey.get('design-studio');
-let boardActive=location.hash==='#design-board',boardTab=0;
-const studioHash=()=>boardActive?'#design-board':'#design-studio';
+let boardTab=0;
 const boardPages=[
  ['log','업무일지','담당자별 미완료 업무와 진행 상태, 수정 횟수'],
  ['calendar','마감 캘린더','담당자별 색으로 구분한 월간 마감 일정'],
@@ -299,51 +297,26 @@ function updateBoard(host){
  });
  $('[role=status]',host).textContent=image.alt;
 }
-function caseSelector(){
- const wrap=document.createElement('div');
- wrap.className='case-choice';
- wrap.setAttribute('role','group');wrap.setAttribute('aria-label','디자인 업무 혁신 사례 선택');
- ['디자인 자동화','디자인팀 업무관리'].forEach((name,i)=>{
-  const button=document.createElement('button');
-  button.type='button';
-  button.innerHTML='<small>'+two(i+1)+'</small>'+name;
-  button.onclick=()=>{
-   if(boardActive===(i===1))return;
-   boardActive=i===1;
-   if(!dialog.open||stops[index]?.id==='design-studio')history.replaceState(null,'',studioHash());
-   renderStudio();
-  };
-  wrap.append(button);
- });
- return wrap;
-}
-function drawStudio(host,selector){
- $$('button',selector).forEach((button,i)=>button.setAttribute('aria-pressed',String(boardActive===(i===1))));
- if(boardActive)mountBoard(host);else mountWorkshop(host);
-}
-function renderStudio(){
- const stage=$('#design-studio');
- $('.copy p',stage).textContent=boardActive?studio.board.summary:studio.summary;
- drawStudio($('.subject',stage),$('.case-choice',stage));
- if($('.case-choice',visual))showStudio($('.description'));
-}
-function showStudio(desc){
- if(!$('.case-choice',visual))visual.append(caseSelector(),document.createElement('div'));
- drawStudio(visual.lastElementChild,$('.case-choice',visual));
- const p=boardActive?studio.board:studio;
+function showBoard(desc,p){
+ mountBoard(visual);
  desc.innerHTML=`<p class="d-role"><b>담당</b> ${p.role}</p>
-  <p>${p.desc}</p>`+(boardActive?`
-  <p><b>업무일지</b> ${p.log}</p>
-  <p><b>마감 캘린더</b> ${p.calendar}</p>
+  <p>${p.desc}</p>
+  <p><b>NAS 연동</b> ${p.storage}</p>
+  <p><b>일정 관리</b> ${p.calendar}</p>
   <p><b>월간 리포트</b> ${p.report}</p>
-  <p class="workshop-tech">JavaScript · Google Sheets · Apps Script</p>
-  <p class="note">체험판은 가상 데이터로 동작합니다. 변경 사항은 새로고침하면 초기화됩니다.</p>`:`
-  <p><b>배너 제작</b> ${p.banners}</p>
+  <p class="workshop-tech">JavaScript · Node.js · Docker · Synology NAS</p>
+  <p class="note">공개 체험판은 사내 NAS에 연결하지 않고 가상 데이터로 동작합니다. 새로고침하면 초기화됩니다.</p>`;
+}
+function showStudio(desc,p){
+ mountWorkshop(visual);
+ desc.innerHTML=`<p class="d-role"><b>담당</b> ${p.role}</p>
+  <p>${p.desc}</p>
   <p><b>상세페이지</b> ${p.production}</p>
+  <p><b>배너 제작</b> ${p.banners}</p>
   <p><b>GIF 제작</b> ${p.animation}</p>
   <p><b>수정 검수</b> ${p.note}</p>
   <p class="workshop-tech">JavaScript · Node.js · Photoshop JSX · FFmpeg</p>
-  <p class="note">개인 PC에서 사용하는 도구입니다. 공개용 예시로 제작 과정을 재현했습니다.</p>`);
+  <p class="note">개인 PC에서 사용하는 도구입니다. 공개용 예시로 제작 과정을 재현했습니다.</p>`;
 }
 
 const contents={
@@ -353,7 +326,7 @@ const contents={
  'adflow':()=>$('#sim').innerHTML,
  'stembell':spinner,
  'pack':item=>'<div class="launch-pad">'+videoArt(item.src,'assets/preview/yahoman-reel-1280.webp','violet')+'</div>',
- 'odd':()=>'<div class="moon-window">'+shot('web1')+'</div>',
+ 'design-board':()=>'',
  'kits':()=>'<div class="stack">'+['web0','web3'].map((key,i)=>shot(key,1280,'panel layer'+i)).join('')+phone('web3')+'</div>',
  'vows':()=>'<div class="memories">'+phone('web2')+'<div class="rings"><i></i><i></i></div></div>'
 };
@@ -363,7 +336,7 @@ const navClick=(i)=>{
  const target=i<0?$('#home'):i>=stops.length?$('#design'):stops[i];
  const to=target.getBoundingClientRect().top+scrollY;
  const quick=Math.abs(to-scrollY)>innerHeight*2.2;
- history.replaceState(null,'',target.id==='design-studio'?studioHash():'#'+target.id);
+ history.replaceState(null,'','#'+target.id);
  window.scrollTo({top:to,behavior:motion()&&!quick?'smooth':'instant'});
  target.focus({preventScroll:true});
 };
@@ -384,9 +357,11 @@ works.forEach((item,i)=>{
  b.onclick=()=>open('work',i,works,b);
  if(key==='lamp')mountForecast(stop);
  if(item===stembell)enableWheel($('.roulette',stop));
- else if(item.key==='design-studio'){
-   $('.copy h2',stop).after(caseSelector());
-   renderStudio();
+ else if(item===board||item===studio){
+   stop.classList.add('workshop-stop');
+   const host=$('.subject',stop);
+   if(item===board)mountBoard(host);
+   else mountWorkshop(host,1);
  }
  else if(item.key!=='web0'){
    const subject=$('.subject',stop);
@@ -397,21 +372,14 @@ works.forEach((item,i)=>{
  dot.setAttribute('aria-label',item.title+' 위치로 이동');dot.title=item.title;
  dot.onclick=()=>navClick(i);course.append(dot);
  const link=document.createElement('button');
- link.innerHTML='<small>'+two(i+1)+'</small>'+(key==='lamp'?'<img src="pilot/genie-site.webp" alt="">':item===stembell?'<i class="wheel-thumb" aria-hidden="true"></i>':shot(item.cover||item.key))+'<b>'+item.title+'</b><span>'+item.type+'</span>'+arrow;
+ const cover=key==='lamp'?img('pilot/genie-site.webp'):item===stembell?'<i class="wheel-thumb" aria-hidden="true"></i>':item.preview?img(item.preview):shot(item.cover||item.key);
+ link.innerHTML='<small>'+two(i+1)+'</small>'+cover+'<b>'+item.title+'</b><span>'+item.type+'</span>'+arrow;
  link.onclick=()=>{map.close();navClick(i)};$('#map-list').append(link)
 });
 if(location.hash==='#studio')navClick(works.indexOf(stembell));
-function locateStudio(){
- if(!['#design-studio','#design-board'].includes(location.hash))return;
- const requested=location.hash==='#design-board';
- if(requested!==boardActive){boardActive=requested;renderStudio()}
- $('#design-studio').scrollIntoView({behavior:'instant'});
+if(location.hash==='#design-board'||location.hash==='#design-studio'){
+ $(location.hash).scrollIntoView({behavior:'instant'});
 }
-locateStudio();
-addEventListener('hashchange',locateStudio);
-$$('.studio-link').forEach(link=>link.addEventListener('click',event=>{
- if(link.hash===location.hash&&!event.metaKey&&!event.ctrlKey)locateStudio();
-}));
 $('#map-show').onclick=()=>{map.showModal();adjustFilms();$('#map-list').scrollTop=0};
 $('#map-close').onclick=()=>map.close();
 $('#map-ads').onclick=()=>map.close();
@@ -694,8 +662,10 @@ function show(){
   showGenie(desc,p);
  }else if(mode==='work'&&p===stembell){
   showEvent(desc);
- }else if(mode==='work'&&p.key==='design-studio'){
-  showStudio(desc);
+ }else if(mode==='work'&&p===board){
+  showBoard(desc,p);
+ }else if(mode==='work'&&p===studio){
+  showStudio(desc,p);
  }else if(mode==='work'||p===ssog){
   const isDB=p.key==='web0';
   desc.innerHTML='<p class="d-role"><b>담당</b> '+p.role+'</p><p>'+p.desc+'</p>'+

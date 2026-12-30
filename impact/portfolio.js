@@ -137,13 +137,15 @@
       cta: "제작 화면 보기"
     },
     {
-      key: "web1",
-      title: "STUDIO O.D.D",
-      kind: "Studio Website",
-      type: "개인 프로젝트",
-      role: "브랜드 디자인 · 웹 디자인 · 퍼블리싱",
-      desc: "스튜디오의 작업물을 먼저 살펴보고 제작 서비스와 스튜디오 소개로 이동할 수 있도록 포트폴리오 사이트를 구성했습니다.",
-      url: "https://www.studiodd.co.kr/"
+      key: "design-studio",
+      title: "디자인 자동화",
+      kind: "Design Automation",
+      type: "업무 도구",
+      role: "업무 분석 · UI 디자인 · 자동화 개발",
+      desc: "AI를 활용해 상세페이지 시안 제작과 규격별 배너 출력, GIF 제작, PSD 수정 검수를 한곳에서 처리하는 디자인작업실을 개발했습니다.",
+      url: "index.html#design-studio",
+      cta: "제작 예시 보기",
+      sample: "pilot/workshop-B.webp"
     },
     {
       key: "web3",
@@ -172,7 +174,7 @@
   const total=String(projects.length).padStart(2,'0');
   rack.closest('.range').querySelector('.tally i').textContent='/ '+total;
   function present(index) {
-    const {key,title,url,kind,type,role,desc,note,src,cta,cover}=projects[index];
+    const {key,title,url,kind,type,role,desc,note,src,cta,cover,sample}=projects[index];
     const image='assets/preview/'+key;
     const link=viewer.querySelector('a');
     viewer.querySelector('.case-id').textContent='TARGET  '+String(index+1).padStart(2,'0')+'   /   '+total;
@@ -200,8 +202,9 @@
       for(const w of [1280,390]){
         const img=new Image();
         const example=w===1280&&cover;
-        img.src='assets/preview/'+(example||key)+'-'+w+'.webp';
+        img.src=w===390&&sample?sample:'assets/preview/'+(example||key)+'-'+w+'.webp';
         img.alt=example?'가상 정보로 재구성한 AdFlow 관리자 센터의 상담 DB 목록 예시':title+(w===390?' 모바일':' PC')+' 화면';
+        if(w===390&&sample)img.alt='도구로 만든 상세페이지 시안';
         screens.append(img);
       }
       media.append(screens);
