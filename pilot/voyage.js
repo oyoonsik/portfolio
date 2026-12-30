@@ -25,7 +25,7 @@ const byKey=new Map(window.works.map(item=>[item.key,item]));
 // One route drives each chapter, its viewer, and the work map.
 const scenes=[
  [byKey.get('genie-reel'),'lamp','지니앤솔루션','광고대행사 홈페이지에 성과 예측 도구를 구현했습니다. 전환율을 바꿔 예상 매출을 비교해 보세요.','113,185,255','ice','wand'],
- [byKey.get('design-studio'),'design-studio','디자인 자동화','같은 광고를 규격마다 다시 만드는 일을 줄이려고 AI를 활용해 ‘디자인작업실’을 만들었습니다. 상세페이지와 배너 제작부터 GIF 출력, 수정 검수까지 한곳에서 처리합니다.','103,242,209','ice','review'],
+ [byKey.get('design-studio'),'design-studio',byKey.get('design-studio').title,byKey.get('design-studio').summary,'103,242,209','ice','review'],
  [byKey.get('kwangdong'),'gold','광동 침향환<br>프리미엄','나무 상자부터 금빛 용기까지, 포장을 여는 여섯 장면을 스크롤과 드래그로 구현했습니다.','255,200,117','amber','unbox'],
  [byKey.get('web0'),'adflow','AdFlow<br>Landing','상담 폼을 AdFlow DB에 연결했습니다. 관리자는 신청이 들어온 페이지와 접수 날짜로 상담 내역을 찾을 수 있습니다.','107,232,255','ice','send'],
  [stembell,'stembell','스템벨<br>룰렛 이벤트','스템벨 상세페이지의 룰렛을 다시 구현했습니다. 직접 돌려서 어떤 혜택이 나오는지 확인해 보세요.','255,157,88','mars','prize'],
@@ -261,6 +261,91 @@ function mountWorkshop(root){
  select(0);slider.oninput();
 }
 
+// Project 02 includes two tools. Both the stage and detail dialog use the selected case.
+const studio=byKey.get('design-studio');
+let boardActive=location.hash==='#design-board',boardTab=0;
+const studioHash=()=>boardActive?'#design-board':'#design-studio';
+const boardPages=[
+ ['log','업무일지','담당자별 미완료 업무와 진행 상태, 수정 횟수'],
+ ['calendar','마감 캘린더','담당자별 색으로 구분한 월간 마감 일정'],
+ ['report','월간 리포트','접수와 완료 건수, 수정 요청과 담당자별 작업량']
+];
+function mountBoard(host){
+ host.innerHTML=`<div class="workshop-preview board-preview" role="group" aria-label="디자인보드 미리보기">
+  <div class="workshop-screens">
+   <a class="lab-output" target="_blank" rel="noopener"><img width="1610" height="860" alt=""><span aria-hidden="true">${arrow}</span></a>
+  </div>
+  <div class="workshop-options" role="group" aria-label="디자인보드 화면 선택">
+   ${boardPages.map(([,name])=>'<button type="button">'+name+'</button>').join('')}
+  </div>
+  <div class="lab-views"><a class="board-open" target="_blank" rel="noopener">디자인보드 체험하기 ${arrow}</a></div>
+  <span class="sr" role="status"></span>
+ </div>`;
+ $$('.workshop-options button',host).forEach((button,n)=>button.onclick=()=>{
+  boardTab=n;
+  $$('.board-preview').forEach(updateBoard);
+ });
+ updateBoard($('.board-preview',host));
+}
+function updateBoard(host){
+ const [key,label,alt]=boardPages[boardTab];
+ const path='projects/design-board/';
+ const demo=path+'index.html#'+key;
+ $$('.workshop-options button',host).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===boardTab)));
+ const image=$('img',host);
+ image.src=path+key+'.webp';image.alt=label+' 예시. '+alt;
+ $$('a',host).forEach(a=>{
+  a.href=demo;a.setAttribute('aria-label','디자인보드 '+label+' 체험하기 (새 탭)');
+ });
+ $('[role=status]',host).textContent=image.alt;
+}
+function caseSelector(){
+ const wrap=document.createElement('div');
+ wrap.className='case-choice';
+ wrap.setAttribute('role','group');wrap.setAttribute('aria-label','디자인 업무 혁신 사례 선택');
+ ['디자인 자동화','디자인팀 업무관리'].forEach((name,i)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.innerHTML='<small>'+two(i+1)+'</small>'+name;
+  button.onclick=()=>{
+   if(boardActive===(i===1))return;
+   boardActive=i===1;
+   if(!dialog.open||stops[index]?.id==='design-studio')history.replaceState(null,'',studioHash());
+   renderStudio();
+  };
+  wrap.append(button);
+ });
+ return wrap;
+}
+function drawStudio(host,selector){
+ $$('button',selector).forEach((button,i)=>button.setAttribute('aria-pressed',String(boardActive===(i===1))));
+ if(boardActive)mountBoard(host);else mountWorkshop(host);
+}
+function renderStudio(){
+ const stage=$('#design-studio');
+ $('.copy p',stage).textContent=boardActive?studio.board.summary:studio.summary;
+ drawStudio($('.subject',stage),$('.case-choice',stage));
+ if($('.case-choice',visual))showStudio($('.description'));
+}
+function showStudio(desc){
+ if(!$('.case-choice',visual))visual.append(caseSelector(),document.createElement('div'));
+ drawStudio(visual.lastElementChild,$('.case-choice',visual));
+ const p=boardActive?studio.board:studio;
+ desc.innerHTML=`<p class="d-role"><b>담당</b> ${p.role}</p>
+  <p>${p.desc}</p>`+(boardActive?`
+  <p><b>업무일지</b> ${p.log}</p>
+  <p><b>마감 캘린더</b> ${p.calendar}</p>
+  <p><b>월간 리포트</b> ${p.report}</p>
+  <p class="workshop-tech">JavaScript · Google Sheets · Apps Script</p>
+  <p class="note">체험판은 가상 데이터로 동작합니다. 변경 사항은 새로고침하면 초기화됩니다.</p>`:`
+  <p><b>배너 제작</b> ${p.banners}</p>
+  <p><b>상세페이지</b> ${p.production}</p>
+  <p><b>GIF 제작</b> ${p.animation}</p>
+  <p><b>수정 검수</b> ${p.note}</p>
+  <p class="workshop-tech">JavaScript · Node.js · Photoshop JSX · FFmpeg</p>
+  <p class="note">개인 PC에서 사용하는 도구입니다. 공개용 예시로 제작 과정을 재현했습니다.</p>`);
+}
+
 const contents={
  'lamp':()=>'<div class="scene-film">'+img('projects/genie/genie-start.jpg','nebula')+'</div>',
  'design-studio':()=>'',
@@ -278,7 +363,7 @@ const navClick=(i)=>{
  const target=i<0?$('#home'):i>=stops.length?$('#design'):stops[i];
  const to=target.getBoundingClientRect().top+scrollY;
  const quick=Math.abs(to-scrollY)>innerHeight*2.2;
- history.replaceState(null,'','#'+target.id);
+ history.replaceState(null,'',target.id==='design-studio'?studioHash():'#'+target.id);
  window.scrollTo({top:to,behavior:motion()&&!quick?'smooth':'instant'});
  target.focus({preventScroll:true});
 };
@@ -300,7 +385,8 @@ works.forEach((item,i)=>{
  if(key==='lamp')mountForecast(stop);
  if(item===stembell)enableWheel($('.roulette',stop));
  else if(item.key==='design-studio'){
-   mountWorkshop($('.subject',stop));
+   $('.copy h2',stop).after(caseSelector());
+   renderStudio();
  }
  else if(item.key!=='web0'){
    const subject=$('.subject',stop);
@@ -315,7 +401,17 @@ works.forEach((item,i)=>{
  link.onclick=()=>{map.close();navClick(i)};$('#map-list').append(link)
 });
 if(location.hash==='#studio')navClick(works.indexOf(stembell));
-if(location.hash==='#design-studio')$('#design-studio').scrollIntoView({behavior:'instant'});
+function locateStudio(){
+ if(!['#design-studio','#design-board'].includes(location.hash))return;
+ const requested=location.hash==='#design-board';
+ if(requested!==boardActive){boardActive=requested;renderStudio()}
+ $('#design-studio').scrollIntoView({behavior:'instant'});
+}
+locateStudio();
+addEventListener('hashchange',locateStudio);
+$$('.studio-link').forEach(link=>link.addEventListener('click',event=>{
+ if(link.hash===location.hash&&!event.metaKey&&!event.ctrlKey)locateStudio();
+}));
 $('#map-show').onclick=()=>{map.showModal();adjustFilms();$('#map-list').scrollTop=0};
 $('#map-close').onclick=()=>map.close();
 $('#map-ads').onclick=()=>map.close();
@@ -599,15 +695,7 @@ function show(){
  }else if(mode==='work'&&p===stembell){
   showEvent(desc);
  }else if(mode==='work'&&p.key==='design-studio'){
-  mountWorkshop(visual);
-  desc.innerHTML=`<p class="d-role"><b>담당</b> ${p.role}</p>
-    <p>${p.desc}</p>
-    <p><b>배너 제작</b> ${p.banners}</p>
-    <p><b>상세페이지</b> ${p.production}</p>
-    <p><b>GIF 제작</b> ${p.animation}</p>
-    <p><b>수정 검수</b> ${p.note}</p>
-    <p class="workshop-tech">JavaScript · Node.js · Photoshop JSX · FFmpeg</p>
-    <p class="note">개인 PC에서 사용하는 도구입니다. 공개용 예시로 제작 과정을 재현했습니다.</p>`;
+  showStudio(desc);
  }else if(mode==='work'||p===ssog){
   const isDB=p.key==='web0';
   desc.innerHTML='<p class="d-role"><b>담당</b> '+p.role+'</p><p>'+p.desc+'</p>'+
